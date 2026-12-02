@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puls – Deutsch für die Pflege B2 · Valoris</title>
+<meta name="description" content="Puls – manuel d'allemand pour les soins infirmiers, niveau B2. Commande en ligne gratuite, paiement à la livraison en Tunisie.">
+<script>
+/* =====================================================================
+   EINSTELLUNGEN – HIER KANNST DU ALLES ÄNDERN (Preise, Produkte, Codes)
+   =====================================================================
+   PRODUKTE:
+   - Preis ändern:      bei "preis:" die Zahl ändern (in TND)
+   - Produkt löschen:   den ganzen Block { ... }, löschen
+   - Produkt hinzufügen: einen Block kopieren, darunter einfügen und
+                         "id" (ohne Leerzeichen), Namen, Preis und Bild ändern
+   - "vorschau": Name der Vorschau-Bilder im Ordner "preview"
+                 (z. B. "puls1" -> puls1_01.jpg bis _30.jpg (ohne Ordner)),
+                 leer lassen "" wenn es keine Vorschau gibt
+   ===================================================================== */
+const PRODUKTE = [
+  { id: "puls1",   preis: 30, bild: "cover_puls1.jpg", vorschau: "puls1",
+    name: { fr: "Puls 1 – Livre", de: "Puls 1 – Buch", ar: "Puls 1 – كتاب" },
+    text: { fr: "Stations 1–20 : hôpital, soins de base, médecine interne. 222 pages en couleur, avec corrigés et transcriptions.",
+            de: "Stationen 1–20: Krankenhaus, Grundpflege, Innere Medizin. 222 Seiten in Farbe, mit Lösungen und Hörskripten.",
+            ar: "المحطات 1–20: المستشفى، التمريض الأساسي، الطب الباطني. 222 صفحة ملونة، مع الحلول ونصوص الاستماع." } },
+  { id: "puls2",   preis: 30, bild: "cover_puls2.jpg", vorschau: "puls2",
+    name: { fr: "Puls 2 – Livre", de: "Puls 2 – Buch", ar: "Puls 2 – كتاب" },
+    text: { fr: "Stations 21–40 : urgences, chirurgie, spécialités, examen. 206 pages en couleur, avec corrigés et transcriptions.",
+            de: "Stationen 21–40: Notaufnahme, Chirurgie, Fachbereiche, Prüfung. 206 Seiten in Farbe, mit Lösungen und Hörskripten.",
+            ar: "المحطات 21–40: الطوارئ، الجراحة، التخصصات، الامتحان. 206 صفحة ملونة، مع الحلول ونصوص الاستماع." } },
+  { id: "puls3",   preis: 38, bild: "cover_puls3.jpg", vorschau: "puls3",
+    name: { fr: "Puls 3 – Livre", de: "Puls 3 – Buch", ar: "Puls 3 – كتاب" },
+    text: { fr: "Stations 41–46 (neurochirurgie, ORL, néonatologie, dermatologie, pédopsychiatrie, obésité) + 138 cas d'examen Kenntnisprüfung avec 10 questions et corrigés. 311 pages en couleur.",
+            de: "Stationen 41–46 (Neurochirurgie, HNO, Neonatologie, Dermatologie, Kinder- und Jugendpsychiatrie, Adipositas) + 138 Prüfungsfälle zur Kenntnisprüfung mit je 10 Fragen und Lösungen. 311 Seiten in Farbe.",
+            ar: "المحطات 41–46 (جراحة الأعصاب، الأنف والأذن والحنجرة، حديثو الولادة، الجلدية، الطب النفسي للأطفال، السمنة) + 138 حالة امتحان مع 10 أسئلة والحلول. 311 صفحة ملونة." } },
+  { id: "audio",   preis: 2, bild: "", vorschau: "",
+    name: { fr: "CD audio (Puls 1 + 2 + 3)", de: "Audio-CD (Puls 1 + 2 + 3)", ar: "قرص صوتي CD (Puls 1 + 2 + 3)" },
+    text: { fr: "Tous les dialogues des trois livres sur un seul CD (MP3, 92 pistes).",
+            de: "Alle Hörtexte der drei Bücher auf einer CD (MP3, 92 Tracks).",
+            ar: "جميع الحوارات للكتب الثلاثة على قرص CD واحد (MP3، 92 مقطعًا)." } },
+];
+
+/* BUCH-PRÄSENTATION: Text für jedes Buch in 3 Sprachen (ändern = Text ändern) */
+const BUCHINFO = {
+ puls1: {
+  fr: { slogan:"Votre premier jour à l'hôpital allemand – sans stress.",
+        text:"Vous rêvez de travailler comme infirmier ou infirmière en Allemagne, mais l'allemand de l'hôpital vous fait peur ? Puls 1 vous accompagne pas à pas : les transmissions, la documentation, les constantes vitales, les médicaments et les grandes maladies de médecine interne. Chaque station ressemble à une vraie journée de travail – vous parlez, vous écoutez, vous écrivez comme vos futurs collègues.",
+        punkte:["20 stations : de l'arrivée dans l'équipe aux soins palliatifs","Vocabulaire médical avec article, pluriel et explication simple","40 dialogues audio : transmissions, appels au médecin, patients","Prophylaxies, hygiène et soins corporels comme en Allemagne","Grammaire utile au travail, exercices et corrigés complets"],
+        fuer:"Infirmiers et étudiants qui préparent leur départ, niveau B1–B2.", fakten:["222 pages","20 stations","40 audios"] },
+  de: { slogan:"Ihr erster Tag im deutschen Krankenhaus – ohne Stress.",
+        text:"Sie möchten als Pflegefachkraft in Deutschland arbeiten, aber die Sprache im Krankenhaus macht Ihnen Angst? Puls 1 begleitet Sie Schritt für Schritt: Übergabe, Dokumentation, Vitalzeichen, Medikamente und die wichtigsten Krankheiten der Inneren Medizin. Jede Station ist wie ein echter Arbeitstag – Sie sprechen, hören und schreiben wie Ihre zukünftigen Kollegen.",
+        punkte:["20 Stationen: vom Ankommen im Team bis zur Palliativpflege","Fachwortschatz mit Artikel, Plural und einfacher Erklärung","40 Hörtexte: Übergaben, Arztanrufe, Patientengespräche","Prophylaxen, Hygiene und Körperpflege wie in Deutschland","Grammatik für den Beruf, Übungen und alle Lösungen"],
+        fuer:"Pflegefachkräfte und Studierende vor dem Start in Deutschland, Niveau B1–B2.", fakten:["222 Seiten","20 Stationen","40 Hörtexte"] },
+  ar: { slogan:"يومك الأول في مستشفى ألماني – بدون توتر.",
+        text:"تحلم بالعمل كممرض أو ممرضة في ألمانيا، لكن لغة المستشفى تخيفك؟ كتاب Puls 1 يرافقك خطوة بخطوة: التسليم بين المناوبات، التوثيق، العلامات الحيوية، الأدوية وأهم أمراض الطب الباطني. كل محطة تشبه يوم عمل حقيقي – تتكلم وتستمع وتكتب مثل زملائك في المستقبل.",
+        punkte:["20 محطة: من أول يوم في الفريق حتى الرعاية التلطيفية","مفردات طبية مع أداة التعريف والجمع وشرح بسيط","40 حوارًا صوتيًا: التسليم، الاتصال بالطبيب، الحديث مع المرضى","الوقاية والنظافة والعناية الجسدية كما في ألمانيا","قواعد مفيدة للعمل، تمارين وكل الحلول"],
+        fuer:"للممرضين والطلاب قبل السفر إلى ألمانيا، المستوى B1–B2.", fakten:["222 صفحة","20 محطة","40 حوارًا"] } },
+ puls2: {
+  fr: { slogan:"Urgences, bloc opératoire, spécialités : soyez prêt partout.",
+        text:"Les urgences sonnent, le patient revient du bloc, une famille pose des questions difficiles – Puls 2 vous prépare aux situations qui comptent vraiment. Chirurgie, soins intensifs, pédiatrie, psychiatrie, maternité, soins à domicile, droit et éthique : vous apprenez à agir et à communiquer avec assurance. Le livre se termine par une station complète sur la Kenntnisprüfung.",
+        punkte:["20 stations : urgences, réanimation, chirurgie, pédiatrie, psychiatrie…","Plaies, stomies, drains et soins postopératoires expliqués simplement","40 dialogues audio : schéma ABCDE, visites, entretiens difficiles","Droit et éthique : directives anticipées, contention, secret médical","Préparation concrète à l'examen Kenntnisprüfung"],
+        fuer:"Ceux qui veulent travailler dans tous les services et réussir l'examen.", fakten:["206 pages","20 stations","40 audios"] },
+  de: { slogan:"Notaufnahme, OP, Fachbereiche: überall sicher.",
+        text:"Der Notfall kommt, der Patient kommt aus dem OP zurück, Angehörige stellen schwierige Fragen – Puls 2 bereitet Sie auf die Situationen vor, die wirklich zählen. Chirurgie, Intensivstation, Pädiatrie, Psychiatrie, Geburtshilfe, ambulante Pflege, Recht und Ethik: Sie lernen, sicher zu handeln und zu sprechen. Am Ende wartet eine ganze Station zur Kenntnisprüfung.",
+        punkte:["20 Stationen: Notaufnahme, Reanimation, Chirurgie, Pädiatrie, Psychiatrie …","Wunden, Stoma, Drainagen und Pflege nach der OP – einfach erklärt","40 Hörtexte: ABCDE, Visiten, schwierige Gespräche","Recht und Ethik: Patientenverfügung, FEM, Schweigepflicht","Konkrete Vorbereitung auf die Kenntnisprüfung"],
+        fuer:"Für alle, die auf jeder Station arbeiten und die Prüfung bestehen wollen.", fakten:["206 Seiten","20 Stationen","40 Hörtexte"] },
+  ar: { slogan:"الطوارئ، غرفة العمليات، التخصصات: كن مستعدًا في كل مكان.",
+        text:"حالة طارئة تصل، مريض يعود من غرفة العمليات، عائلة تطرح أسئلة صعبة – كتاب Puls 2 يحضّرك للمواقف المهمة حقًا. الجراحة، العناية المركزة، طب الأطفال، الطب النفسي، التوليد، التمريض المنزلي، القانون والأخلاقيات: تتعلم أن تتصرف وتتكلم بثقة. وفي النهاية محطة كاملة عن امتحان المعادلة.",
+        punkte:["20 محطة: الطوارئ، الإنعاش، الجراحة، طب الأطفال، الطب النفسي…","الجروح، الفغرة، المصارف والعناية بعد العملية بشرح بسيط","40 حوارًا صوتيًا: مخطط ABCDE، الزيارات الطبية، المحادثات الصعبة","القانون والأخلاقيات: الوصية الطبية، التقييد، السر المهني","تحضير عملي لامتحان المعادلة"],
+        fuer:"لكل من يريد العمل في جميع الأقسام والنجاح في الامتحان.", fakten:["206 صفحة","20 محطة","40 حوارًا"] } },
+ puls3: {
+  fr: { slogan:"Entraînez-vous à la Kenntnisprüfung comme si vous y étiez.",
+        text:"Le jour de l'examen, l'examinateur vous présente un patient et pose ses questions – une après l'autre. Avec Puls 3, vous vivez cette situation 138 fois avant le grand jour. Chaque cas tient sur une page, avec les 10 questions typiques : maladie, problèmes de soins, dangers, prophylaxies, soins corporels, hygiène, conseil, équipe, éthique et droit. Les corrigés détaillés vous montrent comment répondre. En plus : 6 nouvelles stations spécialisées.",
+        punkte:["138 cas d'examen – 3 pour chacune des 46 stations des trois livres","10 questions de l'examinateur par cas, avec corrigés expliqués","Hôpital, maison de retraite et soins à domicile ; enfants, adultes, personnes âgées","6 nouvelles stations : neurochirurgie, ORL, néonatologie, dermatologie, pédopsychiatrie, obésité","12 nouveaux dialogues audio"],
+        fuer:"Tous ceux qui préparent la Kenntnisprüfung – idéal avec Puls 1 et 2.", fakten:["311 pages","138 cas","12 audios"] },
+  de: { slogan:"Trainieren Sie die Kenntnisprüfung wie im Original.",
+        text:"In der Prüfung stellt Ihnen der Prüfer einen Patienten vor und fragt – Frage für Frage. Mit Puls 3 erleben Sie diese Situation 138-mal, bevor es ernst wird. Jeder Fall steht auf einer Seite, mit den 10 typischen Fragen: Krankheit, Pflegeprobleme, Gefahren, Prophylaxen, Körperpflege, Hygiene, Beratung, Team, Ethik und Recht. Ausführliche Musterlösungen zeigen Ihnen, wie Sie gut antworten. Dazu kommen 6 neue Spezialstationen.",
+        punkte:["138 Prüfungsfälle – je 3 zu allen 46 Stationen der drei Bücher","10 Prüferfragen pro Fall mit erklärten Musterlösungen","Krankenhaus, Pflegeheim und ambulante Pflege; Kinder, Erwachsene, alte Menschen","6 neue Stationen: Neurochirurgie, HNO, Neonatologie, Dermatologie, Kinder- und Jugendpsychiatrie, Adipositas","12 neue Hörtexte"],
+        fuer:"Für alle, die sich auf die Kenntnisprüfung vorbereiten – ideal zusammen mit Puls 1 und 2.", fakten:["311 Seiten","138 Fälle","12 Hörtexte"] },
+  ar: { slogan:"تدرّب على امتحان المعادلة وكأنك فيه.",
+        text:"في يوم الامتحان يعرض عليك الممتحن حالة مريض ويطرح أسئلته واحدًا تلو الآخر. مع Puls 3 تعيش هذا الموقف 138 مرة قبل اليوم الحاسم. كل حالة في صفحة واحدة مع الأسئلة العشرة المعتادة: المرض، مشاكل التمريض، المخاطر، الوقاية، العناية الجسدية، النظافة، الإرشاد، الفريق، الأخلاقيات والقانون. والحلول النموذجية المفصلة تريك كيف تجيب جيدًا. بالإضافة إلى 6 محطات تخصصية جديدة.",
+        punkte:["138 حالة امتحان – 3 حالات لكل محطة من محطات الكتب الثلاثة الـ46","10 أسئلة للممتحن في كل حالة مع حلول مشروحة","المستشفى، دار المسنين والتمريض المنزلي؛ أطفال، بالغون ومسنون","6 محطات جديدة: جراحة الأعصاب، الأنف والأذن والحنجرة، حديثو الولادة، الجلدية، الطب النفسي للأطفال، السمنة","12 حوارًا صوتيًا جديدًا"],
+        fuer:"لكل من يستعد لامتحان المعادلة – مثالي مع Puls 1 و2.", fakten:["311 صفحة","138 حالة","12 حوارًا"] } },
+};
+
+/* RABATTCODES: Code in GROSSBUCHSTABEN, Rabatt in Prozent.
+   Code löschen = Zeile löschen. Neuer Code = neue Zeile.            */
+const RABATTCODES = {
+  "PULS10": 10,     // 10 % Rabatt
+  "SCHULE20": 20,   // 20 % Rabatt für Schulen
+};
+
+/* GOOGLE-TABELLE: Hier die Web-App-Adresse aus Apps Script einfügen
+   (beginnt mit https://script.google.com/macros/s/...). Leer = nur WhatsApp. */
+const GOOGLE_TABELLE = "https://script.google.com/macros/s/AKfycbyOd8fEHol_Y5DyDFEj9m04zXkeLYzDd-r30n4WDyiVbB3RTMpoC5BIhYuXfxPb8NC9uQ/exec";
+
+/* WHATSAPP-NUMMER (ohne + und ohne Leerzeichen) */
+const WHATSAPP = "491633711071";
+const WAEHRUNG = "TND";
+
+/* LIEFERUNG: Lieferkosten pro Bestellung (in TND). 0 = kostenlos. */
+const LIEFERUNG = 8;
+/* ===================== ENDE DER EINSTELLUNGEN ===================== */
+</script>
+<style>
+:root { --blau:#0a3cf0; --lila:#7a14f2; --tuerkis:#00a6f6; --navy:#0b1a3a; --grau:#5b6b8f; --hell:#f4f7ff; --gruen:#25d366; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy); background:#fff; line-height:1.5; }
+[dir=rtl] body, html[dir=rtl] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+img { max-width:100%; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+header { position: sticky; top:0; background: rgba(255,255,255,.95); backdrop-filter: blur(6px); border-bottom: 1px solid #e6ebf7; z-index: 10; }
+header .wrap { display:flex; align-items:center; justify-content: space-between; height: 64px; gap: 10px; }
+header img { height: 34px; }
+.lang button { border: 1px solid #d6def3; background:#fff; color: var(--navy); padding: 6px 10px; border-radius: 20px; cursor:pointer; font-weight:600; }
+.lang button.on { background: var(--blau); color:#fff; border-color: var(--blau); }
+.hero { background: linear-gradient(135deg, #0b1a3a 0%, #0a3cf0 60%, #7a14f2 100%); color:#fff; padding: 56px 0 64px; }
+.hero .wrap { display:grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items:center; }
+.hero h1 { font-size: 40px; line-height:1.1; margin: 8px 0 12px; }
+.hero p { font-size: 18px; opacity:.92; margin: 0 0 22px; }
+.pill { display:inline-block; background: rgba(255,255,255,.15); padding: 5px 12px; border-radius: 20px; font-weight:700; font-size: 13px; letter-spacing: 1px; }
+.btn { display:inline-block; border:0; cursor:pointer; padding: 13px 22px; border-radius: 30px; font-weight:700; font-size:16px; text-decoration:none; }
+.btn.weiss { background:#fff; color: var(--blau); }
+.btn.wa { background: var(--gruen); color:#fff; }
+.btn.blau { background: linear-gradient(90deg, var(--tuerkis), var(--blau) 60%, var(--lila)); color:#fff; }
+.btns { display:flex; flex-wrap: wrap; gap: 12px; }
+.covers { display:flex; gap: 16px; justify-content:center; }
+.covers img { width: 31%; border-radius: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.covers img:nth-child(2) { transform: translateY(24px); }
+section { padding: 54px 0; }
+h2 { font-size: 30px; margin: 0 0 8px; }
+.sub { color: var(--grau); margin: 0 0 28px; }
+.vorteile { display:grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.vorteil { background: var(--hell); border-radius: 14px; padding: 18px; }
+.vorteil b { display:block; font-size: 17px; margin-bottom: 4px; }
+.produkte { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 18px; }
+.karte { border: 1px solid #e3e9f8; border-radius: 16px; overflow:hidden; display:flex; flex-direction:column; background:#fff; }
+.karte .bild { height: 210px; background: linear-gradient(135deg,#eef2ff,#f7f0ff); display:flex; align-items:center; justify-content:center; }
+.karte .bild img { height: 190px; border-radius: 6px; box-shadow: 0 6px 18px rgba(11,26,58,.2); }
+.karte .bild .ico { font-size: 54px; }
+.karte .inhalt { padding: 16px; flex:1; display:flex; flex-direction:column; gap: 8px; }
+.karte h3 { margin:0; font-size: 18px; }
+.karte .preis { font-size: 22px; font-weight: 800; color: var(--blau); }
+.karte .text { color: var(--grau); font-size: 14px; flex:1; }
+.menge { display:flex; align-items:center; gap: 8px; }
+.menge button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #cfd8f3; background:#fff; font-size: 20px; cursor:pointer; color: var(--blau); }
+.menge input { width: 56px; text-align:center; font-size: 17px; padding: 6px; border: 1px solid #cfd8f3; border-radius: 8px; }
+.link { background:none; border:0; color: var(--blau); font-weight:700; cursor:pointer; padding:0; text-align:left; }
+.formular { display:grid; grid-template-columns: 1.3fr 1fr; gap: 26px; align-items:start; }
+.feld { margin-bottom: 12px; }
+.feld label { display:block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.feld input, .feld select, .feld textarea { width:100%; padding: 11px 12px; border: 1px solid #cfd8f3; border-radius: 10px; font-size: 16px; font-family: inherit; }
+.zwei { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.korb { background: var(--hell); border-radius: 16px; padding: 18px; position: sticky; top: 80px; }
+.korb table { width:100%; border-collapse: collapse; font-size: 15px; }
+.korb td { padding: 6px 0; border-bottom: 1px solid #dde4f6; }
+.korb td:last-child { text-align: right; white-space: nowrap; }
+.summe { font-size: 22px; font-weight: 800; color: var(--blau); }
+.hinweis { font-size: 13px; color: var(--grau); }
+.fehler { color: #c2253c; font-weight:600; font-size: 14px; min-height: 20px; }
+.ok { background:#e9fbf0; border:1px solid #9be3b5; color:#0f7a3d; padding: 12px; border-radius: 10px; display:none; }
+footer { background: var(--navy); color:#c9d3ee; padding: 30px 0; font-size: 14px; }
+footer a { color:#fff; }
+.wa-float { position: fixed; bottom: 18px; right: 18px; background: var(--gruen); color:#fff; width: 58px; height: 58px; border-radius: 50%; display:flex; align-items:center; justify-content:center; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 20; text-decoration:none; font-size: 28px; }
+[dir=rtl] .wa-float { right:auto; left: 18px; }
+/* Buch-Präsentation */
+.tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 18px; }
+.tabs button { border:2px solid #d6def3; background:#fff; color:var(--navy); padding:10px 22px; border-radius:24px; font-weight:800; font-size:16px; cursor:pointer; }
+.tabs button.on { background: linear-gradient(90deg,var(--tuerkis),var(--blau) 60%,var(--lila)); color:#fff; border-color:transparent; }
+.praes { display:grid; grid-template-columns: 260px 1fr; gap: 30px; background: var(--hell); border-radius: 20px; padding: 26px; align-items:start; }
+.praes img.cov { width:100%; border-radius: 10px; box-shadow: 0 14px 34px rgba(11,26,58,.25); }
+.praes .slogan { font-size: 24px; font-weight: 800; margin: 0 0 10px; color: var(--navy); }
+.praes .ptext { color:#33405f; font-size: 16px; margin: 0 0 14px; }
+.praes h4 { margin: 14px 0 6px; color: var(--blau); font-size: 16px; }
+.praes ul { margin: 0; padding-inline-start: 0; list-style: none; }
+.praes li { padding: 4px 0 4px 26px; position: relative; }
+[dir=rtl] .praes li { padding: 4px 26px 4px 0; }
+.praes li:before { content:"✓"; position:absolute; left:0; color: var(--blau); font-weight:900; }
+[dir=rtl] .praes li:before { left:auto; right:0; }
+.fakten { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+.fakten span { background:#fff; border:1px solid #d6def3; border-radius: 20px; padding: 6px 14px; font-weight:700; font-size:14px; }
+.praes .aktionen { display:flex; gap:10px; flex-wrap:wrap; margin-top: 18px; }
+.praes .aktionen button { border:0; border-radius: 24px; padding: 12px 20px; font-weight: 800; cursor:pointer; font-size:15px; }
+.praes .aktionen .b1 { background: var(--blau); color:#fff; } .praes .aktionen .b2 { background:#fff; color: var(--blau); border:2px solid var(--blau); }
+@media (max-width: 820px) { .praes { grid-template-columns: 1fr; } .praes img.cov { max-width: 220px; margin: 0 auto; display:block; } }
+/* Vorschau (Leser) */
+#leser { position: fixed; inset:0; background: rgba(11,26,58,.92); display:none; z-index: 50; flex-direction: column; align-items:center; justify-content:center; padding: 12px; }
+#leser .seite { max-height: 82vh; max-width: 92vw; background:#fff; border-radius: 6px; user-select:none; -webkit-user-drag: none; pointer-events: none; }
+#leser .leiste { display:flex; gap: 12px; align-items:center; margin-top: 12px; color:#fff; font-weight:700; }
+#leser .leiste button { background:#fff; color: var(--navy); border:0; padding: 10px 16px; border-radius: 20px; font-weight:700; cursor:pointer; }
+#leser .zu { position:absolute; top: 14px; right: 18px; background:#fff; border:0; width: 40px; height: 40px; border-radius:50%; font-size: 22px; cursor:pointer; }
+#leser .bildbox { position: relative; }
+#leser .bildbox:after { content:""; position:absolute; inset:0; } /* Schutzschicht über dem Bild */
+@media print { body * { display:none !important; } body:before { content: "Impression non autorisée – Valoris"; display:block; padding: 40px; font-size: 24px; } }
+@media (max-width: 820px) {
+  .hero .wrap, .formular { grid-template-columns: 1fr; }
+  .vorteile { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 30px; }
+  .korb { position: static; }
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<header><div class="wrap">
+  <img src="logo.png" alt="Valoris">
+  <div class="lang">
+    <button data-l="fr" class="on">FR</button>
+    <button data-l="ar">عربي</button>
+    <button data-l="de">DE</button>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="pill" data-t="pill"></span>
+    <h1 data-t="titel"></h1>
+    <p data-t="untertitel"></p>
+    <div class="btns">
+      <a href="#reserver" class="btn weiss" data-t="btnReserver"></a>
+      <a class="btn wa" id="waHero" target="_blank" data-t="btnWa"></a>
+    </div>
+  </div>
+  <div class="covers"><img src="cover_puls1.jpg" alt="Puls 1"><img src="cover_puls2.jpg" alt="Puls 2"><img src="cover_puls3.jpg" alt="Puls 3"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 data-t="warumTitel"></h2>
+  <p class="sub" data-t="warumSub"></p>
+  <div class="vorteile">
+    <div class="vorteil"><b data-t="v1t"></b><span data-t="v1"></span></div>
+    <div class="vorteil"><b data-t="v2t"></b><span data-t="v2"></span></div>
+    <div class="vorteil"><b data-t="v3t"></b><span data-t="v3"></span></div>
+    <div class="vorteil"><b data-t="v4t"></b><span data-t="v4"></span></div>
+  </div>
+</div></section>
+
+<section id="buecher"><div class="wrap">
+  <h2 data-t="buchTitel"></h2>
+  <p class="sub" data-t="buchSub"></p>
+  <div class="tabs" id="tabs"></div>
+  <div id="praes" class="praes"></div>
+</div></section>
+
+<section style="background:#fafbff" id="produkteBox"><div class="wrap">
+  <h2 data-t="produkteTitel"></h2>
+  <p class="sub" data-t="produkteSub"></p>
+  <div class="produkte" id="produkte"></div>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2 data-t="formTitel"></h2>
+  <p class="sub" data-t="formSub"></p>
+  <div class="formular">
+    <form id="form" autocomplete="on">
+      <div class="zwei">
+        <div class="feld"><label data-t="fVorname"></label><input name="vorname" required></div>
+        <div class="feld"><label data-t="fNachname"></label><input name="nachname" required></div>
+      </div>
+      <div class="feld"><label data-t="fFirma"></label><input name="firma"></div>
+      <div class="feld"><label data-t="fTel"></label><input name="tel" type="tel" value="+216 " required></div>
+      <div class="feld"><label data-t="fStrasse"></label><input name="strasse" required></div>
+      <div class="zwei">
+        <div class="feld"><label data-t="fOrt"></label><input name="ort" required></div>
+        <div class="feld"><label data-t="fPlz"></label><input name="plz" inputmode="numeric" required></div>
+      </div>
+      <div class="feld"><label data-t="fGouv"></label><select name="gouv" id="gouv" required></select></div>
+      <div class="feld"><label data-t="fCode"></label><input name="code" id="code" style="text-transform:uppercase"></div>
+      <div class="feld"><label data-t="fNotiz"></label><textarea name="notiz" rows="2"></textarea></div>
+      <div class="feld"><label style="font-weight:400"><input type="checkbox" name="ok" required style="width:auto"> <span data-t="fDaten"></span></label></div>
+      <div class="fehler" id="fehler"></div>
+      <button class="btn blau" type="submit" data-t="btnSenden"></button>
+      <p class="hinweis" data-t="fHinweis"></p>
+      <div class="ok" id="ok" data-t="danke"></div>
+    </form>
+    <div class="korb">
+      <h3 style="margin-top:0" data-t="korbTitel"></h3>
+      <table id="korb"></table>
+      <p class="summe" id="summe"></p>
+      <p class="hinweis" data-t="korbHinweis"></p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Valoris</b> · Zeppelinstraße 34 · 61352 Bad Homburg · Germany · <a href="https://valoris-recruiting.de" target="_blank">valoris-recruiting.de</a><br>
+  WhatsApp: <a id="waFooter" target="_blank">+49 163 3711071</a><br>
+  <span data-t="copyright"></span>
+</div></footer>
+
+<a class="wa-float" id="waFloat" target="_blank" title="WhatsApp">✆</a>
+
+<div id="leser">
+  <button class="zu" onclick="leserZu()">×</button>
+  <div class="bildbox"><img class="seite" id="leserBild" alt="" draggable="false"></div>
+  <div class="leiste">
+    <button onclick="blättern(-1)">‹</button>
+    <span id="leserNr"></span>
+    <button onclick="blättern(1)">›</button>
+  </div>
+</div>
+
+<script>
+const T = {
+ fr: { pill:"NIVEAU B2 · KENNTNISPRÜFUNG", titel:"Puls – l'allemand pour les soins infirmiers",
+   untertitel:"Trois livres, 46 stations hospitalières, 92 dialogues audio et 138 cas d'examen. Préparez votre travail en Allemagne et la Kenntnisprüfung.",
+   btnReserver:"Commander gratuitement en ligne", btnWa:"Commander par WhatsApp",
+   warumTitel:"Pourquoi Puls ?", warumSub:"Conçu par des professionnels de santé travaillant en Allemagne.",
+   v1t:"46 stations", v1:"Du premier jour à l'examen : urgences, chirurgie, psychiatrie, pédiatrie…",
+   v2t:"92 dialogues", v2:"Transmissions, appels au médecin, entretiens avec les patients.",
+   v3t:"Kenntnisprüfung", v3:"138 cas d'examen avec les 10 questions de l'examinateur et corrigés.",
+   v4t:"Livres imprimés", v4:"En couleur, livrés chez vous. Paiement en espèces à la livraison.",
+   produkteTitel:"Nos produits", produkteSub:"Choisissez les quantités. Le total est calculé automatiquement.",
+   apercu:"Feuilleter 30 pages", qte:"Quantité",
+   formTitel:"Commande en ligne gratuite", formSub:"Sans paiement en ligne. Notre partenaire en Tunisie vous appelle pour confirmer. Paiement en espèces à la livraison.",
+   fVorname:"Prénom *", fNachname:"Nom *", fFirma:"École / Entreprise (facultatif)", fTel:"Téléphone *",
+   fStrasse:"Adresse (rue, numéro) *", fOrt:"Ville *", fPlz:"Code postal *", fGouv:"Gouvernorat *",
+   fCode:"Code promo (facultatif)", fNotiz:"Remarque (facultatif)",
+   fDaten:"J'accepte que mes données soient utilisées pour traiter ma commande.",
+   btnSenden:"Envoyer la commande", fHinweis:"Après l'envoi, WhatsApp s'ouvre avec votre commande. Appuyez simplement sur « Envoyer ».",
+   danke:"Merci ! Votre commande est prête dans WhatsApp. Nous vous appelons bientôt.",
+   korbTitel:"Votre commande", korbLeer:"Aucun produit choisi.", rabatt:"Remise", liefer:"Livraison", total:"Total",
+   korbHinweis:"Prix en dinars tunisiens (TND), livraison selon accord téléphonique.",
+   errProdukt:"Veuillez choisir au moins un produit.", errTel:"Veuillez saisir un numéro de téléphone valide.",
+   errCode:"Ce code promo n'est pas valable.", choisir:"— choisir —",
+   copyright:"© 2026 Valoris. Tous droits réservés. Aperçu protégé – reproduction interdite.",
+   waText:"Bonjour, je souhaite commander les livres Puls.",
+   buchTitel:"Découvrez chaque livre", buchSub:"Trois livres, un seul objectif : réussir en Allemagne. Choisissez un livre pour voir ce qu'il vous apporte.",
+   lernen:"Ce que vous apprenez", fuerWen:"Pour qui ?", bestellen:"Commander ce livre" },
+ de: { pill:"NIVEAU B2 · KENNTNISPRÜFUNG", titel:"Puls – Deutsch für die Pflege",
+   untertitel:"Drei Bücher, 46 Stationen, 92 Hörtexte und 138 Prüfungsfälle. Vorbereitung auf die Arbeit in Deutschland und die Kenntnisprüfung.",
+   btnReserver:"Kostenlos online bestellen", btnWa:"Per WhatsApp bestellen",
+   warumTitel:"Warum Puls?", warumSub:"Entwickelt von Pflegefachkräften, die in Deutschland arbeiten.",
+   v1t:"46 Stationen", v1:"Vom ersten Arbeitstag bis zur Prüfung: Notaufnahme, Chirurgie, Psychiatrie, Pädiatrie …",
+   v2t:"92 Hörtexte", v2:"Übergaben, Arztanrufe, Patientengespräche.",
+   v3t:"Kenntnisprüfung", v3:"138 Prüfungsfälle mit den 10 Fragen des Prüfers und Lösungen.",
+   v4t:"Gedruckte Bücher", v4:"In Farbe, nach Hause geliefert. Barzahlung bei Lieferung.",
+   produkteTitel:"Unsere Produkte", produkteSub:"Wählen Sie die Anzahl. Die Summe wird automatisch berechnet.",
+   apercu:"30 Seiten ansehen", qte:"Anzahl",
+   formTitel:"Kostenlose Online-Bestellung", formSub:"Ohne Online-Zahlung. Unser Partner in Tunesien ruft Sie zur Bestätigung an. Barzahlung bei Lieferung.",
+   fVorname:"Vorname *", fNachname:"Nachname *", fFirma:"Schule / Firma (optional)", fTel:"Telefon *",
+   fStrasse:"Straße, Hausnummer *", fOrt:"Ort *", fPlz:"Postleitzahl *", fGouv:"Gouvernorat *",
+   fCode:"Rabattcode (optional)", fNotiz:"Bemerkung (optional)",
+   fDaten:"Ich bin einverstanden, dass meine Daten für die Bestellung verwendet werden.",
+   btnSenden:"Bestellung senden", fHinweis:"Nach dem Senden öffnet sich WhatsApp mit Ihrer Bestellung. Tippen Sie nur noch auf „Senden“.",
+   danke:"Danke! Ihre Bestellung ist in WhatsApp vorbereitet. Wir rufen Sie bald an.",
+   korbTitel:"Ihre Bestellung", korbLeer:"Noch kein Produkt gewählt.", rabatt:"Rabatt", liefer:"Lieferung", total:"Gesamt",
+   korbHinweis:"Preise in Tunesischen Dinar (TND), Lieferung nach telefonischer Absprache.",
+   errProdukt:"Bitte wählen Sie mindestens ein Produkt.", errTel:"Bitte geben Sie eine gültige Telefonnummer ein.",
+   errCode:"Dieser Rabattcode ist nicht gültig.", choisir:"— bitte wählen —",
+   copyright:"© 2026 Valoris. Alle Rechte vorbehalten. Geschützte Vorschau – Vervielfältigung verboten.",
+   waText:"Hallo, ich möchte die Puls-Bücher bestellen.",
+   buchTitel:"Lernen Sie jedes Buch kennen", buchSub:"Drei Bücher, ein Ziel: Erfolg in Deutschland. Wählen Sie ein Buch und sehen Sie, was es Ihnen bringt.",
+   lernen:"Das lernen Sie", fuerWen:"Für wen?", bestellen:"Dieses Buch bestellen" },
+ ar: { pill:"المستوى B2 · امتحان المعادلة", titel:"Puls – اللغة الألمانية للتمريض",
+   untertitel:"ثلاثة كتب، 46 محطة في المستشفى، 92 حوارًا صوتيًا و138 حالة امتحان. استعد للعمل في ألمانيا ولامتحان المعادلة.",
+   btnReserver:"اطلب مجانًا عبر الإنترنت", btnWa:"اطلب عبر واتساب",
+   warumTitel:"لماذا Puls؟", warumSub:"من إعداد مهنيين في التمريض يعملون في ألمانيا.",
+   v1t:"46 محطة", v1:"من أول يوم عمل حتى الامتحان: الطوارئ، الجراحة، الطب النفسي، طب الأطفال…",
+   v2t:"92 حوارًا", v2:"التسليم بين المناوبات، الاتصال بالطبيب، الحديث مع المرضى.",
+   v3t:"امتحان المعادلة", v3:"138 حالة امتحان مع أسئلة الممتحن العشرة والحلول.",
+   v4t:"كتب مطبوعة", v4:"بالألوان، توصيل إلى المنزل، الدفع نقدًا عند الاستلام.",
+   produkteTitel:"منتجاتنا", produkteSub:"اختر الكمية، ويُحسب المجموع تلقائيًا.",
+   apercu:"تصفح 30 صفحة", qte:"الكمية",
+   formTitel:"طلب مجاني عبر الإنترنت", formSub:"بدون دفع عبر الإنترنت. سيتصل بك شريكنا في تونس للتأكيد. الدفع نقدًا عند الاستلام.",
+   fVorname:"الاسم *", fNachname:"اللقب *", fFirma:"المدرسة / الشركة (اختياري)", fTel:"رقم الهاتف *",
+   fStrasse:"العنوان (الشارع، الرقم) *", fOrt:"المدينة *", fPlz:"الرمز البريدي *", fGouv:"الولاية *",
+   fCode:"رمز التخفيض (اختياري)", fNotiz:"ملاحظة (اختياري)",
+   fDaten:"أوافق على استعمال بياناتي لمعالجة الطلب.",
+   btnSenden:"إرسال الطلب", fHinweis:"بعد الإرسال يُفتح واتساب مع طلبك، اضغط فقط على «إرسال».",
+   danke:"شكرًا! طلبك جاهز في واتساب. سنتصل بك قريبًا.",
+   korbTitel:"طلبك", korbLeer:"لم تختر أي منتج بعد.", rabatt:"تخفيض", liefer:"التوصيل", total:"المجموع",
+   korbHinweis:"الأسعار بالدينار التونسي (TND)، التوصيل حسب الاتفاق الهاتفي.",
+   errProdukt:"يرجى اختيار منتج واحد على الأقل.", errTel:"يرجى إدخال رقم هاتف صحيح.",
+   errCode:"رمز التخفيض غير صالح.", choisir:"— اختر —",
+   copyright:"© 2026 Valoris. جميع الحقوق محفوظة. معاينة محمية – يمنع النسخ.",
+   waText:"مرحبًا، أريد طلب كتب Puls.",
+   buchTitel:"تعرّف على كل كتاب", buchSub:"ثلاثة كتب وهدف واحد: النجاح في ألمانيا. اختر كتابًا لترى ما يقدمه لك.",
+   lernen:"ماذا ستتعلم", fuerWen:"لمن هذا الكتاب؟", bestellen:"اطلب هذا الكتاب" },
+};
+const GOUV = ["Ariana","Béja","Ben Arous","Bizerte","Gabès","Gafsa","Jendouba","Kairouan","Kasserine","Kébili","Le Kef","Mahdia","La Manouba","Médenine","Monastir","Nabeul","Sfax","Sidi Bouzid","Siliana","Sousse","Tataouine","Tozeur","Tunis","Zaghouan"];
+let L = "fr";
+const menge = {}; PRODUKTE.forEach(p => menge[p.id] = 0);
+
+function t(k){ return (T[L] && T[L][k]) || T.fr[k] || ""; }
+function waLink(text){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+
+function sprache(l){
+  L = l; document.documentElement.lang = l; document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  ["waHero","waFloat","waFooter"].forEach(id => document.getElementById(id).href = waLink(t("waText")));
+  const g = document.getElementById("gouv"), alt = g.value;
+  g.innerHTML = '<option value="">' + t("choisir") + '</option>' + GOUV.map(x => '<option>' + x + '</option>').join("");
+  g.value = alt;
+  zeigeProdukte(); zeigePraes(); rechne();
+  try { localStorage.setItem("puls_lang", l); } catch(e) {}
+}
+
+function zeigeProdukte(){
+  document.getElementById("produkte").innerHTML = PRODUKTE.map(p => `
+    <div class="karte">
+      <div class="bild">${p.bild ? `<img src="${p.bild}" alt="" draggable="false">` : `<span class="ico">${p.id === "audio" ? "💿" : "📘"}</span>`}</div>
+      <div class="inhalt">
+        <h3>${p.name[L] || p.name.fr}</h3>
+        <div class="preis">${p.preis} ${WAEHRUNG}</div>
+        <div class="text">${p.text[L] || p.text.fr}</div>
+        ${p.vorschau ? `<button class="link" onclick="leserAuf('${p.vorschau}')">📖 ${t("apercu")}</button>` : ""}
+        <div class="menge"><span>${t("qte")}</span>
+          <button type="button" onclick="aendere('${p.id}',-1)">−</button>
+          <input type="number" min="0" value="${menge[p.id]}" onchange="setze('${p.id}',this.value)">
+          <button type="button" onclick="aendere('${p.id}',1)">+</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+let aktivBuch = "puls1";
+function zeigePraes(){
+  const b = PRODUKTE.filter(p => BUCHINFO[p.id]);
+  document.getElementById("tabs").innerHTML = b.map(p =>
+    `<button class="${p.id === aktivBuch ? "on" : ""}" onclick="aktivBuch='${p.id}';zeigePraes()">${p.name[L].split(" – ")[0]}</button>`).join("");
+  const p = PRODUKTE.find(x => x.id === aktivBuch), i = BUCHINFO[aktivBuch][L] || BUCHINFO[aktivBuch].fr;
+  document.getElementById("praes").innerHTML = `
+    <div><img class="cov" src="${p.bild}" alt="" draggable="false"></div>
+    <div>
+      <p class="slogan">${i.slogan}</p>
+      <p class="ptext">${i.text}</p>
+      <h4>${t("lernen")}</h4>
+      <ul>${i.punkte.map(x => `<li>${x}</li>`).join("")}</ul>
+      <h4>${t("fuerWen")}</h4>
+      <p class="ptext" style="margin:0">${i.fuer}</p>
+      <div class="fakten">${i.fakten.map(x => `<span>${x}</span>`).join("")}<span>${p.preis} ${WAEHRUNG}</span></div>
+      <div class="aktionen">
+        <button class="b1" onclick="menge['${p.id}']=Math.max(1,menge['${p.id}']);zeigeProdukte();rechne();document.getElementById('produkteBox').scrollIntoView({behavior:'smooth'})">🛒 ${t("bestellen")}</button>
+        <button class="b2" onclick="leserAuf('${p.vorschau}')">📖 ${t("apercu")}</button>
+      </div>
+    </div>`;
+}
+function aendere(id, d){ menge[id] = Math.max(0, (menge[id] || 0) + d); zeigeProdukte(); rechne(); }
+function setze(id, v){ menge[id] = Math.max(0, parseInt(v) || 0); rechne(); }
+
+function rabattProzent(){
+  const c = document.getElementById("code").value.trim().toUpperCase();
+  return c && RABATTCODES[c] !== undefined ? RABATTCODES[c] : 0;
+}
+function rechne(){
+  let summe = 0, zeilen = "";
+  PRODUKTE.forEach(p => { const m = menge[p.id]; if (m > 0) { const b = m * p.preis; summe += b;
+    zeilen += `<tr><td>${m} × ${p.name[L] || p.name.fr}</td><td>${b.toFixed(2)} ${WAEHRUNG}</td></tr>`; } });
+  const r = rabattProzent(), abzug = summe * r / 100;
+  if (r) zeilen += `<tr><td>${t("rabatt")} (${r} %)</td><td>− ${abzug.toFixed(2)} ${WAEHRUNG}</td></tr>`;
+  const lief = summe > 0 ? LIEFERUNG : 0;
+  if (lief) zeilen += `<tr><td>${t("liefer")}</td><td>${lief.toFixed(2)} ${WAEHRUNG}</td></tr>`;
+  const total = summe - abzug + lief;
+  document.getElementById("korb").innerHTML = zeilen || `<tr><td>${t("korbLeer")}</td><td></td></tr>`;
+  document.getElementById("summe").textContent = `${t("total")} : ${total.toFixed(2)} ${WAEHRUNG}`;
+  return { summe, r, abzug, lief, total };
+}
+
+document.getElementById("code").addEventListener("input", rechne);
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = document.getElementById("fehler"); err.textContent = "";
+  const k = rechne();
+  if (k.summe <= 0) { err.textContent = t("errProdukt"); return; }
+  const tel = (f.get("tel") || "").replace(/[^\d+]/g, "");
+  if (tel.replace(/\D/g, "").length < 8) { err.textContent = t("errTel"); return; }
+  const code = (f.get("code") || "").trim().toUpperCase();
+  if (code && !k.r) { err.textContent = t("errCode"); return; }
+  const nr = "R" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.floor(1000 + Math.random()*9000);
+  let msg = `*Commande Puls ${nr}*\n\n`;
+  PRODUKTE.forEach(p => { if (menge[p.id] > 0) msg += `• ${menge[p.id]} × ${p.name.fr} (${p.preis} ${WAEHRUNG})\n`; });
+  if (k.r) msg += `• Code ${code}: −${k.r} %\n`;
+  if (k.lief) msg += `• Livraison : ${k.lief} ${WAEHRUNG}\n`;
+  msg += `*Total : ${k.total.toFixed(2)} ${WAEHRUNG}*\n\n`;
+  msg += `Nom : ${f.get("vorname")} ${f.get("nachname")}\n`;
+  if (f.get("firma")) msg += `École/Entreprise : ${f.get("firma")}\n`;
+  msg += `Téléphone : ${f.get("tel")}\nAdresse : ${f.get("strasse")}, ${f.get("plz")} ${f.get("ort")}, ${f.get("gouv")}\n`;
+  if (f.get("notiz")) msg += `Remarque : ${f.get("notiz")}\n`;
+  msg += `Langue : ${L.toUpperCase()}\nSource : ${new URLSearchParams(location.search).get("src") || "site"}`;
+  if (GOOGLE_TABELLE) {
+    const m = {}; PRODUKTE.forEach(p => m[p.id] = menge[p.id]);
+    const daten = { nr, vorname: f.get("vorname"), nachname: f.get("nachname"), firma: f.get("firma"),
+      tel: f.get("tel"), strasse: f.get("strasse"), plz: f.get("plz"), ort: f.get("ort"), gouv: f.get("gouv"),
+      mengen: m, code, rabatt: k.r, lieferung: k.lief, total: Number(k.total.toFixed(2)), notiz: f.get("notiz"),
+      sprache: L, quelle: new URLSearchParams(location.search).get("src") || "site" };
+    try { fetch(GOOGLE_TABELLE, { method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(daten) }); } catch (x) {}
+  }
+  window.open(waLink(msg), "_blank");
+  document.getElementById("ok").style.display = "block";
+});
+
+/* Vorschau-Leser: nur Bilder mit Wasserzeichen, kein Speichern/Drucken */
+let leserBuch = "", leserSeite = 1; const MAX = 30;
+function leserAuf(b){ leserBuch = b; leserSeite = 1; zeigeSeite(); document.getElementById("leser").style.display = "flex"; }
+function leserZu(){ document.getElementById("leser").style.display = "none"; }
+function blättern(d){ leserSeite = Math.min(MAX, Math.max(1, leserSeite + d)); zeigeSeite(); }
+function zeigeSeite(){
+  document.getElementById("leserBild").src = `${leserBuch}_${String(leserSeite).padStart(2,"0")}.jpg`;
+  document.getElementById("leserNr").textContent = `${leserSeite} / ${MAX}`;
+}
+document.addEventListener("keydown", e => {
+  if (document.getElementById("leser").style.display === "flex") {
+    if (e.key === "ArrowRight") blättern(L === "ar" ? -1 : 1);
+    if (e.key === "ArrowLeft") blättern(L === "ar" ? 1 : -1);
+    if (e.key === "Escape") leserZu();
+  }
+  if ((e.ctrlKey || e.metaKey) && ["s","p","u"].includes(e.key.toLowerCase())) e.preventDefault();
+});
+document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => sprache(b.dataset.l));
+let start = "fr"; try { start = localStorage.getItem("puls_lang") || "fr"; } catch(e) {}
+sprache(start);
+</script>
+</body>
+</html>
