@@ -809,6 +809,12 @@ document.addEventListener("keydown", e => {
   } else if (e.key === "Escape") detailsZu();
   if ((e.ctrlKey || e.metaKey) && ["s","p","u"].includes(e.key.toLowerCase())) e.preventDefault();
 });
+/* Handy: mit dem Finger wischen zum Blättern */
+(function(){ let x0 = null;
+  $("leser").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("leser").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) blaettern((dx < 0 ? 1 : -1) * (L === "ar" ? -1 : 1)); }, { passive: true });
+})();
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 $("details").addEventListener("click", e => { if (e.target.id === "details") detailsZu(); });
 
