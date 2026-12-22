@@ -91,5 +91,67 @@
   "ort": "",
   "schluessel": "BQrV8KulWE3r5BZJEEEkyjqRjBGEwyTq80TnfuWic5G7ar9q43Ag1f3dyE2nBCGNqz31zCZaTUUNO6Vp"
  },
- "audio": "audio_pflege"
+ "audio": "audio_pflege",
+ "audio_dateien": [
+  {
+   "datei": "01.bin",
+   "name": "PulsPflege3_Track41.1.mp3",
+   "mb": 1.6
+  },
+  {
+   "datei": "02.bin",
+   "name": "PulsPflege3_Track41.2.mp3",
+   "mb": 1.4
+  },
+  {
+   "datei": "03.bin",
+   "name": "PulsPflege3_Track42.1.mp3",
+   "mb": 1.8
+  },
+  {
+   "datei": "04.bin",
+   "name": "PulsPflege3_Track42.2.mp3",
+   "mb": 1
+  },
+  {
+   "datei": "05.bin",
+   "name": "PulsPflege3_Track43.1.mp3",
+   "mb": 1.1
+  },
+  {
+   "datei": "06.bin",
+   "name": "PulsPflege3_Track43.2.mp3",
+   "mb": 1
+  },
+  {
+   "datei": "07.bin",
+   "name": "PulsPflege3_Track44.1.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "08.bin",
+   "name": "PulsPflege3_Track44.2.mp3",
+   "mb": 0.9
+  },
+  {
+   "datei": "09.bin",
+   "name": "PulsPflege3_Track45.1.mp3",
+   "mb": 1.6
+  },
+  {
+   "datei": "10.bin",
+   "name": "PulsPflege3_Track45.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "11.bin",
+   "name": "PulsPflege3_Track46.1.mp3",
+   "mb": 1.7
+  },
+  {
+   "datei": "12.bin",
+   "name": "PulsPflege3_Track46.2.mp3",
+   "mb": 0.9
+  }
+ ]
 }
