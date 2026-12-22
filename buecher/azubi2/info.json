@@ -86,5 +86,62 @@
   "paket": 20,
   "ort": "",
   "schluessel": "kPMo4fN5pWA70VjNCpM6cz5BVdjYAczT9zQ2ZatetL+6ycaCLmWwC0/60I7m7z2x6BPTX+oNmBwEvIE5"
- }
+ },
+ "audio_dateien": [
+  {
+   "datei": "01.bin",
+   "name": "Azubi2_Track01.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "02.bin",
+   "name": "Azubi2_Track02.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "03.bin",
+   "name": "Azubi2_Track03.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "04.bin",
+   "name": "Azubi2_Track04.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "05.bin",
+   "name": "Azubi2_Track05.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "06.bin",
+   "name": "Azubi2_Track06.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "07.bin",
+   "name": "Azubi2_Track07.mp3",
+   "mb": 0.6
+  },
+  {
+   "datei": "08.bin",
+   "name": "Azubi2_Track08.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "09.bin",
+   "name": "Azubi2_Track09.mp3",
+   "mb": 0.7
+  },
+  {
+   "datei": "10.bin",
+   "name": "Azubi2_Track10.mp3",
+   "mb": 0.5
+  },
+  {
+   "datei": "11.bin",
+   "name": "Azubi2_Track11.mp3",
+   "mb": 0.9
+  }
+ ]
 }
