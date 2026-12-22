@@ -1,384 +1,384 @@
 {
-  "_hilfe": "PULS – KATALOG. Hier änderst du Preise, Bücher, Rabattcodes und Kontakt. index.html und drucker.html musst du nie ändern. Preis null = in dieser Region noch nicht verkaufen ('bientôt'). Bei jeder Region: 'sprachen' = Sprachen der Seite in diesem Land (die erste ist Standard).",
-  "einstellungen": {
-    "whatsapp": "21699490072",
-    "whatsapp_anzeige": "+216 99 490 072",
-    "google_tabelle": "https://script.google.com/macros/s/AKfycbyOd8fEHol_Y5DyDFEj9m04zXkeLYzDd-r30n4WDyiVbB3RTMpoC5BIhYuXfxPb8NC9uQ/exec",
-    "paypal_client_id": "AX4t9VA-SXkiCWyCEi6gwVazYBnagjzocd94rDtdMTXCZTYpLXfQ7Doi8qPlPdW3GU_8rMv6pii2Rhrd",
-    "karte_erlauben": false,
-    "lieferung_tunesien": 8,
-    "vorschau_seiten": 30,
-    "rabattcodes": {
-      "PULS10": 10,
-      "SCHULE20": 20
-    },
-    "druck": {
-      "salt": "1a36f81ffd6f64766e74cc2f60f8a431",
-      "iter": 250000
-    },
-    "paypal_modus_hinweis": "Diese Client-ID ist die SANDBOX (Test). Für echtes Geld: Live-Client-ID eintragen und im Google-Skript PAYPAL_MODUS = 'live'."
+ "_hilfe": "PULS – KATALOG. Hier änderst du Preise, Bücher, Rabattcodes und Kontakt. index.html und drucker.html musst du nie ändern. Preis null = in dieser Region noch nicht verkaufen ('bientôt'). Bei jeder Region: 'sprachen' = Sprachen der Seite in diesem Land (die erste ist Standard).",
+ "einstellungen": {
+  "whatsapp": "21699490072",
+  "whatsapp_anzeige": "+216 99 490 072",
+  "google_tabelle": "https://script.google.com/macros/s/AKfycbyOd8fEHol_Y5DyDFEj9m04zXkeLYzDd-r30n4WDyiVbB3RTMpoC5BIhYuXfxPb8NC9uQ/exec",
+  "paypal_client_id": "AX4t9VA-SXkiCWyCEi6gwVazYBnagjzocd94rDtdMTXCZTYpLXfQ7Doi8qPlPdW3GU_8rMv6pii2Rhrd",
+  "karte_erlauben": false,
+  "lieferung_tunesien": 8,
+  "vorschau_seiten": 30,
+  "rabattcodes": {
+   "PULS10": 10,
+   "SCHULE20": 20
   },
-  "regionen": {
-    "TN": {
-      "art": "druck",
-      "waehrung": "TND",
-      "flagge": "🇹🇳",
-      "sprachen": [
-        "fr",
-        "ar",
-        "de"
-      ],
-      "anzeige": "Tunisie · تونس",
-      "name": {
-        "fr": "Tunisie",
-        "de": "Tunesien",
-        "ar": "تونس",
-        "en": "Tunisia"
-      }
-    },
-    "EG": {
-      "art": "pdf",
-      "waehrung": "EUR",
-      "flagge": "🇪🇬",
-      "sprachen": [
-        "ar",
-        "en",
-        "de"
-      ],
-      "anzeige": "مصر · Egypt",
-      "name": {
-        "fr": "Égypte",
-        "de": "Ägypten",
-        "ar": "مصر",
-        "en": "Egypt"
-      }
-    },
-    "MA": {
-      "art": "pdf",
-      "waehrung": "EUR",
-      "flagge": "🇲🇦",
-      "sprachen": [
-        "ar",
-        "fr",
-        "de"
-      ],
-      "anzeige": "المغرب · Maroc",
-      "name": {
-        "fr": "Maroc",
-        "de": "Marokko",
-        "ar": "المغرب",
-        "en": "Morocco"
-      }
-    },
-    "EU": {
-      "art": "pdf",
-      "waehrung": "EUR",
-      "flagge": "🇩🇪",
-      "sprachen": [
-        "de"
-      ],
-      "anzeige": "Deutschland & EU",
-      "name": {
-        "fr": "Allemagne et UE",
-        "de": "Deutschland & EU",
-        "ar": "ألمانيا والاتحاد الأوروبي",
-        "en": "Germany & EU"
-      }
-    },
-    "WELT": {
-      "art": "pdf",
-      "waehrung": "EUR",
-      "flagge": "🌍",
-      "sprachen": [
-        "de",
-        "en"
-      ],
-      "anzeige": "Andere Länder · Other countries",
-      "name": {
-        "fr": "Autres pays",
-        "de": "Andere Länder",
-        "ar": "دول أخرى",
-        "en": "Other countries"
-      }
-    }
+  "druck": {
+   "salt": "1a36f81ffd6f64766e74cc2f60f8a431",
+   "iter": 250000
   },
-  "serien": [
-    {
-      "id": "pflege",
-      "name": {
-        "fr": "Puls Pflege",
-        "de": "Puls Pflege",
-        "ar": "Puls Pflege – التمريض",
-        "en": "Puls Pflege"
-      }
-    },
-    {
-      "id": "azubi",
-      "name": {
-        "fr": "Puls Azubi",
-        "de": "Puls Azubi",
-        "ar": "Puls Azubi – التكوين المهني",
-        "en": "Puls Azubi"
-      }
-    },
-    {
-      "id": "integration",
-      "name": {
-        "fr": "Puls Integration",
-        "de": "Puls Integration",
-        "ar": "Puls Integration – الاندماج",
-        "en": "Puls Integration"
-      }
-    },
-    {
-      "id": "medizin",
-      "name": {
-        "fr": "Puls Medizin",
-        "de": "Puls Medizin",
-        "ar": "Puls Medizin – الطب",
-        "en": "Puls Medizin"
-      }
-    },
-    {
-      "id": "ata",
-      "name": {
-        "fr": "Puls ATA",
-        "de": "Puls ATA",
-        "ar": "Puls ATA – التخدير",
-        "en": "Puls ATA"
-      }
-    },
-    {
-      "id": "ota",
-      "name": {
-        "fr": "Puls OTA",
-        "de": "Puls OTA",
-        "ar": "Puls OTA – غرفة العمليات",
-        "en": "Puls OTA"
-      }
-    },
-    {
-      "id": "audio",
-      "name": {
-        "fr": "CD audio",
-        "de": "Audio-CDs",
-        "ar": "أقراص صوتية",
-        "en": "Audio CDs"
-      }
-    }
-  ],
-  "produkte": [
-    {
-      "id": "pflege1",
-      "preise": {
-        "TN": 30,
-        "EU": 14.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 13.99
-      }
-    },
-    {
-      "id": "pflege2",
-      "preise": {
-        "TN": 30,
-        "EU": 14.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 13.99
-      }
-    },
-    {
-      "id": "pflege3",
-      "preise": {
-        "TN": 38,
-        "EU": 19.99,
-        "EG": 9.99,
-        "MA": 9.99,
-        "WELT": 18.99
-      }
-    },
-    {
-      "id": "azubi1",
-      "preise": {
-        "TN": null,
-        "EU": 14.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 13.99
-      }
-    },
-    {
-      "id": "azubi2",
-      "preise": {
-        "TN": null,
-        "EU": 14.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 13.99
-      }
-    },
-    {
-      "id": "integration_ar",
-      "preise": {
-        "TN": null,
-        "EU": 13.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 12.99
-      }
-    },
-    {
-      "id": "integration_en",
-      "preise": {
-        "TN": null,
-        "EU": 13.99,
-        "EG": 8.99,
-        "MA": 8.99,
-        "WELT": 12.99
-      }
-    },
-    {
-      "id": "audio_pflege",
-      "preise": {
-        "TN": 2
-      }
-    },
-    {
-      "id": "audio_azubi",
-      "preise": {
-        "TN": null
-      }
-    }
-  ],
-  "werbung": {
-    "zeigen": true,
-    "jahr": "2027",
-    "buecher": [
-      {
-        "id": "medizin1",
-        "name": "Puls Medizin 1",
-        "serie": "medizin",
-        "cover": "werbung/medizin1.jpg",
-        "text": {
-          "de": "C1 für Ärztinnen und Ärzte",
-          "fr": "C1 pour médecins",
-          "ar": "مستوى C1 للأطباء",
-          "en": "C1 for doctors"
-        }
-      },
-      {
-        "id": "medizin2",
-        "name": "Puls Medizin 2",
-        "serie": "medizin",
-        "cover": "werbung/medizin2.jpg",
-        "text": {
-          "de": "C1 für Ärztinnen und Ärzte",
-          "fr": "C1 pour médecins",
-          "ar": "مستوى C1 للأطباء",
-          "en": "C1 for doctors"
-        }
-      },
-      {
-        "id": "medizin3",
-        "name": "Puls Medizin 3",
-        "serie": "medizin",
-        "cover": "werbung/medizin3.jpg",
-        "text": {
-          "de": "C1 für Ärztinnen und Ärzte",
-          "fr": "C1 pour médecins",
-          "ar": "مستوى C1 للأطباء",
-          "en": "C1 for doctors"
-        }
-      },
-      {
-        "id": "medizin_fsp",
-        "name": "Puls Medizin FSP",
-        "serie": "medizin",
-        "cover": "werbung/medizin_fsp.jpg",
-        "text": {
-          "de": "Fachsprachprüfung & Kenntnisprüfung",
-          "fr": "Examen FSP et Kenntnisprüfung",
-          "ar": "امتحان اللغة المهنية FSP والمعادلة",
-          "en": "FSP & Kenntnisprüfung exam"
-        }
-      },
-      {
-        "id": "ata1",
-        "name": "Puls ATA 1",
-        "serie": "ata",
-        "cover": "werbung/ata1.jpg",
-        "text": {
-          "de": "Anästhesietechnische Assistenz, B2",
-          "fr": "Assistance technique en anesthésie, B2",
-          "ar": "مساعد تقني في التخدير، B2",
-          "en": "Anaesthesia technical assistant, B2"
-        }
-      },
-      {
-        "id": "ata2",
-        "name": "Puls ATA 2",
-        "serie": "ata",
-        "cover": "werbung/ata2.jpg",
-        "text": {
-          "de": "Anästhesie in den OP-Bereichen, B2",
-          "fr": "L'anesthésie au bloc opératoire, B2",
-          "ar": "التخدير في أقسام العمليات، B2",
-          "en": "Anaesthesia in the OR areas, B2"
-        }
-      },
-      {
-        "id": "ata3",
-        "name": "Puls ATA 3",
-        "serie": "ata",
-        "cover": "werbung/ata3.jpg",
-        "text": {
-          "de": "Kenntnisprüfung mit Fallbeispielen",
-          "fr": "Kenntnisprüfung avec cas cliniques",
-          "ar": "امتحان المعادلة مع حالات",
-          "en": "Kenntnisprüfung with case studies"
-        }
-      },
-      {
-        "id": "ota1",
-        "name": "Puls OTA 1",
-        "serie": "ota",
-        "cover": "werbung/ota1.jpg",
-        "text": {
-          "de": "Operationstechnische Assistenz, B2",
-          "fr": "Assistance technique opératoire, B2",
-          "ar": "مساعد تقني في العمليات، B2",
-          "en": "Surgical technical assistant, B2"
-        }
-      },
-      {
-        "id": "ota2",
-        "name": "Puls OTA 2",
-        "serie": "ota",
-        "cover": "werbung/ota2.jpg",
-        "text": {
-          "de": "OP-Bereiche, B2",
-          "fr": "Les blocs opératoires, B2",
-          "ar": "أقسام العمليات، B2",
-          "en": "Operating areas, B2"
-        }
-      },
-      {
-        "id": "ota3",
-        "name": "Puls OTA 3",
-        "serie": "ota",
-        "cover": "werbung/ota3.jpg",
-        "text": {
-          "de": "Kenntnisprüfung mit Fallbeispielen",
-          "fr": "Kenntnisprüfung avec cas cliniques",
-          "ar": "امتحان المعادلة مع حالات",
-          "en": "Kenntnisprüfung with case studies"
-        }
-      }
-    ],
-    "videos": {
-      "de": "",
-      "ar": ""
-    }
+  "paypal_modus_hinweis": "Diese Client-ID ist die SANDBOX (Test). Für echtes Geld: Live-Client-ID eintragen und im Google-Skript PAYPAL_MODUS = 'live'."
+ },
+ "regionen": {
+  "TN": {
+   "art": "druck",
+   "waehrung": "TND",
+   "flagge": "🇹🇳",
+   "sprachen": [
+    "fr",
+    "ar",
+    "de"
+   ],
+   "anzeige": "Tunisie · تونس",
+   "name": {
+    "fr": "Tunisie",
+    "de": "Tunesien",
+    "ar": "تونس",
+    "en": "Tunisia"
+   }
+  },
+  "EG": {
+   "art": "pdf",
+   "waehrung": "EUR",
+   "flagge": "🇪🇬",
+   "sprachen": [
+    "ar",
+    "en",
+    "de"
+   ],
+   "anzeige": "مصر · Egypt",
+   "name": {
+    "fr": "Égypte",
+    "de": "Ägypten",
+    "ar": "مصر",
+    "en": "Egypt"
+   }
+  },
+  "MA": {
+   "art": "pdf",
+   "waehrung": "EUR",
+   "flagge": "🇲🇦",
+   "sprachen": [
+    "ar",
+    "fr",
+    "de"
+   ],
+   "anzeige": "المغرب · Maroc",
+   "name": {
+    "fr": "Maroc",
+    "de": "Marokko",
+    "ar": "المغرب",
+    "en": "Morocco"
+   }
+  },
+  "EU": {
+   "art": "pdf",
+   "waehrung": "EUR",
+   "flagge": "🇩🇪",
+   "sprachen": [
+    "de"
+   ],
+   "anzeige": "Deutschland & EU",
+   "name": {
+    "fr": "Allemagne et UE",
+    "de": "Deutschland & EU",
+    "ar": "ألمانيا والاتحاد الأوروبي",
+    "en": "Germany & EU"
+   }
+  },
+  "WELT": {
+   "art": "pdf",
+   "waehrung": "EUR",
+   "flagge": "🌍",
+   "sprachen": [
+    "de",
+    "en"
+   ],
+   "anzeige": "Andere Länder · Other countries",
+   "name": {
+    "fr": "Autres pays",
+    "de": "Andere Länder",
+    "ar": "دول أخرى",
+    "en": "Other countries"
+   }
   }
+ },
+ "serien": [
+  {
+   "id": "pflege",
+   "name": {
+    "fr": "Puls Pflege",
+    "de": "Puls Pflege",
+    "ar": "Puls Pflege – التمريض",
+    "en": "Puls Pflege"
+   }
+  },
+  {
+   "id": "azubi",
+   "name": {
+    "fr": "Puls Azubi",
+    "de": "Puls Azubi",
+    "ar": "Puls Azubi – التكوين المهني",
+    "en": "Puls Azubi"
+   }
+  },
+  {
+   "id": "integration",
+   "name": {
+    "fr": "Puls Integration",
+    "de": "Puls Integration",
+    "ar": "Puls Integration – الاندماج",
+    "en": "Puls Integration"
+   }
+  },
+  {
+   "id": "medizin",
+   "name": {
+    "fr": "Puls Medizin",
+    "de": "Puls Medizin",
+    "ar": "Puls Medizin – الطب",
+    "en": "Puls Medizin"
+   }
+  },
+  {
+   "id": "ata",
+   "name": {
+    "fr": "Puls ATA",
+    "de": "Puls ATA",
+    "ar": "Puls ATA – التخدير",
+    "en": "Puls ATA"
+   }
+  },
+  {
+   "id": "ota",
+   "name": {
+    "fr": "Puls OTA",
+    "de": "Puls OTA",
+    "ar": "Puls OTA – غرفة العمليات",
+    "en": "Puls OTA"
+   }
+  },
+  {
+   "id": "audio",
+   "name": {
+    "fr": "CD audio",
+    "de": "Audio-CDs",
+    "ar": "أقراص صوتية",
+    "en": "Audio CDs"
+   }
+  }
+ ],
+ "produkte": [
+  {
+   "id": "pflege1",
+   "preise": {
+    "TN": 30,
+    "EU": 14.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 13.99
+   }
+  },
+  {
+   "id": "pflege2",
+   "preise": {
+    "TN": 30,
+    "EU": 14.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 13.99
+   }
+  },
+  {
+   "id": "pflege3",
+   "preise": {
+    "TN": 38,
+    "EU": 19.99,
+    "EG": 9.99,
+    "MA": 9.99,
+    "WELT": 18.99
+   }
+  },
+  {
+   "id": "azubi1",
+   "preise": {
+    "TN": null,
+    "EU": 14.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 13.99
+   }
+  },
+  {
+   "id": "azubi2",
+   "preise": {
+    "TN": null,
+    "EU": 14.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 13.99
+   }
+  },
+  {
+   "id": "integration_ar",
+   "preise": {
+    "TN": null,
+    "EU": 13.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 12.99
+   }
+  },
+  {
+   "id": "integration_en",
+   "preise": {
+    "TN": null,
+    "EU": 13.99,
+    "EG": 8.99,
+    "MA": 8.99,
+    "WELT": 12.99
+   }
+  },
+  {
+   "id": "audio_pflege",
+   "preise": {
+    "TN": 2
+   }
+  },
+  {
+   "id": "audio_azubi",
+   "preise": {
+    "TN": 2
+   }
+  }
+ ],
+ "werbung": {
+  "zeigen": true,
+  "jahr": "2027",
+  "buecher": [
+   {
+    "id": "medizin1",
+    "name": "Puls Medizin 1",
+    "serie": "medizin",
+    "cover": "werbung/medizin1.jpg",
+    "text": {
+     "de": "C1 für Ärztinnen und Ärzte",
+     "fr": "C1 pour médecins",
+     "ar": "مستوى C1 للأطباء",
+     "en": "C1 for doctors"
+    }
+   },
+   {
+    "id": "medizin2",
+    "name": "Puls Medizin 2",
+    "serie": "medizin",
+    "cover": "werbung/medizin2.jpg",
+    "text": {
+     "de": "C1 für Ärztinnen und Ärzte",
+     "fr": "C1 pour médecins",
+     "ar": "مستوى C1 للأطباء",
+     "en": "C1 for doctors"
+    }
+   },
+   {
+    "id": "medizin3",
+    "name": "Puls Medizin 3",
+    "serie": "medizin",
+    "cover": "werbung/medizin3.jpg",
+    "text": {
+     "de": "C1 für Ärztinnen und Ärzte",
+     "fr": "C1 pour médecins",
+     "ar": "مستوى C1 للأطباء",
+     "en": "C1 for doctors"
+    }
+   },
+   {
+    "id": "medizin_fsp",
+    "name": "Puls Medizin FSP",
+    "serie": "medizin",
+    "cover": "werbung/medizin_fsp.jpg",
+    "text": {
+     "de": "Fachsprachprüfung & Kenntnisprüfung",
+     "fr": "Examen FSP et Kenntnisprüfung",
+     "ar": "امتحان اللغة المهنية FSP والمعادلة",
+     "en": "FSP & Kenntnisprüfung exam"
+    }
+   },
+   {
+    "id": "ata1",
+    "name": "Puls ATA 1",
+    "serie": "ata",
+    "cover": "werbung/ata1.jpg",
+    "text": {
+     "de": "Anästhesietechnische Assistenz, B2",
+     "fr": "Assistance technique en anesthésie, B2",
+     "ar": "مساعد تقني في التخدير، B2",
+     "en": "Anaesthesia technical assistant, B2"
+    }
+   },
+   {
+    "id": "ata2",
+    "name": "Puls ATA 2",
+    "serie": "ata",
+    "cover": "werbung/ata2.jpg",
+    "text": {
+     "de": "Anästhesie in den OP-Bereichen, B2",
+     "fr": "L'anesthésie au bloc opératoire, B2",
+     "ar": "التخدير في أقسام العمليات، B2",
+     "en": "Anaesthesia in the OR areas, B2"
+    }
+   },
+   {
+    "id": "ata3",
+    "name": "Puls ATA 3",
+    "serie": "ata",
+    "cover": "werbung/ata3.jpg",
+    "text": {
+     "de": "Kenntnisprüfung mit Fallbeispielen",
+     "fr": "Kenntnisprüfung avec cas cliniques",
+     "ar": "امتحان المعادلة مع حالات",
+     "en": "Kenntnisprüfung with case studies"
+    }
+   },
+   {
+    "id": "ota1",
+    "name": "Puls OTA 1",
+    "serie": "ota",
+    "cover": "werbung/ota1.jpg",
+    "text": {
+     "de": "Operationstechnische Assistenz, B2",
+     "fr": "Assistance technique opératoire, B2",
+     "ar": "مساعد تقني في العمليات، B2",
+     "en": "Surgical technical assistant, B2"
+    }
+   },
+   {
+    "id": "ota2",
+    "name": "Puls OTA 2",
+    "serie": "ota",
+    "cover": "werbung/ota2.jpg",
+    "text": {
+     "de": "OP-Bereiche, B2",
+     "fr": "Les blocs opératoires, B2",
+     "ar": "أقسام العمليات، B2",
+     "en": "Operating areas, B2"
+    }
+   },
+   {
+    "id": "ota3",
+    "name": "Puls OTA 3",
+    "serie": "ota",
+    "cover": "werbung/ota3.jpg",
+    "text": {
+     "de": "Kenntnisprüfung mit Fallbeispielen",
+     "fr": "Kenntnisprüfung avec cas cliniques",
+     "ar": "امتحان المعادلة مع حالات",
+     "en": "Kenntnisprüfung with case studies"
+    }
+   }
+  ],
+  "videos": {
+   "de": "",
+   "ar": ""
+  }
+ }
 }

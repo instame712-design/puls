@@ -68,6 +68,8 @@ h2 { font-size: 30px; margin: 0 0 8px; }
 .karte .preis { font-size: 22px; font-weight: 800; color: var(--blau); }
 .karte .preis.folgt { font-size: 15px; color: var(--grau); font-weight:700; }
 .karte .text { color: var(--grau); font-size: 14px; flex:1; }
+.produkte .gruppe { grid-column: 1 / -1; margin: 14px 0 0; font-size: 20px; color: var(--navy); border-bottom: 2px solid #e3e9f7; padding-bottom: 6px; }
+.produkte .gruppe:first-child { margin-top: 0; }
 .karte .audio { background:#e9fbf0; color:#0f7a3d; border-radius:10px; padding:5px 10px; font-weight:700; font-size:13px; align-self:flex-start; }
 .karte .links { display:flex; gap:14px; flex-wrap:wrap; }
 .menge { display:flex; align-items:center; gap: 8px; }
@@ -547,15 +549,22 @@ function alles(){
 }
 
 /* ===================== Bücher anzeigen ===================== */
+/* Serie eines Produkts: eine CD gehört zur Serie des Buches, das auf sie zeigt (info.audio) */
+function serieVon(id){
+  const b = B[id]; if (b.art !== "cd") return b.serie;
+  const buch = K.produkte.find(p => B[p.id].art === "buch" && B[p.id].audio === id);
+  return buch ? B[buch.id].serie : b.serie;
+}
 function sichtbar(){
   return K.produkte.filter(p => {
     const b = B[p.id];
-    if (SERIE !== "alle" && b.serie !== SERIE) return false;
+    if (SERIE !== "alle" && serieVon(p.id) !== SERIE) return false;
     if (ist().art === "pdf" && b.art !== "buch") return false;     // CDs nur in Tunesien
-    if (ist().art === "druck" && b.art === "cd" && preis(p) == null) return false;
     return true;
   });
 }
+/* Audio inklusive (PDF-Länder): Buch hat eine Audio-CD in der Serie */
+function hatAudio(b){ return !!(b.audio || (b.audio_dateien || []).length); }
 function heroCovers(){
   const c = K.produkte.filter(p => B[p.id].art === "buch").slice(0, 5);
   const n = c.length, box = $("heroCovers");
@@ -565,13 +574,13 @@ function heroCovers(){
   }).join("");
 }
 function chips(){
-  const merk = SERIE; SERIE = "alle"; const benutzt = new Set(sichtbar().map(p => B[p.id].serie)); SERIE = benutzt.has(merk) ? merk : "alle";
+  const merk = SERIE; SERIE = "alle"; const benutzt = new Set(sichtbar().map(p => serieVon(p.id))); SERIE = benutzt.has(merk) ? merk : "alle";
   const s = [{ id:"alle", name:{ fr:t("alle"), de:t("alle"), ar:t("alle") } }].concat(K.serien.filter(x => benutzt.has(x.id)));
   $("chips").innerHTML = s.map(x => `<button class="${x.id === SERIE ? "on" : ""}" onclick="SERIE='${x.id}';chips();produkte()">${esc(tx(x.name))}</button>`).join("");
 }
 function produkte(){ setTimeout(animieren, 0);
   const druck = ist().art === "druck", w = ist().waehrung;
-  $("produkte").innerHTML = sichtbar().map(p => {
+  const karte = p => {
     const b = B[p.id], pr = preis(p), hat = pr != null;
     const bild = b.art === "buch" ? `<img src="${ordner(p.id)}cover.jpg" alt="" draggable="false" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ico',textContent:'📘'}))">` : `<span class="ico">${b.icon || "📘"}</span>`;
     let kauf = "";
@@ -586,13 +595,20 @@ function produkte(){ setTimeout(animieren, 0);
         <h3>${esc(tx(b.name))}</h3>
         <div class="preis ${hat ? "" : "folgt"}">${hat ? geld(pr, w) : t("bientot")}</div>
         <div class="text">${esc(tx(b.kurz))}</div>
-        ${!druck && (b.audio_dateien || []).length && hat ? `<div class="audio">${t("audioInkl")}</div>` : ""}
+        ${!druck && hatAudio(b) && hat ? `<div class="audio">${t("audioInkl")}</div>` : ""}
         <div class="links">
           ${b.praes && (b.praes.fr || b.praes.de) ? `<button class="link" onclick="details('${p.id}')">ℹ ${t("details")}</button>` : ""}
           ${b.vorschau ? `<button class="link" onclick="leserAuf('${p.id}')">📖 ${t("apercu")}</button>` : ""}
         </div>
         ${kauf}
       </div></div>`;
+  };
+  // nach Serien gruppiert: Pflege (+ CD), Azubi (+ CD), Integration …
+  const liste = sichtbar();
+  $("produkte").innerHTML = K.serien.map(s => {
+    const teil = liste.filter(p => serieVon(p.id) === s.id);
+    if (!teil.length) return "";
+    return (SERIE === "alle" ? `<h3 class="gruppe">${esc(tx(s.name))}</h3>` : "") + teil.map(karte).join("");
   }).join("");
 }
 function details(id){
@@ -608,7 +624,7 @@ function details(id){
       <ul>${(i.punkte || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <h4>${t("fuerWen")}</h4>
       <p class="ptext" style="margin:0">${esc(i.fuer)}</p>
-      <div class="fakten">${b.seiten ? `<span>${b.seiten} ${t("seiten")}</span>` : ""}${(i.fakten || []).map(x => `<span>${esc(x)}</span>`).join("")}${ist().art === "pdf" && (b.audio_dateien || []).length ? `<span>${t("audioInkl")}</span>` : ""}<span>${hat ? geld(pr, ist().waehrung) : t("bientot")}</span></div>
+      <div class="fakten">${b.seiten ? `<span>${b.seiten} ${t("seiten")}</span>` : ""}${(i.fakten || []).map(x => `<span>${esc(x)}</span>`).join("")}${ist().art === "pdf" && hatAudio(b) ? `<span>${t("audioInkl")}</span>` : ""}<span>${hat ? geld(pr, ist().waehrung) : t("bientot")}</span></div>
       <div class="aktionen">
         ${hat ? `<button class="btn blau" onclick="bestelleEins('${id}')">🛒 ${t("bestellen")}</button>` : ""}
         ${b.vorschau ? `<button class="btn weiss" style="border:2px solid var(--blau)" onclick="leserAuf('${id}')">📖 ${t("apercu")}</button>` : ""}
