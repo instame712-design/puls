@@ -36,6 +36,9 @@ input:focus{outline:none;border-color:var(--blau)}
 .buch{border:2px solid #cfd8ee;border-radius:12px;padding:14px;cursor:pointer;text-align:center;font-weight:700}
 .buch small{display:block;font-weight:400;color:var(--grau);margin-top:4px}
 .buch.an{border-color:var(--blau);background:#eef3ff;color:var(--blau)}
+.buch.cd{border-style:dashed}
+.buch.cd.an{border-color:var(--gruen);background:#e9fbf0;color:var(--gruen)}
+.buch.aus{opacity:.45;cursor:not-allowed}
 button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 button.gross:disabled{background:#9fb0d9;cursor:wait}
 .fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
@@ -79,11 +82,11 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
 
   <div class="box" id="s2" style="display:none">
     <div class="test" id="testhinweis" style="display:none">⚠ MODE TEST : le compteur n'est pas encore relié au tableau Google. Les impressions sont comptées seulement sur ce PC.</div>
-    <h2>Imprimer des livres</h2>
-    <p class="sub">Chaque exemplaire est compté et reçoit un numéro.</p>
-    <label>Livre</label>
+    <h2>Imprimer des livres · Graver des CD</h2>
+    <p class="sub">Chaque exemplaire (livre ou CD) est compté.</p>
+    <label>Livre ou CD</label>
     <div class="buecher" id="buecher"></div>
-    <label for="anzahl">Nombre d'exemplaires</label>
+    <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
     <input id="anzahl" type="number" min="1" max="500" value="1">
     <label for="kunde">Commande / client (ex. R261123-4821 ou « École Sousse »)</label>
     <input id="kunde" type="text" maxlength="80" placeholder="obligatoire">
@@ -141,7 +144,13 @@ async function start(){
     const infos = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
     K.produkte.forEach((p, i) => { const b = infos[i];
       if (b && b.druck && b.druck.teile && b.druck.schluessel) MAN.buecher[p.id] = { name: b.name.fr, seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
-        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/" }; });
+        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/",
+        audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; });
+    /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
+    MAN.cds = {};
+    K.produkte.forEach((p, i) => { const b = infos[i]; if (!b || b.art !== "cd") return;
+      const quellen = Object.keys(MAN.buecher).filter(id => MAN.buecher[id].audio === p.id);
+      MAN.cds[p.id] = { name: b.name.fr, quellen, pisten: quellen.reduce((n, id) => n + MAN.buecher[id].audio_dateien.length, 0) }; });
   }
   catch(e) { zeige("s1"); $("f1").textContent = "Impossible de charger les livres. Vérifiez Internet."; return; }
   zeige("s1"); $("code").focus();
@@ -163,9 +172,15 @@ $("los").onclick = async () => {
 
 function baueBuecher(){
   $("buecher").innerHTML = Object.entries(MAN.buecher).map(([id,b]) =>
-    `<div class="buch" data-id="${id}">${b.name}<small>${b.seiten} pages</small></div>`).join("");
+    `<div class="buch" data-id="${id}">${b.name}<small>${b.seiten} pages</small></div>`).join("") +
+    Object.entries(MAN.cds || {}).map(([id,c]) =>
+    `<div class="buch cd ${c.pisten ? "" : "aus"}" data-id="${id}" data-cd="1">💿 ${c.name}<small>${c.pisten ? c.pisten + " pistes audio" : "audio pas encore disponible"}</small></div>`).join("");
   document.querySelectorAll(".buch").forEach(d => d.onclick = () => {
-    document.querySelectorAll(".buch").forEach(x => x.classList.remove("an")); d.classList.add("an"); BUCH = d.dataset.id; });
+    if (d.classList.contains("aus")) return;
+    document.querySelectorAll(".buch").forEach(x => x.classList.remove("an")); d.classList.add("an"); BUCH = d.dataset.id;
+    const cd = !!d.dataset.cd;
+    $("drucken").textContent = cd ? "Préparer les fichiers du CD" : "Imprimer";
+    $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires"; });
 }
 
 /* Zähler: Google-Tabelle (echt) oder Testmodus (nur dieser PC) */
@@ -175,7 +190,7 @@ async function reservieren(buch, anzahl, kunde){
     try { localStorage.setItem("test_" + buch, z + anzahl); } catch(e) {}
     return { ok:true, von:z + 1, bis:z + anzahl };
   }
-  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: MAN.buecher[buch].name, anzahl, kunde });
+  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: (MAN.buecher[buch] || MAN.cds[buch]).name, anzahl, kunde });
   const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
   return r.json();
 }
@@ -191,6 +206,8 @@ $("drucken").onclick = async () => {
   if (anzahl < 1 || anzahl > 500) { f.textContent = "Nombre d'exemplaires : entre 1 et 500."; return; }
   if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; return; }
   laeuft = true; $("drucken").disabled = true;
+  if (MAN.cds && MAN.cds[BUCH]) { try { await cdMachen(BUCH, anzahl, kunde); } catch(e) { f.textContent = e.message || "Erreur."; }
+    laeuft = false; $("drucken").disabled = false; return; }
   const urls = [];
   try {
     fortschritt(0, "Enregistrement de l'impression…");
@@ -236,6 +253,47 @@ $("drucken").onclick = async () => {
   }
 };
 
+/* ===== Audio-CD: MP3 entschlüsseln, als ZIP speichern, dann brennen ===== */
+async function cdMachen(id, anzahl, kunde){
+  const c = MAN.cds[id];
+  if (!c.pisten) throw new Error("L'audio de ce CD n'est pas encore disponible.");
+  fortschritt(0, "Enregistrement…");
+  const res = await reservieren(id, anzahl, kunde);
+  if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Refusé.");
+  const dateien = []; let n = 0;
+  for (const bid of c.quellen) {
+    const b = MAN.buecher[bid], key = await buchSchluessel(bid);
+    const ort = (b.audio_ort || "buecher/" + bid + "/audio/").replace(/\/?$/, "/");
+    for (const a of b.audio_dateien) {
+      dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(ort + a.datei, key)) });
+      n++; fortschritt(n / c.pisten * 0.95, `Préparation du CD… piste ${n} / ${c.pisten}`);
+    }
+  }
+  const nom = c.name.replace(/–/g, "-").replace(/[^A-Za-z0-9À-ÿ\- ]+/g, "").trim().replace(/\s+/g, "_") + ".zip";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zipMachen(dateien)); a.download = nom; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+  fortschritt(1, "");
+  $("status").innerHTML = `<span class="ok">✔ Prêt : le fichier « ${nom} » est dans le dossier Téléchargements.<br>Ouvrez-le (clic droit → Extraire tout), puis gravez son contenu sur ${anzahl} CD.${res.probe ? " (CD d'essai, non compté)" : ""}</span>`;
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d){ let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipMachen(dateien){
+  const teile = [], zentral = []; let pos = 0;
+  dateien.forEach(f => {
+    const name = new TextEncoder().encode(f.name), crc = crc32(f.daten), n = f.daten.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true);
+    h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true);
+    teile.push(new Uint8Array(h.buffer), name, f.daten);
+    const z = new DataView(new ArrayBuffer(46));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(8, 0x0800, true); z.setUint32(16, crc, true);
+    z.setUint32(20, n, true); z.setUint32(24, n, true); z.setUint16(28, name.length, true); z.setUint32(42, pos, true);
+    zentral.push(new Uint8Array(z.buffer), name); pos += 30 + name.length + n;
+  });
+  const groesse = zentral.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true); e.setUint32(12, groesse, true); e.setUint32(16, pos, true);
+  return new Blob([...teile, ...zentral, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
 start();
 </script>
 </body>
