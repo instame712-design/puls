@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Puls · Impression (accès imprimeur)</title>
 <script>
-/* =====================================================================
+/* DIESE DATEI MUSST DU NICHT ÄNDERN, WENN EIN NEUES BUCH DAZUKOMMT.
+   Die Bücher kommen automatisch aus katalog.json und buecher/<id>/info.json.
+   =====================================================================
    EINSTELLUNGEN DRUCKER-SEITE
    GOOGLE_TABELLE: dieselbe Web-App-Adresse wie in index.html.
    Solange sie leer ist, läuft die Seite im TESTMODUS (Zählung nur auf
@@ -116,16 +118,31 @@ async function schluessel(code){
   return crypto.subtle.deriveKey({ name:"PBKDF2", salt: hex(MAN.salt), iterations: MAN.iter, hash:"SHA-256" },
     basis, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
 }
-async function entschluesseln(url){
+async function entschluesseln(url, key){
   const r = await fetch(url, { cache:"force-cache" });
   if (!r.ok) throw new Error("Fichier introuvable : " + url);
   const b = new Uint8Array(await r.arrayBuffer());
-  return crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, KEY, b.slice(12));
+  return crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, key || KEY, b.slice(12));
+}
+/* Jedes Buch hat einen eigenen Schlüssel; er liegt in info.json, verschlüsselt mit dem Druckcode */
+async function buchSchluessel(id){
+  const b = MAN.buecher[id]; if (b.key) return b.key;
+  const w = Uint8Array.from(atob(b.schluessel), c => c.charCodeAt(0));
+  const roh = await crypto.subtle.decrypt({ name:"AES-GCM", iv: w.slice(0,12) }, KEY, w.slice(12));
+  b.key = await crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
+  return b.key;
 }
 
 async function start(){
   if (NUR_MIT_DESKTOP_SYMBOL && !/PulsDruck\//.test(navigator.userAgent)) { zeige("s0"); return; }
-  try { MAN = await (await fetch("buecher.json", { cache:"no-cache" })).json(); }
+  try {
+    const K = await (await fetch("katalog.json", { cache:"no-cache" })).json();
+    MAN = { salt: K.einstellungen.druck.salt, iter: K.einstellungen.druck.iter, buecher: {} };
+    const infos = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
+    K.produkte.forEach((p, i) => { const b = infos[i];
+      if (b && b.druck && b.druck.teile && b.druck.schluessel) MAN.buecher[p.id] = { name: b.name.fr, seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
+        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/" }; });
+  }
   catch(e) { zeige("s1"); $("f1").textContent = "Impossible de charger les livres. Vérifiez Internet."; return; }
   zeige("s1"); $("code").focus();
 }
@@ -158,7 +175,7 @@ async function reservieren(buch, anzahl, kunde){
     try { localStorage.setItem("test_" + buch, z + anzahl); } catch(e) {}
     return { ok:true, von:z + 1, bis:z + anzahl };
   }
-  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, anzahl, kunde });
+  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: MAN.buecher[buch].name, anzahl, kunde });
   const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
   return r.json();
 }
@@ -181,7 +198,7 @@ $("drucken").onclick = async () => {
     if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Impression refusée.");
     const b = MAN.buecher[BUCH], n = b.seiten;
     for (let t = 1; t <= b.teile; t++) {
-      const paket = new Uint8Array(await entschluesseln(`${BUCH}_teil${String(t).padStart(2,"0")}.bin`));
+      const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(BUCH)));
       const dv = new DataView(paket.buffer);
       for (let pos = 0; pos < paket.length; ) {
         const len = dv.getUint32(pos); pos += 4;

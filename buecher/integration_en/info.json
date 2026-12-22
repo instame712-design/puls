@@ -1,0 +1,90 @@
+{
+ "serie": "integration",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Integration (DE | EN)",
+  "de": "Puls Integration (DE | EN)",
+  "ar": "Puls Integration (DE | EN)",
+  "en": "Puls Integration (DE | EN)"
+ },
+ "kurz": {
+  "fr": "Bien arriver en Allemagne : 44 thèmes, allemand + anglais sur la même page.",
+  "de": "Gut ankommen in Deutschland: 44 Themen, Deutsch + Englisch auf derselben Seite.",
+  "ar": "وصول آمن إلى ألمانيا: 44 موضوعًا، الألمانية + الإنجليزية في نفس الصفحة.",
+  "en": "Arrive well in Germany: 44 topics, German + English on the same page."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Connaître les règles en Allemagne – et éviter les amendes.",
+   "text": "Un livre à lire, sans exercices, pour vos premiers mois en Allemagne : titre de séjour, autorités, banque, salaire et impôts, logement, tri des déchets, système de santé, arrêt maladie, travail, transports, police, valeurs. Chaque thème en allemand et en anglais côte à côte, avec dialogues exemples et mots importants.",
+   "punkte": [
+    "44 thèmes, de l'aéroport à la Loi fondamentale",
+    "Allemand et anglais sur la même page",
+    "Dialogues exemples et mots importants dans chaque thème",
+    "Plus de 300 photos réelles"
+   ],
+   "fuer": "Toutes les personnes qui arrivent en Allemagne pour travailler ou se former.",
+   "fakten": [
+    "44 thèmes",
+    "DE + EN",
+    "Livre de lecture"
+   ]
+  },
+  "de": {
+   "slogan": "Die Regeln in Deutschland kennen – und keine Strafen zahlen.",
+   "text": "Ein Lesebuch ohne Übungen für die ersten Monate in Deutschland: Aufenthalt, Behörden, Bank, Gehalt und Steuern, Wohnen, Mülltrennung, Gesundheitssystem, krank bei der Arbeit, Arbeit, Verkehr, Polizei, Werte. Jedes Thema auf Deutsch und Englisch nebeneinander, mit Beispiel-Dialogen und wichtigen Wörtern.",
+   "punkte": [
+    "44 Themen, vom Flughafen bis zum Grundgesetz",
+    "Deutsch und Englisch auf derselben Seite",
+    "Beispiel-Dialoge und wichtige Wörter in jedem Thema",
+    "Über 300 echte Fotos"
+   ],
+   "fuer": "Für alle, die zum Arbeiten oder für eine Ausbildung nach Deutschland kommen.",
+   "fakten": [
+    "44 Themen",
+    "DE + EN",
+    "Lesebuch"
+   ]
+  },
+  "ar": {
+   "slogan": "اعرف القوانين في ألمانيا – وتجنّب الغرامات.",
+   "text": "كتاب للقراءة بدون تمارين لأشهرك الأولى في ألمانيا: الإقامة، الإدارات، البنك، الراتب والضرائب، السكن، فرز النفايات، النظام الصحي، المرض أثناء العمل، العمل، المواصلات، الشرطة، القيم. كل موضوع بالألمانية والإنجليزية جنبًا إلى جنب، مع حوارات نموذجية وكلمات مهمة.",
+   "punkte": [
+    "44 موضوعًا، من المطار حتى القانون الأساسي",
+    "الألمانية والإنجليزية في نفس الصفحة",
+    "حوارات نموذجية وكلمات مهمة في كل موضوع",
+    "أكثر من 300 صورة حقيقية"
+   ],
+   "fuer": "لكل من يأتي إلى ألمانيا للعمل أو للتكوين.",
+   "fakten": [
+    "44 موضوعًا",
+    "DE + EN",
+    "كتاب للقراءة"
+   ]
+  },
+  "en": {
+   "slogan": "Know the rules in Germany – and avoid fines.",
+   "text": "A reading book without exercises for your first months in Germany: residence permit, authorities, bank, salary and taxes, housing, waste separation, health system, sick leave, work, transport, police, values. Every topic in German and English side by side, with sample dialogues and important words.",
+   "punkte": [
+    "44 topics, from the airport to the Basic Law",
+    "German and English on the same page",
+    "Sample dialogues and important words in every topic",
+    "More than 300 real photos"
+   ],
+   "fuer": "Everyone coming to Germany to work or to train.",
+   "fakten": [
+    "44 topics",
+    "DE + EN",
+    "Reading book"
+   ]
+  }
+ },
+ "seiten": 223,
+ "vorschau": 30,
+ "druck": {
+  "teile": 12,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "S51cs8w9ETTxRd0+jCpYX0H7Y+RBNxJQv8x6/eiQAjpCNhAz9X9olBjaMxpomH1yTJvqmZC12q2v3IdE"
+ }
+}

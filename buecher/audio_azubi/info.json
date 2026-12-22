@@ -1,0 +1,17 @@
+{
+ "serie": "audio",
+ "art": "cd",
+ "icon": "💿",
+ "name": {
+  "fr": "CD audio Puls Azubi 1–2",
+  "de": "Audio-CD Puls Azubi 1–2",
+  "ar": "قرص صوتي Puls Azubi 1–2",
+  "en": "Audio CD Puls Azubi 1–2"
+ },
+ "kurz": {
+  "fr": "Tous les dialogues des livres Puls Azubi 1 et 2 sur un seul CD (MP3).",
+  "de": "Alle Hörtexte von Puls Azubi 1 und 2 auf einer CD (MP3).",
+  "ar": "جميع حوارات كتابي Puls Azubi 1 و2 على قرص CD واحد (MP3).",
+  "en": "All audio dialogues of Puls Azubi 1 and 2 on one CD (MP3)."
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "serie": "azubi",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Azubi 2",
+  "de": "Puls Azubi 2",
+  "ar": "Puls Azubi 2",
+  "en": "Puls Azubi 2"
+ },
+ "kurz": {
+  "fr": "Prêt pour la formation : 11 nouveaux thèmes, premiers secours et entretien d'embauche. Niveau B1–B2.",
+  "de": "Bereit für die Ausbildung: 11 neue Themen, Erste Hilfe und Bewerbung. Niveau B1–B2.",
+  "ar": "جاهز للتكوين: 11 موضوعًا جديدًا، الإسعافات الأولية ومقابلة العمل. المستوى B1–B2.",
+  "en": "Ready for training: 11 new topics, first aid and job interview. Level B1–B2."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Prêt pour l'Ausbildung – et pour l'entretien d'embauche.",
+   "text": "Puls Azubi 2 continue là où Puls Azubi 1 s'arrête : l'école de soins, les soins de la bouche, des yeux et de la peau, les premiers secours, l'alimentation, la démence, la culture et la religion, la douleur et la documentation. Avec un thème complet sur la candidature et l'entretien d'embauche, avec questions et bonnes réponses.",
+   "punkte": [
+    "11 thèmes : école de soins, bouche/yeux/oreilles, peau et plaies, premiers secours, manger et boire, démence, culture et religion, candidature, élimination, douleur, documentation",
+    "Premiers secours expliqués simplement",
+    "Entretien d'embauche : questions et réponses modèles",
+    "Beaucoup de photos réelles, audio et corrigés"
+   ],
+   "fuer": "Futurs Azubis en soins, niveau B1–B2 – idéal après Puls Azubi 1.",
+   "fakten": [
+    "11 thèmes",
+    "Audio",
+    "B1–B2"
+   ]
+  },
+  "de": {
+   "slogan": "Bereit für die Ausbildung – und für das Vorstellungsgespräch.",
+   "text": "Puls Azubi 2 macht da weiter, wo Puls Azubi 1 aufhört: Pflegeschule, Mund/Augen/Ohren, Haut und Wunden, Erste Hilfe, Essen und Trinken, Demenz, Kultur und Religion, Bewerbung, Ausscheidung, Schmerz, Dokumentation. Mit einem ganzen Thema zur Bewerbung und zum Vorstellungsgespräch – mit Fragen und guten Antworten.",
+   "punkte": [
+    "11 Themen: Pflegeschule, Mund/Augen/Ohren, Haut und Wunden, Erste Hilfe, Essen und Trinken, Demenz, Kultur und Religion, Bewerbung, Ausscheidung, Schmerz, Dokumentation",
+    "Erste Hilfe einfach erklärt",
+    "Vorstellungsgespräch: Fragen und Musterantworten",
+    "Viele echte Fotos, Hörtexte und Lösungen"
+   ],
+   "fuer": "Zukünftige Pflege-Azubis, Niveau B1–B2 – ideal nach Puls Azubi 1.",
+   "fakten": [
+    "11 Themen",
+    "Audio",
+    "B1–B2"
+   ]
+  },
+  "ar": {
+   "slogan": "جاهز للتكوين – ولمقابلة العمل.",
+   "text": "كتاب Puls Azubi 2 يكمل من حيث توقف Puls Azubi 1: مدرسة التمريض، العناية بالفم والعينين والجلد، الإسعافات الأولية، الأكل والشرب، الخرف، الثقافة والدين، الألم والتوثيق. مع موضوع كامل عن طلب العمل ومقابلة العمل، بالأسئلة والأجوبة الجيدة.",
+   "punkte": [
+    "11 موضوعًا: مدرسة التمريض، الفم والعينان والأذنان، الجلد والجروح، الإسعافات الأولية، الأكل والشرب، الخرف، الثقافة والدين، طلب العمل، الإخراج، الألم، التوثيق",
+    "الإسعافات الأولية بشرح بسيط",
+    "مقابلة العمل: أسئلة وأجوبة نموذجية",
+    "صور حقيقية كثيرة، حوارات صوتية وحلول"
+   ],
+   "fuer": "لمتكوني التمريض في المستقبل، المستوى B1–B2 – مثالي بعد Puls Azubi 1.",
+   "fakten": [
+    "11 موضوعًا",
+    "صوت",
+    "B1–B2"
+   ]
+  },
+  "en": {
+   "slogan": "Ready for your training – and for the job interview.",
+   "text": "Puls Azubi 2 continues where Puls Azubi 1 ends: nursing school, care of mouth, eyes and ears, skin and wounds, first aid, eating and drinking, dementia, culture and religion, application, elimination, pain and documentation. With a whole topic on applying and the job interview – with questions and good answers.",
+   "punkte": [
+    "11 new topics, including first aid",
+    "Job interview: questions and model answers",
+    "Many real photos, audio and answers"
+   ],
+   "fuer": "Future nursing trainees, level B1–B2 – ideal after Puls Azubi 1.",
+   "fakten": [
+    "11 topics",
+    "Audio",
+    "B1–B2"
+   ]
+  }
+ },
+ "audio": "audio_azubi",
+ "seiten": 245,
+ "vorschau": 30,
+ "druck": {
+  "teile": 13,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "kPMo4fN5pWA70VjNCpM6cz5BVdjYAczT9zQ2ZatetL+6ycaCLmWwC0/60I7m7z2x6BPTX+oNmBwEvIE5"
+ }
+}

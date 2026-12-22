@@ -1,0 +1,95 @@
+{
+ "serie": "pflege",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Pflege 2",
+  "de": "Puls Pflege 2",
+  "ar": "Puls Pflege 2",
+  "en": "Puls Pflege 2"
+ },
+ "kurz": {
+  "fr": "Stations 21–40 : urgences, chirurgie, spécialités, examen. En couleur, avec corrigés et transcriptions.",
+  "de": "Stationen 21–40: Notaufnahme, Chirurgie, Fachbereiche, Prüfung. In Farbe, mit Lösungen und Hörskripten.",
+  "ar": "المحطات 21–40: الطوارئ، الجراحة، التخصصات، الامتحان. بالألوان، مع الحلول ونصوص الاستماع.",
+  "en": "Stations 21–40: emergency, surgery, specialities, exam. In colour, with answer keys and transcripts."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Urgences, bloc opératoire, spécialités : soyez prêt partout.",
+   "text": "Les urgences sonnent, le patient revient du bloc, une famille pose des questions difficiles – Puls Pflege 2 vous prépare aux situations qui comptent vraiment. Chirurgie, soins intensifs, pédiatrie, psychiatrie, maternité, soins à domicile, droit et éthique : vous apprenez à agir et à communiquer avec assurance. Le livre se termine par une station complète sur la Kenntnisprüfung.",
+   "punkte": [
+    "20 stations : urgences, réanimation, chirurgie, pédiatrie, psychiatrie…",
+    "Plaies, stomies, drains et soins postopératoires expliqués simplement",
+    "40 dialogues audio : schéma ABCDE, visites, entretiens difficiles",
+    "Droit et éthique : directives anticipées, contention, secret médical",
+    "Préparation concrète à l'examen Kenntnisprüfung"
+   ],
+   "fuer": "Ceux qui veulent travailler dans tous les services et réussir l'examen.",
+   "fakten": [
+    "20 stations",
+    "40 audios",
+    "Niveau B2"
+   ]
+  },
+  "de": {
+   "slogan": "Notaufnahme, OP, Fachbereiche: überall sicher.",
+   "text": "Der Notfall kommt, der Patient kommt aus dem OP zurück, Angehörige stellen schwierige Fragen – Puls Pflege 2 bereitet Sie auf die Situationen vor, die wirklich zählen. Chirurgie, Intensivstation, Pädiatrie, Psychiatrie, Geburtshilfe, ambulante Pflege, Recht und Ethik: Sie lernen, sicher zu handeln und zu sprechen. Am Ende wartet eine ganze Station zur Kenntnisprüfung.",
+   "punkte": [
+    "20 Stationen: Notaufnahme, Reanimation, Chirurgie, Pädiatrie, Psychiatrie …",
+    "Wunden, Stoma, Drainagen und Pflege nach der OP – einfach erklärt",
+    "40 Hörtexte: ABCDE, Visiten, schwierige Gespräche",
+    "Recht und Ethik: Patientenverfügung, FEM, Schweigepflicht",
+    "Konkrete Vorbereitung auf die Kenntnisprüfung"
+   ],
+   "fuer": "Für alle, die auf jeder Station arbeiten und die Prüfung bestehen wollen.",
+   "fakten": [
+    "20 Stationen",
+    "40 Hörtexte",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "الطوارئ، غرفة العمليات، التخصصات: كن مستعدًا في كل مكان.",
+   "text": "حالة طارئة تصل، مريض يعود من غرفة العمليات، عائلة تطرح أسئلة صعبة – كتاب Puls Pflege 2 يحضّرك للمواقف المهمة حقًا. الجراحة، العناية المركزة، طب الأطفال، الطب النفسي، التوليد، التمريض المنزلي، القانون والأخلاقيات: تتعلم أن تتصرف وتتكلم بثقة. وفي النهاية محطة كاملة عن امتحان المعادلة.",
+   "punkte": [
+    "20 محطة: الطوارئ، الإنعاش، الجراحة، طب الأطفال، الطب النفسي…",
+    "الجروح، الفغرة، المصارف والعناية بعد العملية بشرح بسيط",
+    "40 حوارًا صوتيًا: مخطط ABCDE، الزيارات الطبية، المحادثات الصعبة",
+    "القانون والأخلاقيات: الوصية الطبية، التقييد، السر المهني",
+    "تحضير عملي لامتحان المعادلة"
+   ],
+   "fuer": "لكل من يريد العمل في جميع الأقسام والنجاح في الامتحان.",
+   "fakten": [
+    "20 محطة",
+    "40 حوارًا",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "Emergency room, operating theatre, specialities: confident everywhere.",
+   "text": "An emergency arrives, a patient comes back from surgery, relatives ask difficult questions – Puls Pflege 2 prepares you for the situations that really matter. Surgery, intensive care, paediatrics, psychiatry, obstetrics, home care, law and ethics: you learn to act and speak with confidence. The book ends with a full station on the Kenntnisprüfung.",
+   "punkte": [
+    "20 stations: emergency, resuscitation, surgery, paediatrics, psychiatry …",
+    "Wounds, stoma, drains and post-operative care – simply explained",
+    "40 audio dialogues: ABCDE, ward rounds, difficult conversations",
+    "Law and ethics: advance directive, restraints, confidentiality",
+    "Practical preparation for the Kenntnisprüfung"
+   ],
+   "fuer": "For everyone who wants to work on any ward and pass the exam.",
+   "fakten": [
+    "20 stations",
+    "40 audios",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 209,
+ "vorschau": 30,
+ "druck": {
+  "teile": 11,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "4NBnoW2IWOCUNucmEYPagaqgjjAIym/5XauIkl7ni2OtXquSp5Fqk8dNLX4cpPRXxf7sNf8K4J5cxdHN"
+ },
+ "audio": "audio_pflege"
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mein Buch · Puls · Valoris</title>
+<!-- DIESE DATEI MUSST DU NIE ÄNDERN. Hier holt der Käufer mit seinem Code sein persönliches PDF. -->
+<style>
+:root { --blau:#0a3cf0; --navy:#0b1a3a; --grau:#5b6b8f; --hell:#f4f7ff; --gruen:#0f7a3d; --rot:#c2253c; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI", Roboto, Arial, sans-serif; color:var(--navy); background:var(--hell); line-height:1.5; }
+.wrap { max-width:640px; margin:0 auto; padding:24px 16px 60px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+header img { height:34px; }
+.lang button { border:1px solid #d6def3; background:#fff; padding:5px 10px; border-radius:20px; font-weight:700; cursor:pointer; margin-inline-start:4px; }
+.lang button.on { background:var(--blau); color:#fff; border-color:var(--blau); }
+.box { background:#fff; border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(11,26,58,.08); margin-bottom:16px; }
+h1 { font-size:24px; margin:0 0 6px; }
+p { margin:0 0 12px; color:#33405f; }
+label { display:block; font-weight:600; font-size:14px; margin:10px 0 4px; }
+input { width:100%; padding:12px; border:1px solid #cfd8f3; border-radius:10px; font-size:17px; font-family:inherit; }
+#code { text-transform:uppercase; letter-spacing:2px; font-weight:700; }
+.btn { display:inline-block; border:0; cursor:pointer; padding:13px 22px; border-radius:30px; font-weight:700; font-size:16px; font-family:inherit; color:#fff;
+  background:linear-gradient(90deg,#00a6f6,var(--blau) 60%,#7a14f2); margin-top:14px; }
+.btn:disabled { opacity:.5; cursor:wait; }
+.fehler { color:var(--rot); font-weight:600; min-height:22px; margin-top:8px; }
+.buch { display:flex; gap:14px; align-items:center; border:1px solid #e3e9f8; border-radius:14px; padding:12px; margin-top:12px; }
+.buch img { width:70px; border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.buch .info { flex:1; }
+.buch b { display:block; font-size:17px; }
+.buch small { color:var(--grau); }
+.buch .btn { margin-top:8px; padding:10px 16px; font-size:15px; }
+.balken { height:8px; background:#e3e9f8; border-radius:8px; overflow:hidden; margin-top:8px; display:none; }
+.balken div { height:100%; width:0; background:var(--blau); transition:width .2s; }
+.status { font-size:13px; color:var(--grau); margin-top:4px; }
+.fertig { color:var(--gruen); font-weight:700; }
+.codebox { background:var(--hell); border:2px dashed var(--blau); border-radius:12px; padding:12px; text-align:center; font-size:22px; font-weight:800; letter-spacing:2px; margin:8px 0 4px; }
+.hinweis { font-size:13px; color:var(--grau); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.png" alt="Valoris"><div class="lang" id="langBox"></div></header>
+
+  <div class="box" id="schritt1">
+    <h1 data-t="titel"></h1>
+    <p data-t="text"></p>
+    <label data-t="lCode"></label><input id="code" placeholder="PULS-XXXX-XXXX" autocomplete="off">
+    <label data-t="lEmail"></label><input id="email" type="email" autocomplete="email">
+    <button class="btn" id="los" data-t="oeffnen"></button>
+    <div class="fehler" id="fehler"></div>
+  </div>
+
+  <div class="box" id="schritt2" style="display:none">
+    <h1 data-t="titel2"></h1>
+    <p id="hallo"></p>
+    <p data-t="codeHinweis"></p>
+    <div class="codebox" id="codeAnzeige"></div>
+    <p class="hinweis" data-t="codeMerken"></p>
+    <div id="liste"></div>
+    <p class="hinweis" style="margin-top:16px" data-t="hilfe"></p>
+  </div>
+</div>
+
+<script src="js/jspdf.umd.min.js"></script>
+<script>
+const T = {
+ de:{ titel:"Mein Buch herunterladen", text:"Geben Sie den Code und die E-Mail-Adresse aus Ihrer Kauf-E-Mail ein.", lCode:"Ihr Code", lEmail:"Ihre E-Mail-Adresse",
+   oeffnen:"Meine Bücher anzeigen", titel2:"Ihre Bücher", hallo:"Hallo {name}, hier sind Ihre gekauften Bücher.",
+   codeHinweis:"Ihr PDF öffnet sich nur mit diesem Code:", codeMerken:"Bitte den Code gut aufheben. Ohne Code lässt sich das PDF nicht öffnen.",
+   laden:"PDF erstellen und herunterladen", ladenAudio:"Buch (PDF) + Audio herunterladen", fertigZip:"✓ Fertig! Die ZIP-Datei mit PDF und Audio ist in Ihrem Download-Ordner.", audioLade:"🎧 Audio {a} / {b}", audio:"Audio (MP3) herunterladen", seiten:"Seiten", rest:"noch {n} Downloads",
+   bereite:"Buch wird vorbereitet … {a} / {b} Seiten", baue:"PDF wird erstellt … bitte warten", fertig:"✓ Fertig! Das PDF ist in Ihrem Download-Ordner.",
+   errCode:"Code oder E-Mail ist falsch.", errNetz:"Keine Verbindung. Bitte Internet prüfen und noch einmal versuchen.", errMax:"Die Downloads für dieses Buch sind aufgebraucht. Bitte schreiben Sie uns auf WhatsApp.",
+   errSpeicher:"Ihr Gerät hat nicht genug Speicher. Bitte versuchen Sie es an einem Computer.",
+   hilfe:"Probleme? WhatsApp {wa} – bitte Code und Bestellnummer angeben.", fuer:"Persönliches Exemplar von", bestellung:"Bestellung" },
+ fr:{ titel:"Télécharger mon livre", text:"Saisissez le code et l'adresse e-mail indiqués dans l'e-mail d'achat.", lCode:"Votre code", lEmail:"Votre adresse e-mail",
+   oeffnen:"Afficher mes livres", titel2:"Vos livres", hallo:"Bonjour {name}, voici vos livres achetés.",
+   codeHinweis:"Votre PDF s'ouvre uniquement avec ce code :", codeMerken:"Conservez bien ce code. Sans lui, le PDF ne s'ouvre pas.",
+   laden:"Créer et télécharger le PDF", ladenAudio:"Télécharger le livre (PDF) + audio", fertigZip:"✓ Terminé ! Le fichier ZIP avec le PDF et l’audio est dans vos Téléchargements.", audioLade:"🎧 Audio {a} / {b}", audio:"Télécharger l'audio (MP3)", seiten:"pages", rest:"encore {n} téléchargements",
+   bereite:"Préparation du livre … {a} / {b} pages", baue:"Création du PDF … veuillez patienter", fertig:"✓ Terminé ! Le PDF est dans votre dossier Téléchargements.",
+   errCode:"Code ou e-mail incorrect.", errNetz:"Pas de connexion. Vérifiez Internet et réessayez.", errMax:"Les téléchargements de ce livre sont épuisés. Écrivez-nous sur WhatsApp.",
+   errSpeicher:"Votre appareil n'a pas assez de mémoire. Essayez sur un ordinateur.",
+   hilfe:"Un problème ? WhatsApp {wa} – indiquez votre code et votre numéro de commande.", fuer:"Exemplaire personnel de", bestellung:"Commande" },
+ ar:{ titel:"تحميل كتابي", text:"أدخل الرمز والبريد الإلكتروني الموجودين في رسالة الشراء.", lCode:"رمزك", lEmail:"بريدك الإلكتروني",
+   oeffnen:"عرض كتبي", titel2:"كتبك", hallo:"مرحبًا {name}، هذه كتبك المشتراة.",
+   codeHinweis:"يفتح ملف PDF فقط بهذا الرمز:", codeMerken:"احتفظ بالرمز جيدًا. بدونه لا يفتح الملف.",
+   laden:"إنشاء وتحميل PDF", ladenAudio:"تحميل الكتاب (PDF) + الصوت", fertigZip:"✓ تم! ملف ZIP بالكتاب والصوت موجود في مجلد التنزيلات.", audioLade:"🎧 Audio {a} / {b}", audio:"تحميل الصوت (MP3)", seiten:"صفحة", rest:"متبقٍ {n} تحميلات",
+   bereite:"تحضير الكتاب … {a} / {b} صفحة", baue:"جارٍ إنشاء PDF … يرجى الانتظار", fertig:"✓ تم! الملف موجود في مجلد التنزيلات.",
+   errCode:"الرمز أو البريد الإلكتروني غير صحيح.", errNetz:"لا يوجد اتصال. تحقق من الإنترنت وحاول مجددًا.", errMax:"انتهت مرات التحميل لهذا الكتاب. راسلنا على واتساب.",
+   errSpeicher:"ذاكرة جهازك غير كافية. جرّب على حاسوب.",
+   hilfe:"مشكلة؟ واتساب {wa} – اذكر الرمز ورقم الطلب.", fuer:"نسخة شخصية لـ", bestellung:"طلب" },
+ en:{ titel:"Download my book", text:"Enter the code and e-mail address from your purchase e-mail.", lCode:"Your code", lEmail:"Your e-mail address",
+   oeffnen:"Show my books", titel2:"Your books", hallo:"Hello {name}, here are the books you bought.",
+   codeHinweis:"Your PDF opens only with this code:", codeMerken:"Please keep this code safe. The PDF cannot be opened without it.",
+   laden:"Create and download PDF", ladenAudio:"Download book (PDF) + audio", fertigZip:"✓ Done! The ZIP file with PDF and audio is in your Downloads folder.", audioLade:"🎧 Audio {a} / {b}", audio:"Download audio (MP3)", seiten:"pages", rest:"{n} downloads left",
+   bereite:"Preparing book … {a} / {b} pages", baue:"Creating PDF … please wait", fertig:"✓ Done! The PDF is in your Downloads folder.",
+   errCode:"Code or e-mail is wrong.", errNetz:"No connection. Please check the internet and try again.", errMax:"The downloads for this book are used up. Please write to us on WhatsApp.",
+   errSpeicher:"Your device does not have enough memory. Please try on a computer.",
+   hilfe:"Problems? WhatsApp {wa} – please give your code and order number.", fuer:"Personal copy of", bestellung:"Order" },
+};
+const $ = id => document.getElementById(id);
+let K = null, L = "de", DATEN = null;
+const t = k => (T[L] && T[L][k]) || T.de[k];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]);
+
+function sprache(l){
+  L = T[l] ? l : "de"; try { localStorage.setItem("puls_lang", L); } catch(e) {}
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("langBox").innerHTML = ["de","en","fr","ar"].map(x => `<button class="${x === L ? "on" : ""}" onclick="sprache('${x}')">${x === "ar" ? "عربي" : x.toUpperCase()}</button>`).join("");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t).replace("{wa}", K ? (K.einstellungen.whatsapp_anzeige || "") : ""));
+  if (DATEN) zeigeListe();
+}
+async function server(daten){
+  const r = await fetch(K.einstellungen.google_tabelle, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(daten) });
+  return r.json();
+}
+
+async function start(){
+  try { L = localStorage.getItem("puls_lang") || "de"; } catch(e) {}
+  K = await (await fetch("katalog.json", { cache:"no-cache" })).json();
+  sprache(L);
+  const q = new URLSearchParams(location.search);
+  if (q.get("code")) $("code").value = q.get("code");
+  if (q.get("email")) $("email").value = q.get("email");
+}
+$("los").onclick = async () => {
+  $("fehler").textContent = ""; $("los").disabled = true;
+  try {
+    const j = await server({ aktion:"buch_holen", code: $("code").value.trim().toUpperCase(), email: $("email").value.trim().toLowerCase() });
+    if (!j.ok) throw new Error(j.fehler === "max" ? t("errMax") : t("errCode"));
+    DATEN = j;
+    const infos = await Promise.all(j.buecher.map(b => fetch("buecher/" + b.id + "/info.json", { cache:"no-cache" }).then(r => r.json())));
+    j.buecher.forEach((b, i) => b.info = infos[i]);
+    $("schritt1").style.display = "none"; $("schritt2").style.display = "block";
+    zeigeListe();
+  } catch(e) { $("fehler").textContent = e.message && !/fetch/i.test(e.message) ? e.message : t("errNetz"); }
+  $("los").disabled = false;
+};
+function zeigeListe(){
+  $("hallo").textContent = t("hallo").replace("{name}", DATEN.vorname || "");
+  $("codeAnzeige").textContent = DATEN.code;
+  $("liste").innerHTML = DATEN.buecher.map((b, i) => `<div class="buch">
+    <img src="buecher/${b.id}/cover.jpg" alt="">
+    <div class="info"><b>${esc(b.info.name[L] || b.info.name.de)}</b>
+      <small>${b.info.seiten || ""} ${t("seiten")} · ${t("rest").replace("{n}", b.rest)}</small><br>
+      <button class="btn" id="b${i}" onclick="pdfMachen(${i})" ${b.rest > 0 ? "" : "disabled"}>⬇ ${(b.info.audio_dateien || []).length ? "📘🎧 " + t("ladenAudio") : t("laden")}</button>
+      <div class="balken" id="bal${i}"><div></div></div><div class="status" id="st${i}"></div>
+    </div></div>`).join("");
+}
+
+/* Nur Zeichen, die die PDF-Grundschrift kann (Latein mit Akzenten) */
+const latin = s => String(s || "").replace(/[^\x20-\x7E\u00A0-\u00FF]/g, "").trim();
+
+async function pdfMachen(i){
+  const b = DATEN.buecher[i], info = b.info, btn = $("b" + i), st = $("st" + i), bal = $("bal" + i);
+  btn.disabled = true; bal.style.display = "block";
+  const zeig = (p, txt) => { bal.firstChild.style.width = Math.round(p * 100) + "%"; st.textContent = txt; };
+  try {
+    const roh = Uint8Array.from(atob(b.schluessel), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey("raw", roh, "AES-GCM", false, ["decrypt"]);
+    const ort = info.druck.ort ? info.druck.ort.replace(/\/?$/, "/") : "buecher/" + b.id + "/druck/";
+    const bilder = [];
+    for (let n = 1; n <= info.druck.teile; n++) {
+      const r = await fetch(`${ort}teil${String(n).padStart(2, "0")}.bin`, { cache:"force-cache" });
+      if (!r.ok) throw new Error(t("errNetz"));
+      const x = new Uint8Array(await r.arrayBuffer());
+      const p = new Uint8Array(await crypto.subtle.decrypt({ name:"AES-GCM", iv: x.slice(0, 12) }, key, x.slice(12)));
+      const dv = new DataView(p.buffer);
+      for (let pos = 0; pos < p.length; ) { const len = dv.getUint32(pos); pos += 4; bilder.push(p.subarray(pos, pos + len)); pos += len; }
+      zeig(n / info.druck.teile * 0.5, t("bereite").replace("{a}", bilder.length).replace("{b}", info.seiten));
+    }
+    zeig(0.55, t("baue")); await new Promise(r => setTimeout(r, 50));
+    const { jsPDF } = window.jspdf;
+    const owner = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join("");
+    const doc = new jsPDF({ unit:"mm", format:"a4", compress:false,
+      encryption: { userPassword: DATEN.code, ownerPassword: owner, userPermissions: [] } });
+    const name = latin(DATEN.vorname + " " + DATEN.nachname);
+    const lt = L === "ar" ? T.fr : T[L];   /* arabische Schrift kann die PDF-Grundschrift nicht */
+    const zeile = `${lt.fuer} ${name ? name + " · " : ""}${latin(DATEN.email)} · ${lt.bestellung} ${DATEN.nr} · Valoris · valoris-recruiting.de`;
+    doc.setProperties({ title: latin(info.name.de) + " – " + DATEN.nr, author: "Valoris", subject: zeile, creator: "Puls · Valoris" });
+    for (let s = 0; s < bilder.length; s++) {
+      if (s) doc.addPage("a4");
+      doc.addImage(bilder[s], "JPEG", 0, 0, 210, 297, undefined, "NONE");
+      doc.setFontSize(6.5); doc.setTextColor(120, 130, 160);
+      doc.text(zeile, 105, 295.2, { align:"center" });
+      if (s % 20 === 0) { zeig(0.55 + s / bilder.length * 0.4, t("baue")); await new Promise(r => setTimeout(r, 0)); }
+    }
+    const basis = `${latin(info.name.de).replace(/[^A-Za-z0-9]+/g, "_")}_${DATEN.nr}`;
+    if ((info.audio_dateien || []).length) {
+      const dateien = [{ name: basis + ".pdf", daten: new Uint8Array(doc.output("arraybuffer")) }];
+      const ort = (info.audio_ort || "buecher/" + b.id + "/audio/").replace(/\/?$/, "/");
+      for (let n = 0; n < info.audio_dateien.length; n++) {
+        const r = await fetch(ort + info.audio_dateien[n].datei, { cache: "force-cache" }); if (!r.ok) throw new Error(t("errNetz"));
+        const x = new Uint8Array(await r.arrayBuffer());
+        dateien.push({ name: "Audio/" + info.audio_dateien[n].name, daten: new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: x.slice(0, 12) }, key, x.slice(12))) });
+        zeig(0.95 + (n + 1) / info.audio_dateien.length * 0.05, t("audioLade").replace("{a}", n + 1).replace("{b}", info.audio_dateien.length));
+      }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(zipMachen(dateien)); a.download = basis + "_mit_Audio.zip"; a.click();
+      zeig(1, t("fertigZip"));
+    } else { doc.save(basis + ".pdf"); zeig(1, t("fertig")); }
+    st.className = "status fertig";
+    b.rest = Math.max(0, b.rest - 1);
+    server({ aktion:"download_ok", code: DATEN.code, email: DATEN.email, buch: b.id,
+      geraet: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "", browser: navigator.userAgent.slice(0, 160) }).catch(() => {});
+  } catch(e) {
+    st.className = "status"; st.style.color = "var(--rot)";
+    st.textContent = (e && /memory|allocation|Array buffer/i.test(String(e))) ? t("errSpeicher") : (e.message || t("errNetz"));
+    btn.disabled = false;
+  }
+}
+/* ---------- Audio als ZIP (ohne Kompression, MP3 ist schon klein) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d){ let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipMachen(dateien){
+  const teile = [], zentral = []; let pos = 0;
+  dateien.forEach(f => {
+    const name = new TextEncoder().encode(f.name), crc = crc32(f.daten), n = f.daten.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true);
+    h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true);
+    teile.push(new Uint8Array(h.buffer), name, f.daten);
+    const z = new DataView(new ArrayBuffer(46));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(8, 0x0800, true); z.setUint32(16, crc, true);
+    z.setUint32(20, n, true); z.setUint32(24, n, true); z.setUint16(28, name.length, true); z.setUint32(42, pos, true);
+    zentral.push(new Uint8Array(z.buffer), name); pos += 30 + name.length + n;
+  });
+  const groesse = zentral.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true); e.setUint32(12, groesse, true); e.setUint32(16, pos, true);
+  return new Blob([...teile, ...zentral, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+start();
+</script>
+</body>
+</html>

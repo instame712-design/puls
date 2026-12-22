@@ -1,0 +1,95 @@
+{
+ "serie": "pflege",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Pflege 3",
+  "de": "Puls Pflege 3",
+  "ar": "Puls Pflege 3",
+  "en": "Puls Pflege 3"
+ },
+ "kurz": {
+  "fr": "6 nouvelles stations + 138 cas d'examen Kenntnisprüfung avec 10 questions et corrigés. En couleur.",
+  "de": "6 neue Stationen + 138 Prüfungsfälle zur Kenntnisprüfung mit je 10 Fragen und Lösungen. In Farbe.",
+  "ar": "6 محطات جديدة + 138 حالة امتحان مع 10 أسئلة والحلول. بالألوان.",
+  "en": "6 new stations + 138 Kenntnisprüfung exam cases with 10 questions each and answers. In colour."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Entraînez-vous à la Kenntnisprüfung comme si vous y étiez.",
+   "text": "Le jour de l'examen, l'examinateur vous présente un patient et pose ses questions – une après l'autre. Avec Puls Pflege 3, vous vivez cette situation 138 fois avant le grand jour. Chaque cas tient sur une page, avec les 10 questions typiques : maladie, problèmes de soins, dangers, prophylaxies, soins corporels, hygiène, conseil, équipe, éthique et droit. Les corrigés détaillés vous montrent comment répondre. En plus : 6 nouvelles stations spécialisées.",
+   "punkte": [
+    "138 cas d'examen – 3 pour chacune des 46 stations",
+    "10 questions de l'examinateur par cas, avec corrigés expliqués",
+    "Hôpital, maison de retraite et soins à domicile",
+    "6 nouvelles stations : neurochirurgie, ORL, néonatologie, dermatologie, pédopsychiatrie, obésité",
+    "12 nouveaux dialogues audio"
+   ],
+   "fuer": "Tous ceux qui préparent la Kenntnisprüfung – idéal avec Puls Pflege 1 et 2.",
+   "fakten": [
+    "138 cas",
+    "12 audios",
+    "Niveau B2"
+   ]
+  },
+  "de": {
+   "slogan": "Trainieren Sie die Kenntnisprüfung wie im Original.",
+   "text": "In der Prüfung stellt Ihnen der Prüfer einen Patienten vor und fragt – Frage für Frage. Mit Puls Pflege 3 erleben Sie diese Situation 138-mal, bevor es ernst wird. Jeder Fall steht auf einer Seite, mit den 10 typischen Fragen: Krankheit, Pflegeprobleme, Gefahren, Prophylaxen, Körperpflege, Hygiene, Beratung, Team, Ethik und Recht. Ausführliche Musterlösungen zeigen Ihnen, wie Sie gut antworten. Dazu kommen 6 neue Spezialstationen.",
+   "punkte": [
+    "138 Prüfungsfälle – je 3 zu allen 46 Stationen",
+    "10 Prüferfragen pro Fall mit erklärten Musterlösungen",
+    "Krankenhaus, Pflegeheim und ambulante Pflege",
+    "6 neue Stationen: Neurochirurgie, HNO, Neonatologie, Dermatologie, Kinder- und Jugendpsychiatrie, Adipositas",
+    "12 neue Hörtexte"
+   ],
+   "fuer": "Für alle, die sich auf die Kenntnisprüfung vorbereiten – ideal mit Puls Pflege 1 und 2.",
+   "fakten": [
+    "138 Fälle",
+    "12 Hörtexte",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "تدرّب على امتحان المعادلة وكأنك فيه.",
+   "text": "في يوم الامتحان يعرض عليك الممتحن حالة مريض ويطرح أسئلته واحدًا تلو الآخر. مع Puls Pflege 3 تعيش هذا الموقف 138 مرة قبل اليوم الحاسم. كل حالة في صفحة واحدة مع الأسئلة العشرة المعتادة: المرض، مشاكل التمريض، المخاطر، الوقاية، العناية الجسدية، النظافة، الإرشاد، الفريق، الأخلاقيات والقانون. والحلول النموذجية المفصلة تريك كيف تجيب جيدًا. بالإضافة إلى 6 محطات تخصصية جديدة.",
+   "punkte": [
+    "138 حالة امتحان – 3 حالات لكل محطة من المحطات الـ46",
+    "10 أسئلة للممتحن في كل حالة مع حلول مشروحة",
+    "المستشفى، دار المسنين والتمريض المنزلي",
+    "6 محطات جديدة: جراحة الأعصاب، الأنف والأذن والحنجرة، حديثو الولادة، الجلدية، الطب النفسي للأطفال، السمنة",
+    "12 حوارًا صوتيًا جديدًا"
+   ],
+   "fuer": "لكل من يستعد لامتحان المعادلة – مثالي مع Puls Pflege 1 و2.",
+   "fakten": [
+    "138 حالة",
+    "12 حوارًا",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "Practise the Kenntnisprüfung as if you were there.",
+   "text": "In the exam, the examiner presents a patient and asks question after question. With Puls Pflege 3 you live this situation 138 times before the big day. Each case fits on one page with the 10 typical questions: disease, nursing problems, risks, prophylaxis, personal care, hygiene, advice, team, ethics and law. Detailed model answers show you how to answer well. Plus 6 new specialist stations.",
+   "punkte": [
+    "138 exam cases – 3 for each of the 46 stations",
+    "10 examiner questions per case with explained model answers",
+    "Hospital, nursing home and home care",
+    "6 new stations: neurosurgery, ENT, neonatology, dermatology, child psychiatry, obesity",
+    "12 new audio dialogues"
+   ],
+   "fuer": "Everyone preparing for the Kenntnisprüfung – ideal with Puls Pflege 1 and 2.",
+   "fakten": [
+    "138 cases",
+    "12 audios",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 312,
+ "vorschau": 30,
+ "druck": {
+  "teile": 16,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "BQrV8KulWE3r5BZJEEEkyjqRjBGEwyTq80TnfuWic5G7ar9q43Ag1f3dyE2nBCGNqz31zCZaTUUNO6Vp"
+ },
+ "audio": "audio_pflege"
+}

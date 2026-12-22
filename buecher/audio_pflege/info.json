@@ -1,0 +1,17 @@
+{
+ "serie": "audio",
+ "art": "cd",
+ "icon": "💿",
+ "name": {
+  "fr": "CD audio Puls Pflege 1–3",
+  "de": "Audio-CD Puls Pflege 1–3",
+  "ar": "قرص صوتي Puls Pflege 1–3",
+  "en": "Audio CD Puls Pflege 1–3"
+ },
+ "kurz": {
+  "fr": "Tous les dialogues des trois livres Puls Pflege sur un seul CD (MP3).",
+  "de": "Alle Hörtexte der drei Bücher Puls Pflege auf einer CD (MP3).",
+  "ar": "جميع الحوارات لكتب Puls Pflege الثلاثة على قرص CD واحد (MP3).",
+  "en": "All audio dialogues of the three Puls Pflege books on one CD (MP3)."
+ }
+}

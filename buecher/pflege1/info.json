@@ -1,0 +1,95 @@
+{
+ "serie": "pflege",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Pflege 1",
+  "de": "Puls Pflege 1",
+  "ar": "Puls Pflege 1",
+  "en": "Puls Pflege 1"
+ },
+ "kurz": {
+  "fr": "Stations 1–20 : hôpital, soins de base, médecine interne. En couleur, avec corrigés et transcriptions.",
+  "de": "Stationen 1–20: Krankenhaus, Grundpflege, Innere Medizin. In Farbe, mit Lösungen und Hörskripten.",
+  "ar": "المحطات 1–20: المستشفى، التمريض الأساسي، الطب الباطني. بالألوان، مع الحلول ونصوص الاستماع.",
+  "en": "Stations 1–20: hospital, basic care, internal medicine. In colour, with answer keys and transcripts."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Votre premier jour à l'hôpital allemand – sans stress.",
+   "text": "Vous rêvez de travailler comme infirmier ou infirmière en Allemagne, mais l'allemand de l'hôpital vous fait peur ? Puls Pflege 1 vous accompagne pas à pas : les transmissions, la documentation, les constantes vitales, les médicaments et les grandes maladies de médecine interne. Chaque station ressemble à une vraie journée de travail – vous parlez, vous écoutez, vous écrivez comme vos futurs collègues.",
+   "punkte": [
+    "20 stations : de l'arrivée dans l'équipe aux soins palliatifs",
+    "Vocabulaire médical avec article, pluriel et explication simple",
+    "40 dialogues audio : transmissions, appels au médecin, patients",
+    "Prophylaxies, hygiène et soins corporels comme en Allemagne",
+    "Grammaire utile au travail, exercices et corrigés complets"
+   ],
+   "fuer": "Infirmiers et étudiants qui préparent leur départ, niveau B1–B2.",
+   "fakten": [
+    "20 stations",
+    "40 audios",
+    "Niveau B2"
+   ]
+  },
+  "de": {
+   "slogan": "Ihr erster Tag im deutschen Krankenhaus – ohne Stress.",
+   "text": "Sie möchten als Pflegefachkraft in Deutschland arbeiten, aber die Sprache im Krankenhaus macht Ihnen Angst? Puls Pflege 1 begleitet Sie Schritt für Schritt: Übergabe, Dokumentation, Vitalzeichen, Medikamente und die wichtigsten Krankheiten der Inneren Medizin. Jede Station ist wie ein echter Arbeitstag – Sie sprechen, hören und schreiben wie Ihre zukünftigen Kollegen.",
+   "punkte": [
+    "20 Stationen: vom Ankommen im Team bis zur Palliativpflege",
+    "Fachwortschatz mit Artikel, Plural und einfacher Erklärung",
+    "40 Hörtexte: Übergaben, Arztanrufe, Patientengespräche",
+    "Prophylaxen, Hygiene und Körperpflege wie in Deutschland",
+    "Grammatik für den Beruf, Übungen und alle Lösungen"
+   ],
+   "fuer": "Pflegefachkräfte und Studierende vor dem Start in Deutschland, Niveau B1–B2.",
+   "fakten": [
+    "20 Stationen",
+    "40 Hörtexte",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "يومك الأول في مستشفى ألماني – بدون توتر.",
+   "text": "تحلم بالعمل كممرض أو ممرضة في ألمانيا، لكن لغة المستشفى تخيفك؟ كتاب Puls Pflege 1 يرافقك خطوة بخطوة: التسليم بين المناوبات، التوثيق، العلامات الحيوية، الأدوية وأهم أمراض الطب الباطني. كل محطة تشبه يوم عمل حقيقي – تتكلم وتستمع وتكتب مثل زملائك في المستقبل.",
+   "punkte": [
+    "20 محطة: من أول يوم في الفريق حتى الرعاية التلطيفية",
+    "مفردات طبية مع أداة التعريف والجمع وشرح بسيط",
+    "40 حوارًا صوتيًا: التسليم، الاتصال بالطبيب، الحديث مع المرضى",
+    "الوقاية والنظافة والعناية الجسدية كما في ألمانيا",
+    "قواعد مفيدة للعمل، تمارين وكل الحلول"
+   ],
+   "fuer": "للممرضين والطلاب قبل السفر إلى ألمانيا، المستوى B1–B2.",
+   "fakten": [
+    "20 محطة",
+    "40 حوارًا",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "Your first day in a German hospital – without stress.",
+   "text": "You want to work as a nurse in Germany, but hospital German makes you nervous? Puls Pflege 1 guides you step by step: handovers, documentation, vital signs, medication and the most important diseases of internal medicine. Every station is like a real working day – you speak, listen and write like your future colleagues.",
+   "punkte": [
+    "20 stations: from joining the team to palliative care",
+    "Medical vocabulary with article, plural and a simple explanation",
+    "40 audio dialogues: handovers, calls to the doctor, patient talks",
+    "Prophylaxis, hygiene and personal care the German way",
+    "Grammar for work, exercises and all answers"
+   ],
+   "fuer": "Nurses and nursing students preparing to start in Germany, level B1–B2.",
+   "fakten": [
+    "20 stations",
+    "40 audios",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 222,
+ "vorschau": 30,
+ "druck": {
+  "teile": 12,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "rxQHaj4l/4QGKccaIhZDdreGmZ7luCOvuaRYw2hpMYIFLTD4BNwdjKaAbwoAUMJi8WIeflQAgX7xpiBm"
+ },
+ "audio": "audio_pflege"
+}

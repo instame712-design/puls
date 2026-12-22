@@ -1,0 +1,95 @@
+{
+ "serie": "azubi",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Azubi 1",
+  "de": "Puls Azubi 1",
+  "ar": "Puls Azubi 1",
+  "en": "Puls Azubi 1"
+ },
+ "kurz": {
+  "fr": "Découvrez les soins : 11 lieux de travail, beaucoup de photos, gestes de base pas à pas. Niveau B1–B2.",
+  "de": "Entdecke die Pflege: 11 Arbeitsorte, viele Fotos, Grundpflege Schritt für Schritt. Niveau B1–B2.",
+  "ar": "اكتشف التمريض: 11 مكان عمل، صور كثيرة، العناية الأساسية خطوة بخطوة. المستوى B1–B2.",
+  "en": "Discover nursing: 11 workplaces, many photos, basic care step by step. Level B1–B2."
+ },
+ "praes": {
+  "fr": {
+   "slogan": "Découvrez les soins avant votre formation en Allemagne.",
+   "text": "Vous avez fini votre B1 ou B2 et vous voulez commencer une formation (Ausbildung) en soins en Allemagne ? Puls Azubi 1 vous montre en images où vous allez travailler : hôpital, clinique pédiatrique, maison de retraite, psychiatrie, soins à domicile… Chaque thème explique simplement les besoins du patient et les gestes de base, pas à pas, avec les dangers à éviter.",
+   "punkte": [
+    "11 thèmes : hôpital, pédiatrie, rééducation, bloc et soins intensifs, maison de retraite, psychiatrie, urgences, hygiène, soins à domicile, hospice, cabinet médical",
+    "Beaucoup de grandes photos réelles",
+    "Gestes de base expliqués étape par étape, avec les risques",
+    "Dialogues audio et exercices avec corrigés",
+    "Ce que vous devez savoir à la fin de chaque thème"
+   ],
+   "fuer": "Jeunes sans expérience en soins, niveau B1–B2, avant l'Ausbildung.",
+   "fakten": [
+    "11 thèmes",
+    "Audio",
+    "B1–B2"
+   ]
+  },
+  "de": {
+   "slogan": "Entdecke die Pflege – bevor deine Ausbildung beginnt.",
+   "text": "Du hast B1 oder B2 geschafft und möchtest eine Pflegeausbildung in Deutschland beginnen? Puls Azubi 1 zeigt dir mit vielen Fotos, wo du arbeiten wirst: Krankenhaus, Kinderklinik, Reha-Klinik, OP und Intensiv, Altenheim, Psychiatrie, Notaufnahme, Hygiene, ambulante Pflege, Hospiz, Arztpraxis. Jedes Thema erklärt einfach, was der Patient braucht, und zeigt die Grundpflege Schritt für Schritt – mit den Gefahren, die du kennen musst.",
+   "punkte": [
+    "11 Themen: Krankenhaus, Kinderklinik, Reha-Klinik, OP und Intensiv, Altenheim, Psychiatrie, Notaufnahme, Hygiene, ambulante Pflege, Hospiz, Arztpraxis",
+    "Viele große, echte Fotos",
+    "Grundpflege Schritt für Schritt mit Risiken",
+    "Hörtexte und Übungen mit Lösungen",
+    "Am Ende jedes Themas: Das musst du wissen"
+   ],
+   "fuer": "Junge Menschen ohne Pflegeerfahrung, Niveau B1–B2, vor der Ausbildung.",
+   "fakten": [
+    "11 Themen",
+    "Audio",
+    "B1–B2"
+   ]
+  },
+  "ar": {
+   "slogan": "اكتشف التمريض قبل أن يبدأ تكوينك في ألمانيا.",
+   "text": "أنهيت مستوى B1 أو B2 وتريد بدء تكوين مهني (Ausbildung) في التمريض في ألمانيا؟ كتاب Puls Azubi 1 يريك بالصور أين ستعمل: المستشفى، مستشفى الأطفال، دار المسنين، الطب النفسي، التمريض المنزلي… كل موضوع يشرح ببساطة احتياجات المريض والعناية الأساسية خطوة بخطوة مع المخاطر التي يجب أن تعرفها.",
+   "punkte": [
+    "11 موضوعًا: المستشفى، طب الأطفال، إعادة التأهيل، العمليات والعناية المركزة، دار المسنين، الطب النفسي، الطوارئ، النظافة، التمريض المنزلي، رعاية المحتضرين، العيادة",
+    "صور حقيقية كبيرة وكثيرة",
+    "العناية الأساسية خطوة بخطوة مع المخاطر",
+    "حوارات صوتية وتمارين مع الحلول",
+    "في نهاية كل موضوع: ما يجب أن تعرفه"
+   ],
+   "fuer": "للشباب بدون خبرة في التمريض، المستوى B1–B2، قبل التكوين.",
+   "fakten": [
+    "11 موضوعًا",
+    "صوت",
+    "B1–B2"
+   ]
+  },
+  "en": {
+   "slogan": "Discover nursing – before your training starts.",
+   "text": "You have passed B1 or B2 and want to start nursing training (Ausbildung) in Germany? Puls Azubi 1 shows you with many photos where you will work: hospital, children's hospital, rehabilitation clinic, operating theatre and intensive care, nursing home, psychiatry, emergency room, home care, hospice and doctor's practice. Every topic explains simply what the patient needs and shows basic care step by step – with the risks you must know.",
+   "punkte": [
+    "11 topics, from the hospital to the doctor's practice",
+    "Many large, real photos",
+    "Basic care step by step, with risks",
+    "Audio dialogues and exercises with answers",
+    "At the end of each topic: what you must know"
+   ],
+   "fuer": "Young people without nursing experience, level B1–B2, before their training.",
+   "fakten": [
+    "11 topics",
+    "Audio",
+    "B1–B2"
+   ]
+  }
+ },
+ "audio": "audio_azubi",
+ "seiten": 247,
+ "vorschau": 30,
+ "druck": {
+  "teile": 13,
+  "paket": 20,
+  "ort": "",
+  "schluessel": "4XT9gOKAM4QZu4GbCW0OoalJte6oUYeVSSx0JM1gXJbkftN1lZ4cFBBxI+Q3j934ceoPX3MriB5iPtib"
+ }
+}
