@@ -92,13 +92,27 @@ h2 { font-size: 30px; margin: 0 0 8px; }
 .fehler { color: var(--rot); font-weight:600; font-size: 14px; min-height: 20px; }
 .ok { background:#e9fbf0; border:1px solid #9be3b5; color:#0f7a3d; padding: 12px; border-radius: 10px; display:none; }
 .bald { background:#fff4e5; border:1px solid #f3d9a4; color:#8a5300; padding: 12px; border-radius: 10px; }
-.bald-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:16px; }
-.bn { position:relative; text-align:center; }
+.bald-grid { display:flex; flex-direction:column; gap:30px; }
+.bald-zeile { display:flex; flex-wrap:wrap; justify-content:center; gap:28px 16px; }
+.bald-zeile .bn { width:170px; }
+@media (max-width:520px){ .bald-zeile .bn { width:calc(50% - 8px); } }
+.bn { position:relative; text-align:center; display:flex; flex-direction:column; }
 .bn .cov { aspect-ratio: 5/7; border-radius:10px; overflow:hidden; background:linear-gradient(135deg,#2a4aa8,#7a14f2); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.35); }
 .bn .cov img { width:100%; height:100%; object-fit:cover; }
 .bn .cov span { font-weight:800; font-size:20px; padding:10px; }
 .bn b { display:block; margin-top:8px; }
 .bn small { color:#c9d3ee; font-size:12px; }
+.bn .tags { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:6px 0 10px; }
+.bn .tag { background:rgba(255,255,255,.14); color:#fff; border-radius:8px; padding:2px 8px; font-size:11px; font-weight:700; }
+.bn .res { margin-top:auto; position:relative; top:8px; background:#ff9f1c; color:#0b1a3a; border:0; border-radius:18px; padding:7px 12px; font-weight:800; cursor:pointer; font-family:inherit; font-size:13px; width:100%; }
+.bn .res:hover { background:#ffb547; }
+.bn .cov .cd { font-size:64px; padding:0; }
+#reservieren { position: fixed; inset:0; background: rgba(11,26,58,.75); display:none; z-index: 45; overflow:auto; padding: 30px 12px; }
+#reservieren .box { max-width: 560px; margin: 0 auto; background:#fff; border-radius: 20px; padding: 26px; position:relative; color: var(--navy); }
+#reservieren .liste { display:grid; grid-template-columns: 1fr 1fr; gap:6px 14px; margin: 8px 0 14px; }
+#reservieren .liste label { display:flex; gap:8px; align-items:center; font-size:14px; font-weight:600; }
+#reservieren .ok { background:#e9fbf0; color:#0f7a3d; border-radius:12px; padding:14px; font-weight:700; }
+@media (max-width:520px){ #reservieren .liste { grid-template-columns: 1fr; } }
 .bn .band { position:absolute; top:10px; inset-inline-end:-6px; background:#ff9f1c; color:#0b1a3a; font-weight:800; font-size:12px; padding:3px 10px; border-radius:6px; }
 footer { background: var(--navy); color:#c9d3ee; padding: 30px 0; font-size: 14px; }
 footer a { color:#fff; }
@@ -316,6 +330,22 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <div class="laender" id="laender"></div>
 </div></div>
 
+<div id="reservieren"><div class="box"><button class="zu" onclick="resZu()">×</button>
+  <h2 data-t="resTitel" style="margin-top:0"></h2>
+  <p class="sub" data-t="resSub"></p>
+  <form id="resForm" onsubmit="event.preventDefault(); resSenden()">
+    <b data-t="resBuecher"></b>
+    <div class="liste" id="resListe"></div>
+    <div class="feld"><label data-t="fVorname"></label><input name="vorname" required maxlength="60"></div>
+    <div class="feld"><label data-t="fNachname"></label><input name="nachname" required maxlength="60"></div>
+    <div class="feld"><label data-t="resMail"></label><input name="email" type="email" maxlength="100"></div>
+    <div class="feld"><label data-t="resTel"></label><input name="tel" type="tel" maxlength="30"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0"><input type="checkbox" name="ok" required style="margin-top:3px"><span data-t="resOk"></span></label>
+    <div id="resFehler" style="color:#c62828;font-weight:700;margin-bottom:8px"></div>
+    <button class="btn blau" id="resKnopf" type="submit" data-t="resSenden"></button>
+  </form>
+  <div id="resDanke" class="ok" style="display:none"></div>
+</div></div>
 <div id="details"><div class="box"><button class="zu" onclick="detailsZu()">×</button><div id="detailsInhalt"></div></div></div>
 
 <div id="leser">
@@ -471,6 +501,12 @@ const T = {
 const GOUV = ["Ariana","Béja","Ben Arous","Bizerte","Gabès","Gafsa","Jendouba","Kairouan","Kasserine","Kébili","Le Kef","Mahdia","La Manouba","Médenine","Monastir","Nabeul","Sfax","Sidi Bouzid","Siliana","Sousse","Tataouine","Tozeur","Tunis","Zaghouan"];
 /* EU-Zeitzonen → Region EU (für die automatische Erkennung) */
 const EU_ZONEN = ["Amsterdam","Athens","Berlin","Bratislava","Brussels","Bucharest","Budapest","Copenhagen","Dublin","Helsinki","Lisbon","Ljubljana","Luxembourg","Madrid","Malta","Nicosia","Paris","Prague","Riga","Rome","Sofia","Stockholm","Tallinn","Vienna","Vilnius","Warsaw","Zagreb","Busingen","Mariehamn","Monaco","San_Marino","Vatican","Andorra"];
+
+/* Texte für die Reservierung */
+Object.assign(T.fr, { resKnopf:"🔔 Réserver", resTitel:"Réserver un livre à paraître", resSub:"Gratuit et sans engagement. Nous vous prévenons dès que le livre est prêt.", resBuecher:"Je réserve :", resMail:"E-mail (pour être prévenu)", resTel:"WhatsApp / téléphone", resOk:"J'accepte que Valoris me contacte par e-mail ou WhatsApp quand le livre est prêt. Mes données servent uniquement à cela.", resSenden:"Réserver gratuitement", resDanke:"Merci ! Votre réservation est enregistrée. Nous vous prévenons dès que le livre est prêt.", resFehlerKontakt:"Indiquez un e-mail ou un numéro WhatsApp.", resFehlerBuch:"Choisissez au moins un livre.", resFehler:"Erreur. Réessayez ou écrivez-nous sur WhatsApp.", cdDazu:"💿 CD audio", audioKurz:"🎧 Avec écoute" });
+Object.assign(T.de, { resKnopf:"🔔 Reservieren", resTitel:"Kommendes Buch reservieren", resSub:"Kostenlos und unverbindlich. Wir benachrichtigen Sie, sobald das Buch fertig ist.", resBuecher:"Ich reserviere:", resMail:"E-Mail (für die Benachrichtigung)", resTel:"WhatsApp / Telefon", resOk:"Ich bin einverstanden, dass Valoris mich per E-Mail oder WhatsApp benachrichtigt, wenn das Buch fertig ist. Meine Daten werden nur dafür genutzt.", resSenden:"Kostenlos reservieren", resDanke:"Danke! Ihre Reservierung ist gespeichert. Wir benachrichtigen Sie, sobald das Buch fertig ist.", resFehlerKontakt:"Bitte E-Mail oder WhatsApp-Nummer angeben.", resFehlerBuch:"Bitte mindestens ein Buch wählen.", resFehler:"Fehler. Bitte noch einmal versuchen oder per WhatsApp schreiben.", cdDazu:"💿 Audio-CD", audioKurz:"🎧 Mit Hören" });
+Object.assign(T.ar, { resKnopf:"🔔 احجز", resTitel:"احجز كتابًا قادمًا", resSub:"مجانًا وبدون أي التزام. سنُعلمك فور جاهزية الكتاب.", resBuecher:"أحجز:", resMail:"البريد الإلكتروني (للإشعار)", resTel:"واتساب / الهاتف", resOk:"أوافق على أن تتواصل معي Valoris عبر البريد الإلكتروني أو واتساب عندما يصبح الكتاب جاهزًا. تُستخدم بياناتي لهذا الغرض فقط.", resSenden:"احجز مجانًا", resDanke:"شكرًا! تم تسجيل حجزك. سنُعلمك فور جاهزية الكتاب.", resFehlerKontakt:"يرجى إدخال البريد الإلكتروني أو رقم واتساب.", resFehlerBuch:"يرجى اختيار كتاب واحد على الأقل.", resFehler:"حدث خطأ. حاول مرة أخرى أو راسلنا على واتساب.", cdDazu:"💿 قرص صوتي", audioKurz:"🎧 مع الاستماع" });
+Object.assign(T.en, { resKnopf:"🔔 Reserve", resTitel:"Reserve an upcoming book", resSub:"Free and without obligation. We will notify you as soon as the book is ready.", resBuecher:"I reserve:", resMail:"E-mail (for the notification)", resTel:"WhatsApp / phone", resOk:"I agree that Valoris may contact me by e-mail or WhatsApp when the book is ready. My data is used only for this.", resSenden:"Reserve for free", resDanke:"Thank you! Your reservation is saved. We will notify you as soon as the book is ready.", resFehlerKontakt:"Please enter an e-mail or a WhatsApp number.", resFehlerBuch:"Please choose at least one book.", resFehler:"Error. Please try again or write to us on WhatsApp.", cdDazu:"💿 Audio CD", audioKurz:"🎧 With listening" });
 
 /* ===================== Zustand ===================== */
 let K = null, B = {}, L = "fr", R = "TN", SERIE = "alle";
@@ -643,17 +679,52 @@ function setze(id, v){ menge[id] = Math.max(0, parseInt(v) || 0); rechneDruck();
 function pdfUmschalten(id){ pdfKorb.has(id) ? pdfKorb.delete(id) : pdfKorb.add(id); produkte(); rechnePdf(); }
 
 /* ===================== Werbung ===================== */
+function baldListe(){
+  const w = K.werbung || {};
+  return w.zeigen ? (w.buecher || []).filter(b => !b.regionen || b.regionen.includes(R)) : [];
+}
 function werbung(){
-  const w = K.werbung || {}, liste = w.zeigen ? (w.buecher || []) : [];
+  const w = K.werbung || {}, liste = baldListe();
   const v = w.videos || {}, vid = (L === "ar" || ["TN","EG","MA"].includes(R)) ? (v.ar || v.de) : (v.de || v.ar);
   $("werbung").style.display = (liste.length || vid) ? "" : "none";
   $("videoBox").style.display = vid ? "" : "none";
   if (vid && $("promo").getAttribute("src") !== vid) $("promo").setAttribute("src", vid);
   $("baldJahr").textContent = w.jahr || "";
-  $("baldGrid").innerHTML = liste.map(b => `<div class="bn"><div class="band">${t("baldBand")}${(K.werbung || {}).jahr ? " · " + esc(K.werbung.jahr) : ""}</div>
-    <div class="cov"><img src="${esc(b.cover)}" alt="" draggable="false" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(b.name).replace(/'/g, "")}'}))"></div>
-    <b>${esc(b.name)}</b><small>${esc(tx(b.text))}</small></div>`).join("");
+  const druck = ist().art === "druck";
+  const karteBald = b => `<div class="bn"><div class="band">${t("baldBand")}${(K.werbung || {}).jahr ? " · " + esc(K.werbung.jahr) : ""}</div>
+    <div class="cov">${b.icon ? `<span class="cd">${esc(b.icon)}</span>` : `<img src="${esc(b.cover)}" alt="" draggable="false" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(b.name).replace(/'/g, "")}'}))">`}</div>
+    <b>${esc(b.name)}</b><small>${esc(tx(b.text))}</small>
+    ${b.icon ? "" : `<div class="tags"><span class="tag">${t("audioKurz")}</span></div>`}
+    <button class="res" onclick="resAuf('${esc(b.id)}')">${t("resKnopf")}</button></div>`;
+  const oben = liste.filter(b => b.serie === "medizin"), unten = liste.filter(b => b.serie !== "medizin");
+  $("baldGrid").innerHTML = [oben, unten].filter(z => z.length).map(z => `<div class="bald-zeile">${z.map(karteBald).join("")}</div>`).join("");
 }
+
+/* ===================== Reservierung ===================== */
+function resAuf(id){
+  const f = $("resForm"); f.style.display = ""; $("resDanke").style.display = "none"; $("resFehler").textContent = "";
+  $("resListe").innerHTML = baldListe().map(b => `<label><input type="checkbox" value="${esc(b.id)}" ${b.id === id ? "checked" : ""}> ${esc(b.name)}</label>`).join("");
+  if (!f.tel.value) f.tel.value = ({ TN:"+216 ", EG:"+20 ", MA:"+212 " })[R] || "";
+  $("reservieren").style.display = "block";
+}
+function resZu(){ $("reservieren").style.display = "none"; }
+async function resSenden(){
+  const f = $("resForm"), ids = [...$("resListe").querySelectorAll("input:checked")].map(x => x.value);
+  const email = f.email.value.trim(), tel = f.tel.value.trim(), telOk = tel.replace(/\D/g, "").length >= 8;
+  if (!ids.length) return $("resFehler").textContent = t("resFehlerBuch");
+  if (!email && !telOk) return $("resFehler").textContent = t("resFehlerKontakt");
+  $("resKnopf").disabled = true; $("resFehler").textContent = "";
+  try {
+    const r = await fetch(K.einstellungen.google_tabelle, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({ aktion:"reservierung", ids, vorname:f.vorname.value.trim(), nachname:f.nachname.value.trim(), email, tel: telOk ? tel : "", region:R, sprache:L, zustimmung:true }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.fehler || "");
+    f.style.display = "none"; $("resDanke").textContent = t("resDanke"); $("resDanke").style.display = "";
+    f.reset();
+  } catch(e) { $("resFehler").textContent = t("resFehler"); }
+  $("resKnopf").disabled = false;
+}
+$("reservieren").addEventListener("click", e => { if (e.target.id === "reservieren") resZu(); });
 
 /* ===================== Rechnen ===================== */
 function rabatt(formId){
@@ -806,7 +877,7 @@ document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") blaettern(L === "ar" ? -1 : 1);
     if (e.key === "ArrowLeft") blaettern(L === "ar" ? 1 : -1);
     if (e.key === "Escape") leserZu();
-  } else if (e.key === "Escape") detailsZu();
+  } else if (e.key === "Escape") { detailsZu(); resZu(); }
   if ((e.ctrlKey || e.metaKey) && ["s","p","u"].includes(e.key.toLowerCase())) e.preventDefault();
 });
 /* Handy: mit dem Finger wischen zum Blättern */
