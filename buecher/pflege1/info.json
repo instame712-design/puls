@@ -91,5 +91,207 @@
   "ort": "",
   "schluessel": "rxQHaj4l/4QGKccaIhZDdreGmZ7luCOvuaRYw2hpMYIFLTD4BNwdjKaAbwoAUMJi8WIeflQAgX7xpiBm"
  },
- "audio": "audio_pflege"
+ "audio": "audio_pflege",
+ "audio_dateien": [
+  {
+   "datei": "01.bin",
+   "name": "PulsPflege1_Track01.1.mp3",
+   "mb": 3.3
+  },
+  {
+   "datei": "02.bin",
+   "name": "PulsPflege1_Track01.2.mp3",
+   "mb": 1.2
+  },
+  {
+   "datei": "03.bin",
+   "name": "PulsPflege1_Track02.1.mp3",
+   "mb": 3.9
+  },
+  {
+   "datei": "04.bin",
+   "name": "PulsPflege1_Track02.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "05.bin",
+   "name": "PulsPflege1_Track03.1.mp3",
+   "mb": 3.4
+  },
+  {
+   "datei": "06.bin",
+   "name": "PulsPflege1_Track03.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "07.bin",
+   "name": "PulsPflege1_Track04.1.mp3",
+   "mb": 2.1
+  },
+  {
+   "datei": "08.bin",
+   "name": "PulsPflege1_Track04.2.mp3",
+   "mb": 2.7
+  },
+  {
+   "datei": "09.bin",
+   "name": "PulsPflege1_Track05.1.mp3",
+   "mb": 2.3
+  },
+  {
+   "datei": "10.bin",
+   "name": "PulsPflege1_Track05.2.mp3",
+   "mb": 1.7
+  },
+  {
+   "datei": "11.bin",
+   "name": "PulsPflege1_Track06.1.mp3",
+   "mb": 1.9
+  },
+  {
+   "datei": "12.bin",
+   "name": "PulsPflege1_Track06.2.mp3",
+   "mb": 1.8
+  },
+  {
+   "datei": "13.bin",
+   "name": "PulsPflege1_Track07.1.mp3",
+   "mb": 3
+  },
+  {
+   "datei": "14.bin",
+   "name": "PulsPflege1_Track07.2.mp3",
+   "mb": 3.1
+  },
+  {
+   "datei": "15.bin",
+   "name": "PulsPflege1_Track08.1.mp3",
+   "mb": 2.7
+  },
+  {
+   "datei": "16.bin",
+   "name": "PulsPflege1_Track08.2.mp3",
+   "mb": 1.8
+  },
+  {
+   "datei": "17.bin",
+   "name": "PulsPflege1_Track09.1.mp3",
+   "mb": 2.1
+  },
+  {
+   "datei": "18.bin",
+   "name": "PulsPflege1_Track09.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "19.bin",
+   "name": "PulsPflege1_Track10.1.mp3",
+   "mb": 2.2
+  },
+  {
+   "datei": "20.bin",
+   "name": "PulsPflege1_Track10.2.mp3",
+   "mb": 1.7
+  },
+  {
+   "datei": "21.bin",
+   "name": "PulsPflege1_Track11.1.mp3",
+   "mb": 2.4
+  },
+  {
+   "datei": "22.bin",
+   "name": "PulsPflege1_Track11.2.mp3",
+   "mb": 1.7
+  },
+  {
+   "datei": "23.bin",
+   "name": "PulsPflege1_Track12.1.mp3",
+   "mb": 2.1
+  },
+  {
+   "datei": "24.bin",
+   "name": "PulsPflege1_Track12.2.mp3",
+   "mb": 1.3
+  },
+  {
+   "datei": "25.bin",
+   "name": "PulsPflege1_Track13.1.mp3",
+   "mb": 1.8
+  },
+  {
+   "datei": "26.bin",
+   "name": "PulsPflege1_Track13.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "27.bin",
+   "name": "PulsPflege1_Track14.1.mp3",
+   "mb": 2.3
+  },
+  {
+   "datei": "28.bin",
+   "name": "PulsPflege1_Track14.2.mp3",
+   "mb": 1.7
+  },
+  {
+   "datei": "29.bin",
+   "name": "PulsPflege1_Track15.1.mp3",
+   "mb": 2.1
+  },
+  {
+   "datei": "30.bin",
+   "name": "PulsPflege1_Track15.2.mp3",
+   "mb": 1.6
+  },
+  {
+   "datei": "31.bin",
+   "name": "PulsPflege1_Track16.1.mp3",
+   "mb": 1.8
+  },
+  {
+   "datei": "32.bin",
+   "name": "PulsPflege1_Track16.2.mp3",
+   "mb": 1.6
+  },
+  {
+   "datei": "33.bin",
+   "name": "PulsPflege1_Track17.1.mp3",
+   "mb": 1.3
+  },
+  {
+   "datei": "34.bin",
+   "name": "PulsPflege1_Track17.2.mp3",
+   "mb": 1.9
+  },
+  {
+   "datei": "35.bin",
+   "name": "PulsPflege1_Track18.1.mp3",
+   "mb": 2.5
+  },
+  {
+   "datei": "36.bin",
+   "name": "PulsPflege1_Track18.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "37.bin",
+   "name": "PulsPflege1_Track19.1.mp3",
+   "mb": 2.3
+  },
+  {
+   "datei": "38.bin",
+   "name": "PulsPflege1_Track19.2.mp3",
+   "mb": 1.5
+  },
+  {
+   "datei": "39.bin",
+   "name": "PulsPflege1_Track20.1.mp3",
+   "mb": 2.1
+  },
+  {
+   "datei": "40.bin",
+   "name": "PulsPflege1_Track20.2.mp3",
+   "mb": 1.6
+  }
+ ]
 }
