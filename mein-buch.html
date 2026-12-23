@@ -183,7 +183,7 @@ async function pdfMachen(i){
       if (s) doc.addPage("a4");
       doc.addImage(bilder[s], "JPEG", 0, 0, 210, 297, undefined, "NONE");
       doc.setFontSize(6.5); doc.setTextColor(120, 130, 160);
-      doc.text(zeile, 105, 295.2, { align:"center" });
+      if (s > 0) doc.text(zeile, 105, 295.2, { align:"center" });   /* nicht auf dem Umschlag */
       if (s % 20 === 0) { zeig(0.55 + s / bilder.length * 0.4, t("baue")); await new Promise(r => setTimeout(r, 0)); }
     }
     const basis = `${latin(info.name.de).replace(/[^A-Za-z0-9]+/g, "_")}_${DATEN.nr}`;
