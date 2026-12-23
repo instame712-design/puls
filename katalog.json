@@ -167,6 +167,15 @@
       }
     },
     {
+      "id": "biotech",
+      "name": {
+        "fr": "Puls Biotech",
+        "de": "Puls Biotech",
+        "ar": "Puls Biotech – التكنولوجيا الحيوية",
+        "en": "Puls Biotech"
+      }
+    },
+    {
       "id": "telc",
       "name": {
         "fr": "Puls telc",
@@ -454,6 +463,32 @@
           "fr": "Kenntnisprüfung orale et pratique",
           "ar": "امتحان المعادلة الشفهي والعملي",
           "en": "Oral and practical Kenntnisprüfung"
+        }
+      },
+      {
+        "id": "biotech1",
+        "name": "Puls Biotech 1",
+        "serie": "biotech",
+        "zeile": "physio",
+        "cover": "werbung/biotech1.jpg",
+        "text": {
+          "de": "Laboralltag in der Biotechnologie, B2",
+          "fr": "Le quotidien en laboratoire de biotechnologie, B2",
+          "ar": "العمل اليومي في مختبر التكنولوجيا الحيوية، B2",
+          "en": "Everyday work in the biotech lab, B2"
+        }
+      },
+      {
+        "id": "biotech2",
+        "name": "Puls Biotech 2",
+        "serie": "biotech",
+        "zeile": "physio",
+        "cover": "werbung/biotech2.jpg",
+        "text": {
+          "de": "Methoden und Beruf, B2",
+          "fr": "Méthodes et métier, B2",
+          "ar": "الطرق والمهنة، B2",
+          "en": "Methods and career, B2"
         }
       },
       {
