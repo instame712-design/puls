@@ -158,6 +158,51 @@
       }
     },
     {
+      "id": "physio",
+      "name": {
+        "fr": "Puls Physio",
+        "de": "Puls Physio",
+        "ar": "Puls Physio – العلاج الطبيعي",
+        "en": "Puls Physio"
+      }
+    },
+    {
+      "id": "telc",
+      "name": {
+        "fr": "Puls telc",
+        "de": "Puls telc",
+        "ar": "Puls telc – نماذج امتحانات",
+        "en": "Puls telc"
+      }
+    },
+    {
+      "id": "goethe",
+      "name": {
+        "fr": "Puls Goethe",
+        "de": "Puls Goethe",
+        "ar": "Puls Goethe – نماذج امتحانات",
+        "en": "Puls Goethe"
+      }
+    },
+    {
+      "id": "oesd",
+      "name": {
+        "fr": "Puls ÖSD",
+        "de": "Puls ÖSD",
+        "ar": "Puls ÖSD – نماذج امتحانات",
+        "en": "Puls ÖSD"
+      }
+    },
+    {
+      "id": "ecl",
+      "name": {
+        "fr": "Puls ECL",
+        "de": "Puls ECL",
+        "ar": "Puls ECL – نماذج امتحانات",
+        "en": "Puls ECL"
+      }
+    },
+    {
       "id": "audio",
       "name": {
         "fr": "CD audio",
@@ -373,6 +418,282 @@
           "fr": "Kenntnisprüfung avec cas cliniques",
           "ar": "امتحان المعادلة مع حالات",
           "en": "Kenntnisprüfung with case studies"
+        }
+      },
+      {
+        "id": "physio1",
+        "name": "Puls Physio 1",
+        "serie": "physio",
+        "cover": "werbung/physio1.jpg",
+        "text": {
+          "de": "Praxis- und Klinikalltag, B2",
+          "fr": "Pratique et clinique, B2",
+          "ar": "العمل اليومي في العيادة، B2",
+          "en": "Practice and clinic, B2"
+        }
+      },
+      {
+        "id": "physio2",
+        "name": "Puls Physio 2",
+        "serie": "physio",
+        "cover": "werbung/physio2.jpg",
+        "text": {
+          "de": "Fachgebiete der Physiotherapie, B2",
+          "fr": "Spécialités de la kinésithérapie, B2",
+          "ar": "تخصصات العلاج الطبيعي، B2",
+          "en": "Physiotherapy specialities, B2"
+        }
+      },
+      {
+        "id": "physio3",
+        "name": "Puls Physio 3",
+        "serie": "physio",
+        "cover": "werbung/physio3.jpg",
+        "text": {
+          "de": "Kenntnisprüfung mündlich und praktisch",
+          "fr": "Kenntnisprüfung orale et pratique",
+          "ar": "امتحان المعادلة الشفهي والعملي",
+          "en": "Oral and practical Kenntnisprüfung"
+        }
+      },
+      {
+        "id": "telc_a1",
+        "name": "Puls telc A1",
+        "serie": "telc",
+        "cover": "werbung/telc_a1.jpg",
+        "text": {
+          "de": "20 Modelltests telc A1",
+          "fr": "20 examens blancs telc A1",
+          "ar": "20 نموذج امتحان telc A1",
+          "en": "20 practice tests telc A1"
+        }
+      },
+      {
+        "id": "telc_a2",
+        "name": "Puls telc A2",
+        "serie": "telc",
+        "cover": "werbung/telc_a2.jpg",
+        "text": {
+          "de": "20 Modelltests telc A2",
+          "fr": "20 examens blancs telc A2",
+          "ar": "20 نموذج امتحان telc A2",
+          "en": "20 practice tests telc A2"
+        }
+      },
+      {
+        "id": "telc_b1",
+        "name": "Puls telc B1",
+        "serie": "telc",
+        "cover": "werbung/telc_b1.jpg",
+        "text": {
+          "de": "15 Modelltests telc B1",
+          "fr": "15 examens blancs telc B1",
+          "ar": "15 نموذج امتحان telc B1",
+          "en": "15 practice tests telc B1"
+        }
+      },
+      {
+        "id": "telc_b2",
+        "name": "Puls telc B2",
+        "serie": "telc",
+        "cover": "werbung/telc_b2.jpg",
+        "text": {
+          "de": "15 Modelltests telc B2",
+          "fr": "15 examens blancs telc B2",
+          "ar": "15 نموذج امتحان telc B2",
+          "en": "15 practice tests telc B2"
+        }
+      },
+      {
+        "id": "telc_c1",
+        "name": "Puls telc C1",
+        "serie": "telc",
+        "cover": "werbung/telc_c1.jpg",
+        "text": {
+          "de": "15 Modelltests telc C1",
+          "fr": "15 examens blancs telc C1",
+          "ar": "15 نموذج امتحان telc C1",
+          "en": "15 practice tests telc C1"
+        }
+      },
+      {
+        "id": "goethe_a1",
+        "name": "Puls Goethe A1",
+        "serie": "goethe",
+        "cover": "werbung/goethe_a1.jpg",
+        "text": {
+          "de": "20 Modelltests Goethe A1",
+          "fr": "20 examens blancs Goethe A1",
+          "ar": "20 نموذج امتحان Goethe A1",
+          "en": "20 practice tests Goethe A1"
+        }
+      },
+      {
+        "id": "goethe_a2",
+        "name": "Puls Goethe A2",
+        "serie": "goethe",
+        "cover": "werbung/goethe_a2.jpg",
+        "text": {
+          "de": "20 Modelltests Goethe A2",
+          "fr": "20 examens blancs Goethe A2",
+          "ar": "20 نموذج امتحان Goethe A2",
+          "en": "20 practice tests Goethe A2"
+        }
+      },
+      {
+        "id": "goethe_b1",
+        "name": "Puls Goethe B1",
+        "serie": "goethe",
+        "cover": "werbung/goethe_b1.jpg",
+        "text": {
+          "de": "15 Modelltests Goethe B1",
+          "fr": "15 examens blancs Goethe B1",
+          "ar": "15 نموذج امتحان Goethe B1",
+          "en": "15 practice tests Goethe B1"
+        }
+      },
+      {
+        "id": "goethe_b2",
+        "name": "Puls Goethe B2",
+        "serie": "goethe",
+        "cover": "werbung/goethe_b2.jpg",
+        "text": {
+          "de": "15 Modelltests Goethe B2",
+          "fr": "15 examens blancs Goethe B2",
+          "ar": "15 نموذج امتحان Goethe B2",
+          "en": "15 practice tests Goethe B2"
+        }
+      },
+      {
+        "id": "goethe_c1",
+        "name": "Puls Goethe C1",
+        "serie": "goethe",
+        "cover": "werbung/goethe_c1.jpg",
+        "text": {
+          "de": "15 Modelltests Goethe C1",
+          "fr": "15 examens blancs Goethe C1",
+          "ar": "15 نموذج امتحان Goethe C1",
+          "en": "15 practice tests Goethe C1"
+        }
+      },
+      {
+        "id": "oesd_a1",
+        "name": "Puls ÖSD A1",
+        "serie": "oesd",
+        "cover": "werbung/oesd_a1.jpg",
+        "text": {
+          "de": "20 Modelltests ÖSD A1",
+          "fr": "20 examens blancs ÖSD A1",
+          "ar": "20 نموذج امتحان ÖSD A1",
+          "en": "20 practice tests ÖSD A1"
+        }
+      },
+      {
+        "id": "oesd_a2",
+        "name": "Puls ÖSD A2",
+        "serie": "oesd",
+        "cover": "werbung/oesd_a2.jpg",
+        "text": {
+          "de": "20 Modelltests ÖSD A2",
+          "fr": "20 examens blancs ÖSD A2",
+          "ar": "20 نموذج امتحان ÖSD A2",
+          "en": "20 practice tests ÖSD A2"
+        }
+      },
+      {
+        "id": "oesd_b1",
+        "name": "Puls ÖSD B1",
+        "serie": "oesd",
+        "cover": "werbung/oesd_b1.jpg",
+        "text": {
+          "de": "15 Modelltests ÖSD B1",
+          "fr": "15 examens blancs ÖSD B1",
+          "ar": "15 نموذج امتحان ÖSD B1",
+          "en": "15 practice tests ÖSD B1"
+        }
+      },
+      {
+        "id": "oesd_b2",
+        "name": "Puls ÖSD B2",
+        "serie": "oesd",
+        "cover": "werbung/oesd_b2.jpg",
+        "text": {
+          "de": "15 Modelltests ÖSD B2",
+          "fr": "15 examens blancs ÖSD B2",
+          "ar": "15 نموذج امتحان ÖSD B2",
+          "en": "15 practice tests ÖSD B2"
+        }
+      },
+      {
+        "id": "oesd_c1",
+        "name": "Puls ÖSD C1",
+        "serie": "oesd",
+        "cover": "werbung/oesd_c1.jpg",
+        "text": {
+          "de": "15 Modelltests ÖSD C1",
+          "fr": "15 examens blancs ÖSD C1",
+          "ar": "15 نموذج امتحان ÖSD C1",
+          "en": "15 practice tests ÖSD C1"
+        }
+      },
+      {
+        "id": "ecl_a1",
+        "name": "Puls ECL A1",
+        "serie": "ecl",
+        "cover": "werbung/ecl_a1.jpg",
+        "text": {
+          "de": "20 Modelltests ECL A1",
+          "fr": "20 examens blancs ECL A1",
+          "ar": "20 نموذج امتحان ECL A1",
+          "en": "20 practice tests ECL A1"
+        }
+      },
+      {
+        "id": "ecl_a2",
+        "name": "Puls ECL A2",
+        "serie": "ecl",
+        "cover": "werbung/ecl_a2.jpg",
+        "text": {
+          "de": "20 Modelltests ECL A2",
+          "fr": "20 examens blancs ECL A2",
+          "ar": "20 نموذج امتحان ECL A2",
+          "en": "20 practice tests ECL A2"
+        }
+      },
+      {
+        "id": "ecl_b1",
+        "name": "Puls ECL B1",
+        "serie": "ecl",
+        "cover": "werbung/ecl_b1.jpg",
+        "text": {
+          "de": "15 Modelltests ECL B1",
+          "fr": "15 examens blancs ECL B1",
+          "ar": "15 نموذج امتحان ECL B1",
+          "en": "15 practice tests ECL B1"
+        }
+      },
+      {
+        "id": "ecl_b2",
+        "name": "Puls ECL B2",
+        "serie": "ecl",
+        "cover": "werbung/ecl_b2.jpg",
+        "text": {
+          "de": "15 Modelltests ECL B2",
+          "fr": "15 examens blancs ECL B2",
+          "ar": "15 نموذج امتحان ECL B2",
+          "en": "15 practice tests ECL B2"
+        }
+      },
+      {
+        "id": "ecl_c1",
+        "name": "Puls ECL C1",
+        "serie": "ecl",
+        "cover": "werbung/ecl_c1.jpg",
+        "text": {
+          "de": "15 Modelltests ECL C1",
+          "fr": "15 examens blancs ECL C1",
+          "ar": "15 نموذج امتحان ECL C1",
+          "en": "15 practice tests ECL C1"
         }
       }
     ],
