@@ -8,10 +8,7 @@
     "karte_erlauben": false,
     "lieferung_tunesien": 8,
     "vorschau_seiten": 30,
-    "rabattcodes": {
-      "PULS10": 10,
-      "SCHULE20": 20
-    },
+    "rabattcodes": {},
     "druck": {
       "salt": "1a36f81ffd6f64766e74cc2f60f8a431",
       "iter": 250000
