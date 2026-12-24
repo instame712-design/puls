@@ -162,7 +162,7 @@ async function pdfMachen(i){
     const ort = info.druck.ort ? info.druck.ort.replace(/\/?$/, "/") : "buecher/" + b.id + "/druck/";
     const bilder = [];
     for (let n = 1; n <= info.druck.teile; n++) {
-      const r = await fetch(`${ort}teil${String(n).padStart(2, "0")}.bin`, { cache:"force-cache" });
+      const r = await fetch(`${ort}teil${String(n).padStart(2, "0")}.bin`, { cache:"no-cache" });
       if (!r.ok) throw new Error(t("errNetz"));
       const x = new Uint8Array(await r.arrayBuffer());
       const p = new Uint8Array(await crypto.subtle.decrypt({ name:"AES-GCM", iv: x.slice(0, 12) }, key, x.slice(12)));
