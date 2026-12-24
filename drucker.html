@@ -260,11 +260,8 @@ async function vorschau(feld){
 }
 let vsTimer = {};
 ["ndVon","ndBis"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
-/* "À la page" folgt automatisch, wenn sie leer oder kleiner ist */
-$("ndVon").addEventListener("change", () => {
-  const v = parseInt($("ndVon").value) || 0, b = parseInt($("ndBis").value) || 0;
-  if (v >= 1 && (!b || b < v)) { $("ndBis").value = v; vorschau("ndBis"); }
-});
+/* Beim Anklicken wird die alte Zahl markiert, damit die neue sie ersetzt */
+["ndVon","ndBis"].forEach(f => $(f).addEventListener("focus", () => $(f).select()));
 document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
   const f = btn.dataset.f, n = BUCH && MAN.buecher[BUCH] ? MAN.buecher[BUCH].seiten : 1;
   const alt = parseInt($(f).value) || (f === "ndVon" ? 1 : n);
@@ -320,13 +317,12 @@ async function nachdrucken(kunde){
       urls[i - 1] = URL.createObjectURL(await seiteBlob(BUCH, i));
       fortschritt(0.4 * (i - sv + 1) / (sb - sv + 1), `Préparation… page ${i} (${i - sv + 1} / ${sb - sv + 1})`);
     }
-    const druck = $("druck"), nr = b.name + " · Valoris · valoris-recruiting.de";
+    const druck = $("druck");
     for (let s = sv - 1; s < sb; s += SEITEN_PRO_AUFTRAG) {
       druck.innerHTML = "";
       for (let i = s; i < Math.min(sb, s + SEITEN_PRO_AUFTRAG); i++) {
         const d = document.createElement("div"); d.className = "seite";
         const img = new Image(); img.src = urls[i]; d.appendChild(img);
-        const t = document.createElement("div"); t.className = "nr"; t.textContent = nr; d.appendChild(t);
         druck.appendChild(d);
       }
       await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
@@ -335,7 +331,7 @@ async function nachdrucken(kunde){
       await warte(1500);
     }
     fortschritt(1, "");
-    $("status").innerHTML = `<span class="ok">✔ Terminé : pages ${sv} à ${sb} de ${b.name} (${sb - sv + 1} pages). Aucun nouvel exemplaire compté.</span>`;
+    $("status").innerHTML = `<span class="ok">✔ Terminé : pages ${sv} à ${sb} de ${b.name} (${sb - sv + 1} page${sb > sv ? "s" : ""}). Aucun nouvel exemplaire compté.</span>`;
   } catch(e) {
     f.textContent = e.message || "Erreur.";
   } finally {
@@ -380,13 +376,11 @@ $("drucken").onclick = async () => {
     if (urls.length !== n) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
     const druck = $("druck");
     for (let ex = res.von; ex <= res.bis; ex++) {
-      const nr = "Exemplaire n° " + String(ex).padStart(4,"0") + " · " + b.name + " · Valoris · valoris-recruiting.de";
       for (let s = 0; s < n; s += SEITEN_PRO_AUFTRAG) {
         druck.innerHTML = "";
         for (let i = s; i < Math.min(n, s + SEITEN_PRO_AUFTRAG); i++) {
           const d = document.createElement("div"); d.className = "seite";
           const img = new Image(); img.src = urls[i]; d.appendChild(img);
-          const t = document.createElement("div"); t.className = "nr"; t.textContent = nr; d.appendChild(t);
           druck.appendChild(d);
         }
         await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
