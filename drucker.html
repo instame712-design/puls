@@ -260,6 +260,11 @@ async function vorschau(feld){
 }
 let vsTimer = {};
 ["ndVon","ndBis"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
+/* "À la page" folgt automatisch, wenn sie leer oder kleiner ist */
+$("ndVon").addEventListener("change", () => {
+  const v = parseInt($("ndVon").value) || 0, b = parseInt($("ndBis").value) || 0;
+  if (v >= 1 && (!b || b < v)) { $("ndBis").value = v; vorschau("ndBis"); }
+});
 document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
   const f = btn.dataset.f, n = BUCH && MAN.buecher[BUCH] ? MAN.buecher[BUCH].seiten : 1;
   const alt = parseInt($(f).value) || (f === "ndVon" ? 1 : n);
@@ -302,8 +307,10 @@ async function seitenLaden(buch){
 }
 async function nachdrucken(kunde){
   const f = $("f2"), b = MAN.buecher[BUCH], n = b.seiten;
-  const sv = parseInt($("ndVon").value) || 0, sb = parseInt($("ndBis").value) || 0;
-  if (sv < 1 || sb < sv || sb > n) { f.textContent = `Pages : de 1 à ${n}, et « de » ≤ « à ».`; return; }
+  let sv = parseInt($("ndVon").value) || 0, sb = parseInt($("ndBis").value) || 0;
+  if (sv && sb && sb < sv) { [sv, sb] = [sb, sv]; $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); }   // vertauscht → richtig herum
+  if (sv && !sb) { sb = sv; $("ndBis").value = sb; }
+  if (sv < 1 || sb > n) { f.textContent = `Les pages vont de 1 à ${n}.`; return; }
   let urls = [];
   try {
     fortschritt(0, "Enregistrement…");
