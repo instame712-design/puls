@@ -44,6 +44,11 @@ input:focus{outline:none;border-color:var(--blau)}
 .nachdruck.an{border-color:#d97706;background:#fff7ec;color:#9a4b00}
 .ndfelder{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ndfelder.an{display:grid}
+.vs{margin-top:8px;text-align:center}
+.vs canvas{width:150px;height:212px;border:1px solid #cfd8ee;border-radius:6px;background:#f3f6fd;display:block;margin:0 auto}
+.vs .knoepfe{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.vs button{width:44px;height:36px;border:1px solid #cfd8ee;border-radius:8px;background:#fff;font-size:18px;cursor:pointer}
+.vs small{display:block;color:var(--grau);margin-top:4px}
 button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 button.gross:disabled{background:#9fb0d9;cursor:wait}
 .fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
@@ -93,8 +98,14 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
     <div class="buecher" id="buecher"></div>
     <label class="nachdruck" id="ndBox" for="ndAn"><input type="checkbox" id="ndAn"> Imprimer seulement des pages (ex. après un bourrage papier) – pas un nouvel exemplaire</label>
     <div class="ndfelder" id="ndFelder">
-      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85"></div>
-      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120"></div>
+      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85">
+        <div class="vs"><canvas id="vsVon" width="150" height="212"></canvas>
+          <div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div>
+          <small id="vsVonTxt">Choisissez une page</small></div></div>
+      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120">
+        <div class="vs"><canvas id="vsBis" width="150" height="212"></canvas>
+          <div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div>
+          <small id="vsBisTxt">Choisissez une page</small></div></div>
     </div>
     <div id="anzahlBlock">
     <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
@@ -193,7 +204,8 @@ function baueBuecher(){
     const cd = !!d.dataset.cd;
     $("drucken").textContent = cd ? "Préparer les fichiers du CD" : "Imprimer";
     $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires";
-    $("ndBox").style.display = cd ? "none" : ""; if (cd) { $("ndAn").checked = false; ndZeigen(); } });
+    $("ndBox").style.display = cd ? "none" : ""; if (cd) { $("ndAn").checked = false; ndZeigen(); }
+    vorschau("ndVon"); vorschau("ndBis"); });
 }
 function ndZeigen(){
   const an = $("ndAn").checked;
@@ -201,7 +213,50 @@ function ndZeigen(){
   $("anzahlBlock").style.display = an ? "none" : "";
   $("drucken").textContent = an ? "Imprimer ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Préparer les fichiers du CD" : "Imprimer");
 }
-$("ndAn").onchange = ndZeigen;
+$("ndAn").onchange = () => { ndZeigen(); vorschau("ndVon"); vorschau("ndBis"); };
+/* Vorschau: kleine Bilder der ersten und letzten Seite, damit der Drucker die richtige Seite findet */
+const TEILE = {};   // Cache: "buch/teil" -> Promise<Array<Blob>>
+function teilHolen(buch, t){
+  const k = buch + "/" + t;
+  if (!TEILE[k]) TEILE[k] = (async () => {
+    const b = MAN.buecher[buch];
+    const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(buch)));
+    const dv = new DataView(paket.buffer), out = [];
+    for (let pos = 0; pos < paket.length; ) { const len = dv.getUint32(pos); pos += 4; out.push(new Blob([paket.slice(pos, pos + len)], { type:"image/jpeg" })); pos += len; }
+    return out;
+  })().catch(e => { delete TEILE[k]; throw e; });
+  return TEILE[k];
+}
+async function seiteBlob(buch, nr){   // nr ab 1
+  const b = MAN.buecher[buch];
+  const erste = await teilHolen(buch, 1), pro = erste.length;
+  let t = Math.floor((nr - 1) / pro) + 1, i = (nr - 1) % pro;
+  const liste = await teilHolen(buch, Math.min(t, b.teile));
+  return liste[i];
+}
+let vsLauf = { ndVon: 0, ndBis: 0 };
+async function vorschau(feld){
+  const cv = $(feld === "ndVon" ? "vsVon" : "vsBis"), txt = $(feld === "ndVon" ? "vsVonTxt" : "vsBisTxt"), g = cv.getContext("2d");
+  const id = ++vsLauf[feld];
+  g.fillStyle = "#f3f6fd"; g.fillRect(0, 0, cv.width, cv.height);
+  if (!$("ndAn").checked || !BUCH || !MAN.buecher[BUCH]) { txt.textContent = "Choisissez une page"; return; }
+  const n = MAN.buecher[BUCH].seiten, nr = parseInt($(feld).value) || 0;
+  if (nr < 1 || nr > n) { txt.textContent = `Page de 1 à ${n}`; return; }
+  txt.textContent = "Chargement…";
+  try {
+    const bmp = await createImageBitmap(await seiteBlob(BUCH, nr));
+    if (id !== vsLauf[feld]) return;
+    g.drawImage(bmp, 0, 0, cv.width, cv.height);
+    txt.textContent = `Page ${nr} sur ${n}`;
+  } catch(e) { if (id === vsLauf[feld]) txt.textContent = "Aperçu impossible (Internet ?)"; }
+}
+let vsTimer = {};
+["ndVon","ndBis"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
+document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
+  const f = btn.dataset.f, n = BUCH && MAN.buecher[BUCH] ? MAN.buecher[BUCH].seiten : 1;
+  const alt = parseInt($(f).value) || (f === "ndVon" ? 1 : n);
+  $(f).value = Math.max(1, Math.min(n, alt + parseInt(btn.dataset.d))); vorschau(f);
+});
 
 /* Zähler: Google-Tabelle (echt) oder Testmodus (nur dieser PC) */
 async function reservieren(buch, anzahl, kunde){
@@ -246,8 +301,10 @@ async function nachdrucken(kunde){
     fortschritt(0, "Enregistrement…");
     const res = await nachdruckMelden(BUCH, sv, sb, kunde);
     if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Réimpression refusée.");
-    urls = await seitenLaden(BUCH);
-    if (urls.length !== n) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
+    for (let i = sv; i <= sb; i++) {
+      urls[i - 1] = URL.createObjectURL(await seiteBlob(BUCH, i));
+      fortschritt(0.4 * (i - sv + 1) / (sb - sv + 1), `Préparation… page ${i} (${i - sv + 1} / ${sb - sv + 1})`);
+    }
     const druck = $("druck"), nr = b.name + " · Valoris · valoris-recruiting.de";
     for (let s = sv - 1; s < sb; s += SEITEN_PRO_AUFTRAG) {
       druck.innerHTML = "";
@@ -267,7 +324,7 @@ async function nachdrucken(kunde){
   } catch(e) {
     f.textContent = e.message || "Erreur.";
   } finally {
-    $("druck").innerHTML = ""; urls.forEach(u => URL.revokeObjectURL(u));
+    $("druck").innerHTML = ""; urls.forEach(u => u && URL.revokeObjectURL(u));
   }
 }
 
