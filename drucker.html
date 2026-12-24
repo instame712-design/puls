@@ -44,11 +44,16 @@ input:focus{outline:none;border-color:var(--blau)}
 .nachdruck.an{border-color:#d97706;background:#fff7ec;color:#9a4b00}
 .ndfelder{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ndfelder.an{display:grid}
-.vs{margin-top:8px;text-align:center}
-.vs canvas{width:150px;height:212px;border:1px solid #cfd8ee;border-radius:6px;background:#f3f6fd;display:block;margin:0 auto}
-.vs .knoepfe{display:flex;justify-content:center;gap:6px;margin-top:6px}
-.vs button{width:44px;height:36px;border:1px solid #cfd8ee;border-radius:8px;background:#fff;font-size:18px;cursor:pointer}
-.vs small{display:block;color:var(--grau);margin-top:4px}
+.vsp{display:none}
+body.nd .app{margin-left:24px}
+body.nd .vsp{display:flex;position:fixed;top:24px;right:24px;bottom:24px;left:680px;gap:18px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(11,26,58,.08);overflow:auto}
+.vs{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.vs h3{margin:0 0 8px;font-size:16px}
+.vs canvas{width:100%;max-width:480px;height:auto;aspect-ratio:210/297;max-height:calc(100vh - 190px);object-fit:contain;border:1px solid #cfd8ee;border-radius:6px;background:#f3f6fd}
+.vs .knoepfe{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.vs button{width:56px;height:44px;border:1px solid #cfd8ee;border-radius:8px;background:#fff;font-size:20px;cursor:pointer}
+.vs small{display:block;color:var(--navy);font-weight:700;font-size:15px;margin-top:6px}
+@media (max-width:1100px){ body.nd .app{margin-left:auto} body.nd .vsp{position:static;margin:0 auto 40px;max-width:620px} }
 button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 button.gross:disabled{background:#9fb0d9;cursor:wait}
 .fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
@@ -63,7 +68,7 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff}
-  .app{display:none!important}
+  .app,.vsp{display:none!important}
   #druck{display:block}
   .seite{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
   .seite:last-child{page-break-after:auto;break-after:auto}
@@ -98,14 +103,8 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
     <div class="buecher" id="buecher"></div>
     <label class="nachdruck" id="ndBox" for="ndAn"><input type="checkbox" id="ndAn"> Imprimer seulement des pages (ex. après un bourrage papier) – pas un nouvel exemplaire</label>
     <div class="ndfelder" id="ndFelder">
-      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85">
-        <div class="vs"><canvas id="vsVon" width="150" height="212"></canvas>
-          <div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div>
-          <small id="vsVonTxt">Choisissez une page</small></div></div>
-      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120">
-        <div class="vs"><canvas id="vsBis" width="150" height="212"></canvas>
-          <div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div>
-          <small id="vsBisTxt">Choisissez une page</small></div></div>
+      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85"></div>
+      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120"></div>
     </div>
     <div id="anzahlBlock">
     <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
@@ -121,6 +120,14 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
     </div>
     <div class="klein">Les livres sont envoyés directement à l'imprimante. Ne fermez pas la fenêtre pendant l'impression.</div>
   </div>
+</div>
+<div class="vsp" id="vsPanel">
+  <div class="vs"><h3>De la page</h3><canvas id="vsVon" width="600" height="849"></canvas>
+    <div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div>
+    <small id="vsVonTxt">Choisissez une page</small></div>
+  <div class="vs"><h3>À la page</h3><canvas id="vsBis" width="600" height="849"></canvas>
+    <div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div>
+    <small id="vsBisTxt">Choisissez une page</small></div>
 </div>
 <div id="druck"></div>
 
@@ -211,6 +218,7 @@ function ndZeigen(){
   const an = $("ndAn").checked;
   $("ndBox").classList.toggle("an", an); $("ndFelder").classList.toggle("an", an);
   $("anzahlBlock").style.display = an ? "none" : "";
+  document.body.classList.toggle("nd", an);
   $("drucken").textContent = an ? "Imprimer ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Préparer les fichiers du CD" : "Imprimer");
 }
 $("ndAn").onchange = () => { ndZeigen(); vorschau("ndVon"); vorschau("ndBis"); };
