@@ -152,7 +152,7 @@ async function schluessel(code){
     basis, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
 }
 async function entschluesseln(url, key){
-  const r = await fetch(url, { cache:"force-cache" });
+  const r = await fetch(url, { cache:"no-cache" });   // immer die neueste Version (unverändert = schnell aus dem Speicher)
   if (!r.ok) throw new Error("Fichier introuvable : " + url);
   const b = new Uint8Array(await r.arrayBuffer());
   return crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, key || KEY, b.slice(12));
