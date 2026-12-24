@@ -39,6 +39,11 @@ input:focus{outline:none;border-color:var(--blau)}
 .buch.cd{border-style:dashed}
 .buch.cd.an{border-color:var(--gruen);background:#e9fbf0;color:var(--gruen)}
 .buch.aus{opacity:.45;cursor:not-allowed}
+.nachdruck{display:flex;align-items:center;gap:10px;margin:16px 0 4px;padding:12px 14px;border:2px dashed #cfd8ee;border-radius:12px;font-weight:700;cursor:pointer}
+.nachdruck input{width:20px;height:20px;margin:0}
+.nachdruck.an{border-color:#d97706;background:#fff7ec;color:#9a4b00}
+.ndfelder{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ndfelder.an{display:grid}
 button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 button.gross:disabled{background:#9fb0d9;cursor:wait}
 .fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
@@ -86,8 +91,15 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
     <p class="sub">Chaque exemplaire (livre ou CD) est compté.</p>
     <label>Livre ou CD</label>
     <div class="buecher" id="buecher"></div>
+    <label class="nachdruck" id="ndBox" for="ndAn"><input type="checkbox" id="ndAn"> Imprimer seulement des pages (ex. après un bourrage papier) – pas un nouvel exemplaire</label>
+    <div class="ndfelder" id="ndFelder">
+      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85"></div>
+      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120"></div>
+    </div>
+    <div id="anzahlBlock">
     <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
     <input id="anzahl" type="number" min="1" max="500" value="1">
+    </div>
     <label for="kunde">Commande / client (ex. R261123-4821 ou « École Sousse »)</label>
     <input id="kunde" type="text" maxlength="80" placeholder="obligatoire">
     <button class="gross" id="drucken">Imprimer</button>
@@ -180,8 +192,16 @@ function baueBuecher(){
     document.querySelectorAll(".buch").forEach(x => x.classList.remove("an")); d.classList.add("an"); BUCH = d.dataset.id;
     const cd = !!d.dataset.cd;
     $("drucken").textContent = cd ? "Préparer les fichiers du CD" : "Imprimer";
-    $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires"; });
+    $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires";
+    $("ndBox").style.display = cd ? "none" : ""; if (cd) { $("ndAn").checked = false; ndZeigen(); } });
 }
+function ndZeigen(){
+  const an = $("ndAn").checked;
+  $("ndBox").classList.toggle("an", an); $("ndFelder").classList.toggle("an", an);
+  $("anzahlBlock").style.display = an ? "none" : "";
+  $("drucken").textContent = an ? "Imprimer ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Préparer les fichiers du CD" : "Imprimer");
+}
+$("ndAn").onchange = ndZeigen;
 
 /* Zähler: Google-Tabelle (echt) oder Testmodus (nur dieser PC) */
 async function reservieren(buch, anzahl, kunde){
@@ -190,9 +210,65 @@ async function reservieren(buch, anzahl, kunde){
     try { localStorage.setItem("test_" + buch, z + anzahl); } catch(e) {}
     return { ok:true, von:z + 1, bis:z + anzahl };
   }
-  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: (MAN.buecher[buch] || MAN.cds[buch]).name, anzahl, kunde });
+  const istCd = !!(MAN.cds && MAN.cds[buch]);
+  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: (MAN.buecher[buch] || MAN.cds[buch]).name, anzahl, kunde,
+    art: istCd ? "cd" : "buch", seiten: istCd ? 0 : MAN.buecher[buch].seiten });
   const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
   return r.json();
+}
+/* Nachdruck: fehlende Seiten eines schon gezählten Exemplars – zählt kein neues Buch */
+async function nachdruckMelden(buch, sv, sb, kunde){
+  if (!GOOGLE_TABELLE) return { ok:true };
+  const q = new URLSearchParams({ aktion:"nachdruck", code:CODE, buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde });
+  const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
+  const t = await r.text();
+  try { return JSON.parse(t); } catch(e) { return { ok:false, fehler:"La réimpression n'est pas encore activée par Valoris." }; }
+}
+async function seitenLaden(buch){
+  const b = MAN.buecher[buch], urls = [];
+  for (let t = 1; t <= b.teile; t++) {
+    const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(buch)));
+    const dv = new DataView(paket.buffer);
+    for (let pos = 0; pos < paket.length; ) {
+      const len = dv.getUint32(pos); pos += 4;
+      urls.push(URL.createObjectURL(new Blob([paket.slice(pos, pos + len)], { type:"image/jpeg" }))); pos += len;
+    }
+    fortschritt(t / b.teile * 0.4, `Préparation du livre… ${urls.length} / ${b.seiten} pages`);
+  }
+  return urls;
+}
+async function nachdrucken(kunde){
+  const f = $("f2"), b = MAN.buecher[BUCH], n = b.seiten;
+  const sv = parseInt($("ndVon").value) || 0, sb = parseInt($("ndBis").value) || 0;
+  if (sv < 1 || sb < sv || sb > n) { f.textContent = `Pages : de 1 à ${n}, et « de » ≤ « à ».`; return; }
+  let urls = [];
+  try {
+    fortschritt(0, "Enregistrement…");
+    const res = await nachdruckMelden(BUCH, sv, sb, kunde);
+    if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Réimpression refusée.");
+    urls = await seitenLaden(BUCH);
+    if (urls.length !== n) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
+    const druck = $("druck"), nr = b.name + " · Valoris · valoris-recruiting.de";
+    for (let s = sv - 1; s < sb; s += SEITEN_PRO_AUFTRAG) {
+      druck.innerHTML = "";
+      for (let i = s; i < Math.min(sb, s + SEITEN_PRO_AUFTRAG); i++) {
+        const d = document.createElement("div"); d.className = "seite";
+        const img = new Image(); img.src = urls[i]; d.appendChild(img);
+        const t = document.createElement("div"); t.className = "nr"; t.textContent = nr; d.appendChild(t);
+        druck.appendChild(d);
+      }
+      await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      fortschritt(0.4 + 0.6 * (s - sv + 1) / (sb - sv + 1), `Impression des pages ${s + 1}–${Math.min(sb, s + SEITEN_PRO_AUFTRAG)} (sur ${sv}–${sb})`);
+      window.print();
+      await warte(1500);
+    }
+    fortschritt(1, "");
+    $("status").innerHTML = `<span class="ok">✔ Terminé : pages ${sv} à ${sb} de ${b.name} (${sb - sv + 1} pages). Aucun nouvel exemplaire compté.</span>`;
+  } catch(e) {
+    f.textContent = e.message || "Erreur.";
+  } finally {
+    $("druck").innerHTML = ""; urls.forEach(u => URL.revokeObjectURL(u));
+  }
 }
 
 const warte = ms => new Promise(r => setTimeout(r, ms));
@@ -203,6 +279,12 @@ $("drucken").onclick = async () => {
   const f = $("f2"); f.textContent = "";
   const anzahl = parseInt($("anzahl").value) || 0, kunde = $("kunde").value.trim();
   if (!BUCH) { f.textContent = "Choisissez un livre."; return; }
+  if ($("ndAn").checked && MAN.buecher[BUCH]) {
+    if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; return; }
+    laeuft = true; $("drucken").disabled = true;
+    try { await nachdrucken(kunde); } finally { laeuft = false; $("drucken").disabled = false; }
+    return;
+  }
   if (anzahl < 1 || anzahl > 500) { f.textContent = "Nombre d'exemplaires : entre 1 et 500."; return; }
   if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; return; }
   laeuft = true; $("drucken").disabled = true;
