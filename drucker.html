@@ -45,15 +45,19 @@ input:focus{outline:none;border-color:var(--blau)}
 .ndfelder{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ndfelder.an{display:grid}
 .vsp{display:none}
-body.nd .app{margin-left:24px}
-body.nd .vsp{display:flex;position:fixed;top:24px;right:24px;bottom:24px;left:680px;gap:18px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(11,26,58,.08);overflow:auto}
+body.panel .app{margin-left:24px}
+body.panel .vsp{display:flex;position:fixed;top:24px;right:24px;bottom:24px;left:680px;gap:18px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(11,26,58,.08);overflow:auto}
 .vs{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
 .vs h3{margin:0 0 8px;font-size:16px}
 .vs canvas{width:100%;max-width:480px;height:auto;aspect-ratio:210/297;max-height:calc(100vh - 190px);object-fit:contain;border:1px solid #cfd8ee;border-radius:6px;background:#f3f6fd}
 .vs .knoepfe{display:flex;justify-content:center;gap:8px;margin-top:10px}
 .vs button{width:56px;height:44px;border:1px solid #cfd8ee;border-radius:8px;background:#fff;font-size:20px;cursor:pointer}
+.vs .sprung{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700}
+.vs .sprung input{width:90px;padding:8px 10px;font-size:15px}
+.vs.nur-buch canvas{max-height:calc(100vh - 270px)}
+body.nd .nur-buch{display:none} body:not(.nd) .nur-nd{display:none}
 .vs small{display:block;color:var(--navy);font-weight:700;font-size:15px;margin-top:6px}
-@media (max-width:1100px){ body.nd .app{margin-left:auto} body.nd .vsp{position:static;margin:0 auto 40px;max-width:620px} }
+@media (max-width:1100px){ body.panel .app{margin-left:auto} body.panel .vsp{position:static;margin:0 auto 40px;max-width:620px} }
 button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 button.gross:disabled{background:#9fb0d9;cursor:wait}
 .fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
@@ -122,10 +126,14 @@ button.gross:disabled{background:#9fb0d9;cursor:wait}
   </div>
 </div>
 <div class="vsp" id="vsPanel">
-  <div class="vs"><h3>De la page</h3><canvas id="vsVon" width="600" height="849"></canvas>
+  <div class="vs nur-buch"><h3>Aperçu du livre</h3><canvas id="vsEins" width="600" height="849"></canvas>
+    <div class="knoepfe"><button type="button" data-f="vsSeite" data-d="-10" aria-label="10 pages en arrière">◀◀</button><button type="button" data-f="vsSeite" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="vsSeite" data-d="1" aria-label="Page suivante">▶</button><button type="button" data-f="vsSeite" data-d="10" aria-label="10 pages en avant">▶▶</button></div>
+    <label class="sprung" for="vsSeite">Aller à la page <input id="vsSeite" type="number" min="1" value="1"></label>
+    <small id="vsEinsTxt">Choisissez un livre</small></div>
+  <div class="vs nur-nd"><h3>De la page</h3><canvas id="vsVon" width="600" height="849"></canvas>
     <div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div>
     <small id="vsVonTxt">Choisissez une page</small></div>
-  <div class="vs"><h3>À la page</h3><canvas id="vsBis" width="600" height="849"></canvas>
+  <div class="vs nur-nd"><h3>À la page</h3><canvas id="vsBis" width="600" height="849"></canvas>
     <div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div>
     <small id="vsBisTxt">Choisissez une page</small></div>
 </div>
@@ -212,12 +220,14 @@ function baueBuecher(){
     $("drucken").textContent = cd ? "Préparer les fichiers du CD" : "Imprimer";
     $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires";
     $("ndBox").style.display = cd ? "none" : ""; if (cd) { $("ndAn").checked = false; ndZeigen(); }
-    vorschau("ndVon"); vorschau("ndBis"); });
+    document.body.classList.toggle("panel", !cd);
+    $("vsSeite").value = 1; $("vsSeite").max = cd ? 1 : MAN.buecher[BUCH].seiten;
+    vorschau("vsSeite"); vorschau("ndVon"); vorschau("ndBis"); });
 }
 function ndZeigen(){
   const an = $("ndAn").checked;
   $("ndBox").classList.toggle("an", an); $("ndFelder").classList.toggle("an", an);
-  $("anzahlBlock").style.display = an ? "none" : "";
+  $("anzahlLabel").textContent = an ? "Nombre de copies de ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Nombre de CD à graver" : "Nombre d'exemplaires");
   document.body.classList.toggle("nd", an);
   $("drucken").textContent = an ? "Imprimer ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Préparer les fichiers du CD" : "Imprimer");
 }
@@ -242,12 +252,13 @@ async function seiteBlob(buch, nr){   // nr ab 1
   const liste = await teilHolen(buch, Math.min(t, b.teile));
   return liste[i];
 }
-let vsLauf = { ndVon: 0, ndBis: 0 };
+let vsLauf = { ndVon: 0, ndBis: 0, vsSeite: 0 };
+const VS = { ndVon: ["vsVon", "vsVonTxt"], ndBis: ["vsBis", "vsBisTxt"], vsSeite: ["vsEins", "vsEinsTxt"] };
 async function vorschau(feld){
-  const cv = $(feld === "ndVon" ? "vsVon" : "vsBis"), txt = $(feld === "ndVon" ? "vsVonTxt" : "vsBisTxt"), g = cv.getContext("2d");
+  const cv = $(VS[feld][0]), txt = $(VS[feld][1]), g = cv.getContext("2d");
   const id = ++vsLauf[feld];
   g.fillStyle = "#f3f6fd"; g.fillRect(0, 0, cv.width, cv.height);
-  if (!$("ndAn").checked || !BUCH || !MAN.buecher[BUCH]) { txt.textContent = "Choisissez une page"; return; }
+  if ((feld !== "vsSeite" && !$("ndAn").checked) || !BUCH || !MAN.buecher[BUCH]) { txt.textContent = feld === "vsSeite" ? "Choisissez un livre" : "Choisissez une page"; return; }
   const n = MAN.buecher[BUCH].seiten, nr = parseInt($(feld).value) || 0;
   if (nr < 1 || nr > n) { txt.textContent = `Page de 1 à ${n}`; return; }
   txt.textContent = "Chargement…";
@@ -259,12 +270,12 @@ async function vorschau(feld){
   } catch(e) { if (id === vsLauf[feld]) txt.textContent = "Aperçu impossible (Internet ?)"; }
 }
 let vsTimer = {};
-["ndVon","ndBis"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
+["ndVon","ndBis","vsSeite"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
 /* Beim Anklicken wird die alte Zahl markiert, damit die neue sie ersetzt */
-["ndVon","ndBis"].forEach(f => $(f).addEventListener("focus", () => $(f).select()));
+["ndVon","ndBis","vsSeite"].forEach(f => $(f).addEventListener("focus", () => $(f).select()));
 document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
   const f = btn.dataset.f, n = BUCH && MAN.buecher[BUCH] ? MAN.buecher[BUCH].seiten : 1;
-  const alt = parseInt($(f).value) || (f === "ndVon" ? 1 : n);
+  const alt = parseInt($(f).value) || (f === "ndBis" ? n : 1);
   $(f).value = Math.max(1, Math.min(n, alt + parseInt(btn.dataset.d))); vorschau(f);
 });
 
@@ -282,9 +293,9 @@ async function reservieren(buch, anzahl, kunde){
   return r.json();
 }
 /* Nachdruck: fehlende Seiten eines schon gezählten Exemplars – zählt kein neues Buch */
-async function nachdruckMelden(buch, sv, sb, kunde){
+async function nachdruckMelden(buch, sv, sb, kunde, kopien){
   if (!GOOGLE_TABELLE) return { ok:true };
-  const q = new URLSearchParams({ aktion:"nachdruck", code:CODE, buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde });
+  const q = new URLSearchParams({ aktion:"nachdruck", code:CODE, buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde, kopien });
   const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
   const t = await r.text();
   try { return JSON.parse(t); } catch(e) { return { ok:false, fehler:"La réimpression n'est pas encore activée par Valoris." }; }
@@ -308,16 +319,19 @@ async function nachdrucken(kunde){
   if (sv && sb && sb < sv) { [sv, sb] = [sb, sv]; $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); }   // vertauscht → richtig herum
   if (sv && !sb) { sb = sv; $("ndBis").value = sb; }
   if (sv < 1 || sb > n) { f.textContent = `Les pages vont de 1 à ${n}.`; return; }
+  const kopien = parseInt($("anzahl").value) || 0;
+  if (kopien < 1 || kopien > 500) { f.textContent = "Nombre de copies : entre 1 et 500."; return; }
   let urls = [];
   try {
     fortschritt(0, "Enregistrement…");
-    const res = await nachdruckMelden(BUCH, sv, sb, kunde);
+    const res = await nachdruckMelden(BUCH, sv, sb, kunde, kopien);
     if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Réimpression refusée.");
     for (let i = sv; i <= sb; i++) {
       urls[i - 1] = URL.createObjectURL(await seiteBlob(BUCH, i));
       fortschritt(0.4 * (i - sv + 1) / (sb - sv + 1), `Préparation… page ${i} (${i - sv + 1} / ${sb - sv + 1})`);
     }
     const druck = $("druck");
+    for (let k = 1; k <= kopien; k++)
     for (let s = sv - 1; s < sb; s += SEITEN_PRO_AUFTRAG) {
       druck.innerHTML = "";
       for (let i = s; i < Math.min(sb, s + SEITEN_PRO_AUFTRAG); i++) {
@@ -326,12 +340,12 @@ async function nachdrucken(kunde){
         druck.appendChild(d);
       }
       await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      fortschritt(0.4 + 0.6 * (s - sv + 1) / (sb - sv + 1), `Impression des pages ${s + 1}–${Math.min(sb, s + SEITEN_PRO_AUFTRAG)} (sur ${sv}–${sb})`);
+      fortschritt(0.4 + 0.6 * ((k - 1) + (s - sv + 1) / (sb - sv + 1)) / kopien, `Copie ${k} / ${kopien} – pages ${s + 1}–${Math.min(sb, s + SEITEN_PRO_AUFTRAG)} (sur ${sv}–${sb})`);
       window.print();
       await warte(1500);
     }
     fortschritt(1, "");
-    $("status").innerHTML = `<span class="ok">✔ Terminé : pages ${sv} à ${sb} de ${b.name} (${sb - sv + 1} page${sb > sv ? "s" : ""}). Aucun nouvel exemplaire compté.</span>`;
+    $("status").innerHTML = `<span class="ok">✔ Terminé : ${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb} de ${b.name} (${kopien * (sb - sv + 1)} page${kopien * (sb - sv + 1) > 1 ? "s" : ""} au total). Aucun nouvel exemplaire compté.</span>`;
   } catch(e) {
     f.textContent = e.message || "Erreur.";
   } finally {
