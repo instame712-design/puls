@@ -182,7 +182,7 @@ async function start(){
     const infos = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
     K.produkte.forEach((p, i) => { const b = infos[i];
       if (b && b.druck && b.druck.teile && b.druck.schluessel) MAN.buecher[p.id] = { name: b.name.fr, seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
-        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/",
+        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/", pdf: b.druck.pdf || null,
         audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; });
     /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
     MAN.cds = {};
@@ -313,6 +313,79 @@ async function seitenLaden(buch){
   }
   return urls;
 }
+/* ===== Echtes PDF (300 dpi, Text scharf) – das ganze Buch in EINEM Druckauftrag ===== */
+let PDF_CACHE = { id: null, bytes: null };   // nur das zuletzt benutzte Buch im Speicher
+async function pdfHolen(buch, p0, p1){
+  if (PDF_CACHE.id === buch) return PDF_CACHE.bytes;
+  PDF_CACHE = { id: null, bytes: null };
+  const b = MAN.buecher[buch], key = await buchSchluessel(buch);
+  const alles = new Uint8Array(b.pdf.bytes); let pos = 0;
+  for (let t = 1; t <= b.pdf.teile; t++) {
+    const stueck = new Uint8Array(await entschluesseln(`${b.ort}pdf${String(t).padStart(2,"0")}.bin`, key));
+    alles.set(stueck, pos); pos += stueck.length;
+    fortschritt(p0 + (p1 - p0) * t / b.pdf.teile, `Chargement du livre en qualité impression… ${Math.round(pos / 1e6)} / ${Math.round(b.pdf.bytes / 1e6)} Mo`);
+  }
+  if (pos !== b.pdf.bytes) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
+  PDF_CACHE = { id: buch, bytes: alles };
+  return alles;
+}
+let PDFLIB = null;
+function pdfLib(){
+  if (!PDFLIB) PDFLIB = new Promise((ok, nein) => {
+    const s = document.createElement("script"); s.src = "js/pdf-lib.min.js";
+    s.onload = () => ok(window.PDFLib); s.onerror = () => { PDFLIB = null; nein(new Error("Module PDF introuvable. Vérifiez Internet.")); };
+    document.head.appendChild(s);
+  });
+  return PDFLIB;
+}
+/* Seiten von–bis, kopien mal hintereinander. Ungerade Seitenzahl + mehrere Kopien:
+   eine leere Seite dazwischen, damit beim Recto-Verso jede Kopie auf einem neuen Blatt beginnt. */
+async function druckPdfBauen(bytes, gesamt, von, bis, kopien){
+  if (kopien === 1 && von === 1 && bis === gesamt) return bytes;
+  const { PDFDocument, PDFPage } = await pdfLib();
+  const quelle = await PDFDocument.load(bytes, { updateMetadata:false });
+  const ziel = await PDFDocument.create();
+  const seiten = await ziel.copyPages(quelle, Array.from({ length: bis - von + 1 }, (_, i) => von - 1 + i));
+  const groesse = seiten[0].getSize(), leer = seiten.length % 2 === 1 && kopien > 1;
+  for (let k = 0; k < kopien; k++) {
+    for (const s of seiten) {
+      if (k === 0) { ziel.addPage(s); continue; }
+      const node = s.node.clone();   // dieselben Bilder/Schriften, nur ein neuer Seiten-Eintrag (Datei bleibt klein)
+      ziel.addPage(PDFPage.of(node, ziel.context.register(node), ziel));
+    }
+    if (leer && k < kopien - 1) ziel.addPage([groesse.width, groesse.height]);
+  }
+  return ziel.save({ useObjectStreams:true });
+}
+let druckRahmen = null;
+function pdfDrucken(bytes){
+  return new Promise((ok, nein) => {
+    if (druckRahmen) { URL.revokeObjectURL(druckRahmen.src); druckRahmen.remove(); }
+    const fr = druckRahmen = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    let fertig = false;
+    const los = () => { if (fertig) return; fertig = true;
+      try { fr.contentWindow.focus(); fr.contentWindow.print(); ok(); } catch(e) { nein(new Error("L'impression n'a pas démarré.")); } };
+    fr.onload = () => setTimeout(los, 1200);
+    setTimeout(los, 20000);   // falls "onload" ausbleibt
+    fr.src = URL.createObjectURL(new Blob([bytes], { type:"application/pdf" }));
+    document.body.appendChild(fr);
+  });
+}
+/* Sehr große Aufträge (viele Exemplare) in mehrere Aufträge zu höchstens ~2000 Seiten teilen */
+async function pdfAuftraege(buch, von, bis, kopien, txt){
+  const b = MAN.buecher[buch], bytes = await pdfHolen(buch, 0.05, 0.6);
+  const proAuftrag = Math.max(1, Math.floor(2000 / (bis - von + 1)));
+  for (let k = 0; k < kopien; k += proAuftrag) {
+    const anz = Math.min(proAuftrag, kopien - k);
+    fortschritt(0.6 + 0.3 * k / kopien, `Préparation de l'impression… ${txt}`);
+    const druck = await druckPdfBauen(bytes, b.seiten, von, bis, anz);
+    fortschritt(0.9 + 0.1 * (k + anz) / kopien, `Envoi à l'imprimante… ${txt}`);
+    await pdfDrucken(druck);
+    if (k + anz < kopien) await warte(8000);
+  }
+}
+
 async function nachdrucken(kunde){
   const f = $("f2"), b = MAN.buecher[BUCH], n = b.seiten;
   let sv = parseInt($("ndVon").value) || 0, sb = parseInt($("ndBis").value) || 0;
@@ -326,6 +399,12 @@ async function nachdrucken(kunde){
     fortschritt(0, "Enregistrement…");
     const res = await nachdruckMelden(BUCH, sv, sb, kunde, kopien);
     if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Réimpression refusée.");
+    if (b.pdf) {
+      await pdfAuftraege(BUCH, sv, sb, kopien, `${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb}`);
+      fortschritt(1, "");
+      $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb} de ${b.name} (${kopien * (sb - sv + 1)} page${kopien * (sb - sv + 1) > 1 ? "s" : ""}). Aucun nouvel exemplaire compté.</span>`;
+      return;
+    }
     for (let i = sv; i <= sb; i++) {
       urls[i - 1] = URL.createObjectURL(await seiteBlob(BUCH, i));
       fortschritt(0.4 * (i - sv + 1) / (sb - sv + 1), `Préparation… page ${i} (${i - sv + 1} / ${sb - sv + 1})`);
@@ -378,6 +457,12 @@ $("drucken").onclick = async () => {
     const res = await reservieren(BUCH, anzahl, kunde);
     if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Impression refusée.");
     const b = MAN.buecher[BUCH], n = b.seiten;
+    if (b.pdf) {
+      await pdfAuftraege(BUCH, 1, n, anzahl, `${anzahl} exemplaire(s) · ${n} pages`);
+      fortschritt(1, "");
+      $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante en qualité impression : ${anzahl} exemplaire(s) de ${b.name} (n° ${String(res.von).padStart(4,"0")} à ${String(res.bis).padStart(4,"0")}), le livre complet en un seul travail.</span>`;
+      return;
+    }
     for (let t = 1; t <= b.teile; t++) {
       const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(BUCH)));
       const dv = new DataView(paket.buffer);

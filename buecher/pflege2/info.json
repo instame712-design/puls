@@ -89,7 +89,12 @@
   "teile": 11,
   "paket": 20,
   "ort": "",
-  "schluessel": "4NBnoW2IWOCUNucmEYPagaqgjjAIym/5XauIkl7ni2OtXquSp5Fqk8dNLX4cpPRXxf7sNf8K4J5cxdHN"
+  "schluessel": "4NBnoW2IWOCUNucmEYPagaqgjjAIym/5XauIkl7ni2OtXquSp5Fqk8dNLX4cpPRXxf7sNf8K4J5cxdHN",
+  "pdf": {
+   "teile": 1,
+   "bytes": 18837723,
+   "seiten": 209
+  }
  },
  "audio": "audio_pflege",
  "audio_dateien": [
