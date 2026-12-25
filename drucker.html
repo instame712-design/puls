@@ -128,7 +128,6 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
         <div class="zwei"><div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1"></div><div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1"></div></div></div>
       <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
       <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
-      <label for="kunde">Commande ou client</label><input id="kunde" type="text" maxlength="80" placeholder="ex. R261123-4821 ou École Sousse">
       <div class="rechnung" id="rechnung"></div>
       <button class="gross" id="drucken"></button>
       <div class="fehler" id="f2" role="alert"></div>
@@ -385,7 +384,7 @@ function waehlen(id, teil){
   $("tName").textContent = (b || cd).name; $("tInfo").textContent = b ? b.seiten + " pages, A4" : cd.pisten + " pistes audio";
   $("tBild").hidden = !b; if (b) $("tBild").src = "buecher/" + id + "/cover.jpg";
   $("ndBox").hidden = $("vsPanel").hidden = !!cd; $(teil ? "ndAn" : "ganz").checked = true;
-  $("anzahl").value = 1; $("kunde").value = teil ? teil.kunde : ""; $("f2").textContent = ""; $("fortschritt").hidden = true;
+  $("anzahl").value = 1; $("f2").textContent = ""; $("fortschritt").hidden = true;
   $("vsSeite").value = 1; $("ndVon").value = teil ? teil.von : ""; $("ndBis").value = teil ? teil.bis : "";
   ["vsSeite","ndVon","ndBis"].forEach(f => $(f).max = b ? b.seiten : 1);
   zeige("s3"); ndZeigen(); vorladen();
@@ -638,7 +637,7 @@ function merken(x){ try { localStorage.setItem("puls_verlauf", JSON.stringify([{
 let ALLE = false, OFFENE = new Set();
 function zeichneVerlauf(){
   const alle = verlaufLesen(), v = alle.slice(0, ALLE ? 500 : 8);
-  $("verlauf").innerHTML = v.length ? v.map((x, i) => `<tr><td>${new Date(x.zeit).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit" })}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.was)}</td><td>${esc(x.kunde)}</td><td class="${OFFENE.has(x.rid) ? "" : "ok"}">${x.rid ? OFFENE.has(x.rid) ? "En attente d'Internet" : "Enregistré ✓" : ""}</td><td style="text-align:end">${MAN.buecher[x.buch] ? `<button class="kb" data-i="${i}">Réimprimer des pages</button>` : ""}</td></tr>`).join("") : '<tr><td class="leer">Pas encore de travaux.</td></tr>';
+  $("verlauf").innerHTML = v.length ? v.map((x, i) => `<tr><td>${new Date(x.zeit).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit" })}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.was)}</td><td class="${OFFENE.has(x.rid) ? "" : "ok"}">${x.rid ? OFFENE.has(x.rid) ? "En attente d'Internet" : "Enregistré ✓" : ""}</td><td style="text-align:end">${MAN.buecher[x.buch] ? `<button class="kb" data-i="${i}">Réimprimer des pages</button>` : ""}</td></tr>`).join("") : '<tr><td class="leer">Pas encore de travaux.</td></tr>';
   $("mehr").hidden = alle.length <= 8; $("mehr").textContent = ALLE ? "Afficher moins" : `Tout afficher (${alle.length})`;
   $("verlauf").querySelectorAll("button").forEach(b => b.onclick = () => { const x = v[b.dataset.i]; waehlen(x.buch, { von: x.von || 1, bis: x.bis || MAN.buecher[x.buch].seiten, kunde: x.kunde }); });
 }
@@ -652,7 +651,7 @@ const nummer = r => r.spaeter ? " (hors ligne)" : r.probe ? " (essai, non compt�
 $("drucken").onclick = async () => {
   if (laeuft) return;
   const f = $("f2"); f.textContent = ""; $("fortschritt").hidden = true;
-  const buch = BUCH, cd = cdVon(buch), b = MAN.buecher[buch], teil = !cd && $("ndAn").checked, anzahl = zahlVon("anzahl"), kunde = $("kunde").value.trim();
+  const buch = BUCH, cd = cdVon(buch), b = MAN.buecher[buch], teil = !cd && $("ndAn").checked, anzahl = zahlVon("anzahl"), kunde = "";   /* Feld „Commande ou client“ entfernt; die Spalte in der Google-Tabelle bleibt leer */
   if (!b && !cd) { f.textContent = "Choisissez un livre."; return; }
   let sv = 1, sb = b ? b.seiten : 0;
   if (teil) {
@@ -662,14 +661,13 @@ $("drucken").onclick = async () => {
     $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); rechnen();
   }
   if (anzahl < 1) { f.textContent = "Indiquez le nombre d'exemplaires."; return; }
-  if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; $("kunde").focus(); return; }
   laeuft = true; $("drucken").disabled = $("zurueck").disabled = true;
   let wach = null, gezaehlt = false;
   try {
     const s = sb - sv + 1;
-    const ja = await dialog(cd ? "Préparer ce CD ?" : "Lancer l'impression ?", cd ? [["CD", cd.name], ["Nombre", anzahl], ["Client", kunde]]
-      : [["Livre", b.name], ["Pages", teil ? `${sv} à ${sb}` : `livre complet (${b.seiten} pages)`], [teil ? "Copies" : "Exemplaires", anzahl], ["Papier", (Math.ceil(s / 2) * anzahl) + " feuilles A4 en recto-verso"], ["Client", kunde]],
-      cd ? "" : teil ? "Ces pages ne comptent pas comme un nouvel exemplaire." : "L'impression part sans autre question. Vérifiez qu'il y a assez de papier.", cd ? "Préparer" : "Imprimer");
+    const ja = await dialog(cd ? "Préparer ce CD ?" : "Lancer l'impression ?", cd ? [["CD", cd.name], ["Nombre", anzahl]]
+      : [["Livre", b.name], ["Pages", teil ? `${sv} à ${sb}` : `livre complet (${b.seiten} pages)`], [teil ? "Copies" : "Exemplaires", anzahl], ["Papier", (Math.ceil(s / 2) * anzahl) + " feuilles A4 en recto-verso"]],
+      cd || teil ? "" : "L'impression part sans autre question. Vérifiez qu'il y a assez de papier.", cd ? "Préparer" : "Imprimer");
     if (!ja) return;
     try { wach = await navigator.wakeLock.request("screen"); } catch(e) {}   // PC schläft beim Drucken nicht ein
     if (cd) { await cdMachen(buch, anzahl, kunde); return; }
