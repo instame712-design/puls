@@ -15,143 +15,162 @@
    diesem PC, nicht in der Google-Tabelle).
    ===================================================================== */
 const GOOGLE_TABELLE = "https://script.google.com/macros/s/AKfycbyOd8fEHol_Y5DyDFEj9m04zXkeLYzDd-r30n4WDyiVbB3RTMpoC5BIhYuXfxPb8NC9uQ/exec";
-const SEITEN_PRO_AUFTRAG = 60;   // Druck in Paketen (gerade Zahl = richtig bei beidseitigem Druck)
 const NUR_MIT_DESKTOP_SYMBOL = true;  // true = Seite funktioniert nur über das Symbol "Puls Drucken"
 </script>
 <style>
-:root{--blau:#0a3cf0;--navy:#0b1a3a;--grau:#5b6b8f;--rot:#d6334a;--gruen:#13a05f}
+:root{--blau:#0a3cf0;--himmel:#0aa2ff;--navy:#0b1a3a;--grau:#56648a;--hell:#eef3ff;--linie:#dbe4f8;--rot:#c2253c;--gruen:#0f7a3d;--orange:#9a4b00;--verlauf:linear-gradient(120deg,#0aa2ff,#0a3cf0 50%,#7a14f2)}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f3f6fd;color:var(--navy);user-select:none;-webkit-user-select:none}
-.app{max-width:620px;margin:40px auto;padding:0 16px}
-.kopf{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.kopf img{height:34px}
-.kopf b{font-size:20px}
-.box{background:#fff;border-radius:16px;padding:26px;box-shadow:0 8px 30px rgba(11,26,58,.08)}
-h2{margin:0 0 6px;font-size:20px}
-p.sub{margin:0 0 18px;color:var(--grau);font-size:14px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input,select{width:100%;padding:12px 14px;border:1.5px solid #cfd8ee;border-radius:10px;font-size:16px;font-family:inherit}
-input:focus{outline:none;border-color:var(--blau)}
-.buecher{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.buch{border:2px solid #cfd8ee;border-radius:12px;padding:14px;cursor:pointer;text-align:center;font-weight:700}
-.buch small{display:block;font-weight:400;color:var(--grau);margin-top:4px}
-.buch.an{border-color:var(--blau);background:#eef3ff;color:var(--blau)}
-.buch.cd{border-style:dashed}
-.buch.cd.an{border-color:var(--gruen);background:#e9fbf0;color:var(--gruen)}
-.buch.aus{opacity:.45;cursor:not-allowed}
-.nachdruck{display:flex;align-items:center;gap:10px;margin:16px 0 4px;padding:12px 14px;border:2px dashed #cfd8ee;border-radius:12px;font-weight:700;cursor:pointer}
-.nachdruck input{width:20px;height:20px;margin:0}
-.nachdruck.an{border-color:#d97706;background:#fff7ec;color:#9a4b00}
-.ndfelder{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ndfelder.an{display:grid}
-.vsp{display:none}
-body.panel .app{margin-left:24px}
-body.panel .vsp{display:flex;position:fixed;top:24px;right:24px;bottom:24px;left:680px;gap:18px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(11,26,58,.08);overflow:auto}
-.vs{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
-.vs h3{margin:0 0 8px;font-size:16px}
-.vs canvas{width:100%;max-width:480px;height:auto;aspect-ratio:210/297;max-height:calc(100vh - 190px);object-fit:contain;border:1px solid #cfd8ee;border-radius:6px;background:#f3f6fd}
-.vs .knoepfe{display:flex;justify-content:center;gap:8px;margin-top:10px}
-.vs button{width:56px;height:44px;border:1px solid #cfd8ee;border-radius:8px;background:#fff;font-size:20px;cursor:pointer}
-.vs .sprung{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:700}
-.vs .sprung input{width:90px;padding:8px 10px;font-size:15px}
-.vs.nur-buch canvas{max-height:calc(100vh - 270px)}
-body.nd .nur-buch{display:none} body:not(.nd) .nur-nd{display:none}
-.vs small{display:block;color:var(--navy);font-weight:700;font-size:15px;margin-top:6px}
-@media (max-width:1100px){ body.panel .app{margin-left:auto} body.panel .vsp{position:static;margin:0 auto 40px;max-width:620px} }
-button.gross{margin-top:20px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--blau);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
-button.gross:disabled{background:#9fb0d9;cursor:wait}
-.fehler{color:var(--rot);font-weight:600;margin-top:12px;min-height:1em}
-.ok{color:var(--gruen);font-weight:600}
-.balken{height:10px;background:#e3e9f7;border-radius:6px;overflow:hidden;margin:16px 0 6px}
-.balken i{display:block;height:100%;width:0;background:var(--blau);transition:width .2s}
-.status{font-size:14px;color:var(--grau)}
-.test{background:#fff4e5;color:#9a5b00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-.zeile{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid #eef1f8}
-.klein{font-size:12px;color:var(--grau);margin-top:14px}
-#druck{display:none}
-@media print{
-  @page{size:A4;margin:0}
-  body{background:#fff}
-  .app,.vsp{display:none!important}
-  #druck{display:block}
-  .seite{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}
-  .seite:last-child{page-break-after:auto;break-after:auto}
-  .seite img{width:210mm;height:297mm;display:block}
-  .seite .nr{position:absolute;left:0;right:0;bottom:4.2mm;text-align:center;font:7pt Arial,sans-serif;color:#7d8aa8;letter-spacing:.2pt}
-}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;font-size:15.5px;color:var(--navy);user-select:none;-webkit-user-select:none;background:radial-gradient(900px 600px at 0 0,#d9ebff,transparent 70%),radial-gradient(800px 600px at 100% 100%,#e9defc,transparent 70%),var(--hell);background-attachment:fixed}
+button,input{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--himmel);outline-offset:2px}
+.kopf{display:flex;align-items:center;gap:14px;padding:18px 28px 10px}
+.marke{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;border-radius:12px;padding:4px}
+.marke:focus-visible{outline:3px solid var(--himmel)}
+.marke img{height:40px;transition:transform .3s}.marke:hover img{transform:scale(1.04)}
+.marke span{font-weight:700;font-size:17px;border-inline-start:2px solid #c3d1f3;padding-inline-start:14px}
+.kopf .rechts{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.netz{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--grau);margin-inline-end:6px}
+.punkt{width:10px;height:10px;border-radius:50%;background:#17a65b}.netz.aus{color:var(--rot);font-weight:700}.netz.aus .punkt{background:var(--rot)}
+.kb{border:0;background:#fff;border-radius:12px;padding:11px 15px;font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;box-shadow:0 3px 12px rgba(23,52,130,.08);transition:transform .15s,box-shadow .2s}
+.kb:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,52,130,.16)}.kb:active{transform:scale(.97)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+.ic *{transform-box:fill-box;transform-origin:center}
+button:hover .dreh{animation:dreh .7s ease}button:hover .pap{animation:pap .7s ease}
+@keyframes dreh{to{transform:rotate(360deg)}}@keyframes pap{0%{transform:translateY(-6px);opacity:0}}@keyframes rein{from{opacity:0;transform:translateY(10px)}}
+main{padding:10px 28px 40px;max-width:1500px;margin:0 auto}
+.box{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 30px rgba(23,52,130,.09)}
+.anm{max-width:430px;margin:9vh auto 0;animation:rein .4s ease}
+h1{font-size:27px;letter-spacing:-.02em;margin:6px 0 4px}h2{margin:0 0 6px;font-size:21px}
+p.sub{margin:0 0 16px;color:var(--grau)}
+label{display:block;font-weight:650;margin:16px 0 6px}
+input{width:100%;padding:13px 14px;border:1.5px solid #c7d4f2;border-radius:12px;font-size:16.5px;background:#fff}
+input:focus{outline:none;border-color:var(--blau);box-shadow:0 0 0 4px rgba(10,60,240,.13)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center}
+.filter button{border:0;background:#fff;border-radius:11px;padding:10px 16px;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 2px 8px rgba(23,52,130,.06)}
+.filter button.an{background:var(--navy);color:#fff}
+.filter input{width:240px;padding:10px 13px;font-size:15px;margin-inline-start:auto}
+.serie h2{margin:24px 0 12px;font-size:19px}
+.regal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+.buch{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:18px;padding:12px 12px 15px;box-shadow:0 5px 20px rgba(23,52,130,.08);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.buch:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(23,52,130,.18)}.buch:focus-visible{outline:3px solid var(--himmel)}
+.buch .bild{aspect-ratio:210/297;border-radius:10px;overflow:hidden;background:var(--hell);display:grid;place-items:center;margin-bottom:11px;color:var(--blau)}
+.buch .bild img{width:100%;height:100%;object-fit:cover}.buch .bild .ic{width:64px;height:64px;stroke-width:1.2}
+.buch b{display:block;font-size:16px}.buch small{color:var(--grau);font-size:14px}
+.buch.cd .bild{aspect-ratio:1}.buch.aus{opacity:.5;cursor:not-allowed}
+.buch:hover .bild .dreh{animation:dreh 1.2s ease}
+.verlauf{margin-top:34px}.verlauf table{width:100%;border-collapse:collapse}.verlauf td{padding:11px 8px;border-bottom:1px solid var(--linie);font-variant-numeric:tabular-nums}.verlauf .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2;padding:8px 12px}
+.leer{color:var(--grau)}
+.arbeit{display:grid;grid-template-columns:minmax(380px,470px) minmax(0,1fr);gap:22px;align-items:start}
+.arbeit>*{animation:rein .35s ease}
+.titel{display:flex;gap:15px;align-items:center;margin-bottom:16px}.titel img{width:60px;border-radius:7px;box-shadow:0 5px 14px rgba(11,26,58,.2)}
+.art{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--hell);border-radius:14px;padding:5px}
+.art label{margin:0;padding:12px 8px;text-align:center;border-radius:10px;cursor:pointer;color:var(--grau);transition:background .2s}
+.art input{position:absolute;opacity:0;width:0;height:0}.art label:has(:checked){background:#fff;color:var(--blau);box-shadow:0 3px 10px rgba(23,52,130,.13)}.art label:has(:focus-visible){outline:3px solid var(--himmel)}
+.hinweis{font-size:14.5px;color:var(--orange);background:#fff5e8;border-radius:11px;padding:10px 13px;margin-top:12px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menge{display:grid;grid-template-columns:54px 1fr 54px;gap:8px}.menge input{text-align:center;font-weight:700;font-size:20px}.menge button{border:0;border-radius:12px;background:var(--hell);font-size:24px;cursor:pointer}.menge button:hover{background:#dce6ff}
+input::-webkit-inner-spin-button{appearance:none}
+.rechnung{margin:14px 0 0;color:var(--grau);font-size:14.5px;min-height:1.3em}
+button.gross{margin-top:16px;width:100%;padding:17px;border:0;border-radius:14px;background:var(--verlauf);color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(10,60,240,.28);transition:transform .15s,box-shadow .2s}
+button.gross:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 30px rgba(10,60,240,.35)}button.gross:active:not(:disabled){transform:scale(.98)}
+button.gross:disabled{background:#93a5d3;box-shadow:none;cursor:wait}
+.fehler{color:var(--rot);font-weight:650;margin-top:12px}.fehler:empty{display:none}
+.ok{color:var(--gruen);font-weight:650}
+.balken{height:11px;background:#e3e9f7;border-radius:8px;overflow:hidden;margin:18px 0 8px}.balken i{display:block;height:100%;width:0;background:var(--verlauf);transition:width .25s}
+.status{color:var(--grau)}
+.bereit{margin-top:10px;font-size:14px;color:var(--grau)}
+.vsp{display:flex;gap:20px;position:sticky;top:14px;justify-content:center}
+.vs{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}.vs h3{margin:0 0 10px;font-size:16.5px}
+.vs canvas{width:auto;max-width:100%;height:calc(100vh - 372px);min-height:300px;aspect-ratio:210/297;object-fit:contain;border-radius:6px;background:var(--hell);box-shadow:0 4px 18px rgba(23,52,130,.16)}
+.knoepfe{display:flex;gap:8px;margin-top:14px}.knoepfe button{width:52px;height:44px;border:0;border-radius:11px;background:var(--hell);font-size:17px;cursor:pointer}.knoepfe button:hover{background:#dce6ff}
+.sprung{display:flex;align-items:center;gap:9px;margin:10px 0 0}.sprung input{width:88px;padding:8px 10px}
+.vs small{font-weight:650;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+.nur-nd canvas{height:calc(100vh - 300px)}body.nd .nur-buch{display:none}body:not(.nd) .nur-nd{display:none}
+.neuv{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px 13px 22px;display:flex;align-items:center;gap:16px;box-shadow:0 16px 40px rgba(11,26,58,.4);z-index:5}.neuv .kb{color:var(--navy)}
+dialog{border:0;border-radius:22px;padding:28px;width:min(500px,92vw);color:var(--navy);box-shadow:0 30px 80px rgba(11,26,58,.4)}dialog::backdrop{background:rgba(11,26,58,.5)}dialog[open]{animation:rein .25s ease}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:16px 0}dialog dt{color:var(--grau)}dialog dd{margin:0;font-weight:700}
+dialog .wahl{display:flex;gap:10px;margin-top:18px}dialog .wahl>*{flex:1;margin:0;justify-content:center;font-size:16px;padding:14px}
+dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
+.hilfe summary{cursor:pointer;font-weight:650;padding:9px 0}.hilfe p{margin:0 0 10px;color:#33426b}
+@media (max-width:1000px){.arbeit{grid-template-columns:1fr}.vsp{position:static}.filter input{margin:0}.netz span+span{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{display:none}}
 </style>
 </head>
 <body oncontextmenu="return false">
-<div class="app">
-  <div class="kopf"><img src="logo.png" alt=""><b>Puls · Impression</b></div>
-
-  <div class="box" id="s0" style="display:none">
-    <h2>Accès refusé</h2>
-    <p class="sub">Cette page fonctionne uniquement avec l'icône <b>« Puls Drucken »</b> sur le bureau de l'imprimeur.</p>
-  </div>
-
-  <div class="box" id="s1" style="display:none">
-    <h2>Accès imprimeur</h2>
-    <p class="sub">Entrez votre code personnel.</p>
-    <label for="code">Code</label>
-    <input id="code" type="password" autocomplete="off" placeholder="Code">
-    <button class="gross" id="los">Ouvrir</button>
-    <div class="fehler" id="f1"></div>
-  </div>
-
-  <div class="box" id="s2" style="display:none">
-    <div class="test" id="testhinweis" style="display:none">⚠ MODE TEST : le compteur n'est pas encore relié au tableau Google. Les impressions sont comptées seulement sur ce PC.</div>
-    <h2>Imprimer des livres · Graver des CD</h2>
-    <p class="sub">Chaque exemplaire (livre ou CD) est compté.</p>
-    <label>Livre ou CD</label>
-    <div class="buecher" id="buecher"></div>
-    <label class="nachdruck" id="ndBox" for="ndAn"><input type="checkbox" id="ndAn"> Imprimer seulement des pages (ex. après un bourrage papier) – pas un nouvel exemplaire</label>
-    <div class="ndfelder" id="ndFelder">
-      <div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1" placeholder="ex. 85"></div>
-      <div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1" placeholder="ex. 120"></div>
+<header class="kopf"><button class="marke" id="marke" title="Accueil et actualiser"><img src="logo.png" alt="Valoris – accueil et actualiser"><span>Puls Impression</span></button>
+  <div class="rechts" id="werkzeuge" hidden><div class="netz" id="netz" role="status"><span class="punkt"></span><span id="netzTxt">En ligne</span></div>
+    <button class="kb" id="hilfeAuf">Aide</button><button class="kb" id="testseite"><svg class="ic"><use href="#i-druck"/></svg>Page de test</button><button class="kb" id="neuLaden"><svg class="ic"><use href="#i-neu"/></svg>Actualiser</button></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-druck" viewBox="0 0 24 24"><path d="M6.500 9V3.500h11V9M6.500 17.500H4.500A1.500 1.500 0 0 1 3 16v-5.500A1.500 1.500 0 0 1 4.500 9h15a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 1-1.500 1.500h-2M6.500 14h11v6.500h-11z"/></symbol>
+  <symbol id="i-neu" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-3.500L3.500 10M3.500 4.500V10H9M4 13a8 8 0 0 0 14.500 3.500l2-2.500M20.500 19.500V14H15"/></symbol>
+  <symbol id="i-cd" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 6a6 6 0 0 1 6 6"/></symbol></defs></svg>
+<main>
+<section class="box anm" id="s0" hidden><h2>Accès refusé</h2><p class="sub">Cette page fonctionne uniquement avec l'icône <b>« Puls Drucken »</b> sur le bureau de l'imprimeur.</p></section>
+<section class="box anm" id="s1" hidden><h2>Accès imprimeur</h2><p class="sub">Entrez votre code personnel.</p><label for="code">Code</label><input id="code" type="password" autocomplete="off"><button class="gross" id="los">Ouvrir</button><div class="fehler" id="f1" role="alert"></div></section>
+<section id="s2" hidden>
+  <h1>Que voulez-vous imprimer ?</h1><p class="sub" style="margin:0">Choisissez un livre ou un CD.</p>
+  <div class="filter" id="filter"></div>
+  <div id="buecher"></div>
+  <div class="box verlauf"><h2>Derniers travaux sur cet ordinateur</h2><table id="verlauf"></table></div>
+</section>
+<section id="s3" hidden>
+  <button class="kb" id="zurueck" style="margin-bottom:16px">← Tous les livres</button>
+  <div class="arbeit">
+    <div class="box">
+      <div class="titel"><img id="tBild" alt=""><div><h2 id="tName"></h2><span class="leer" id="tInfo"></span></div></div>
+      <div class="art" id="ndBox"><label><input type="radio" name="art" id="ganz" checked>Livre complet</label><label><input type="radio" name="art" id="ndAn">Quelques pages</label></div>
+      <div id="ndFelder" hidden><div class="hinweis">Après un bourrage papier ou pour des pages perdues. Aucun nouvel exemplaire n'est compté.</div>
+        <div class="zwei"><div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1"></div><div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1"></div></div></div>
+      <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
+      <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" max="500" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
+      <label for="kunde">Commande ou client</label><input id="kunde" type="text" maxlength="80" placeholder="ex. R261123-4821 ou École Sousse">
+      <div class="rechnung" id="rechnung"></div>
+      <button class="gross" id="drucken"></button>
+      <div class="fehler" id="f2" role="alert"></div>
+      <div id="fortschritt" hidden><div class="balken"><i id="balken"></i></div><div class="status" id="status" role="status"></div></div>
+      <div class="bereit" id="bereit"></div>
     </div>
-    <div id="anzahlBlock">
-    <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
-    <input id="anzahl" type="number" min="1" max="500" value="1">
+    <div class="box vsp" id="vsPanel">
+      <div class="vs nur-buch"><h3>Aperçu du livre</h3><canvas id="vsEins" width="800" height="1131"></canvas>
+        <div class="knoepfe"><button type="button" data-f="vsSeite" data-d="-10" aria-label="10 pages en arrière">◀◀</button><button type="button" data-f="vsSeite" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="vsSeite" data-d="1" aria-label="Page suivante">▶</button><button type="button" data-f="vsSeite" data-d="10" aria-label="10 pages en avant">▶▶</button></div>
+        <label class="sprung" for="vsSeite">Aller à la page <input id="vsSeite" type="number" min="1" value="1"></label><small id="vsEinsTxt"></small></div>
+      <div class="vs nur-nd"><h3>De la page</h3><canvas id="vsVon" width="800" height="1131"></canvas><div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div><small id="vsVonTxt">Choisissez une page</small></div>
+      <div class="vs nur-nd"><h3>À la page</h3><canvas id="vsBis" width="800" height="1131"></canvas><div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div><small id="vsBisTxt">Choisissez une page</small></div>
     </div>
-    <label for="kunde">Commande / client (ex. R261123-4821 ou « École Sousse »)</label>
-    <input id="kunde" type="text" maxlength="80" placeholder="obligatoire">
-    <button class="gross" id="drucken">Imprimer</button>
-    <div class="fehler" id="f2"></div>
-    <div id="fortschritt" style="display:none">
-      <div class="balken"><i id="balken"></i></div>
-      <div class="status" id="status"></div>
-    </div>
-    <div class="klein">Les livres sont envoyés directement à l'imprimante. Ne fermez pas la fenêtre pendant l'impression.</div>
   </div>
-</div>
-<div class="vsp" id="vsPanel">
-  <div class="vs nur-buch"><h3>Aperçu du livre</h3><canvas id="vsEins" width="600" height="849"></canvas>
-    <div class="knoepfe"><button type="button" data-f="vsSeite" data-d="-10" aria-label="10 pages en arrière">◀◀</button><button type="button" data-f="vsSeite" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="vsSeite" data-d="1" aria-label="Page suivante">▶</button><button type="button" data-f="vsSeite" data-d="10" aria-label="10 pages en avant">▶▶</button></div>
-    <label class="sprung" for="vsSeite">Aller à la page <input id="vsSeite" type="number" min="1" value="1"></label>
-    <small id="vsEinsTxt">Choisissez un livre</small></div>
-  <div class="vs nur-nd"><h3>De la page</h3><canvas id="vsVon" width="600" height="849"></canvas>
-    <div class="knoepfe"><button type="button" data-f="ndVon" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndVon" data-d="1" aria-label="Page suivante">▶</button></div>
-    <small id="vsVonTxt">Choisissez une page</small></div>
-  <div class="vs nur-nd"><h3>À la page</h3><canvas id="vsBis" width="600" height="849"></canvas>
-    <div class="knoepfe"><button type="button" data-f="ndBis" data-d="-1" aria-label="Page précédente">◀</button><button type="button" data-f="ndBis" data-d="1" aria-label="Page suivante">▶</button></div>
-    <small id="vsBisTxt">Choisissez une page</small></div>
-</div>
-<div id="druck"></div>
-
+</section>
+</main>
+<div class="neuv" id="neuV" hidden><span>Une nouvelle version de l'application est disponible.</span><button class="kb" onclick="sicherNeu=true;location.reload()">Mettre à jour</button></div>
+<dialog id="frage"><h2 id="qTitel"></h2><dl id="qListe"></dl><div class="hinweis" id="qHinweis"></div><div class="wahl"><button class="kb" id="nein">Annuler</button><button class="gross" id="ja">Imprimer</button></div></dialog>
+<dialog id="hilfe" class="hilfe"><h2>Aide à l'impression</h2>
+  <details><summary>Bourrage papier ou plus de papier</summary><p>Notez la dernière page correcte. Remettez du papier : l'imprimante continue souvent seule. Sinon, ouvrez le livre, choisissez « Quelques pages » et imprimez les pages qui manquent.</p></details>
+  <details><summary>Rien ne sort de l'imprimante</summary><p>Vérifiez que l'imprimante est allumée et choisie « par défaut » dans Windows. Regardez aussi la file d'attente de l'imprimante. Imprimez ensuite une page de test.</p></details>
+  <details><summary>Couleurs pâles ou texte flou</summary><p>Dans Windows, ouvrez « Préférences d'impression » : couleur, qualité élevée, sans économie d'encre. Imprimez une page de test.</p></details>
+  <details><summary>Le recto-verso est à l'envers</summary><p>Dans « Préférences d'impression », choisissez recto-verso avec retournement sur le bord long, format A4.</p></details>
+  <details><summary>L'application ou l'ordinateur s'est arrêté</summary><p>Rouvrez l'application. Dans « Derniers travaux », cliquez sur « Réimprimer » : le livre n'est pas compté une deuxième fois.</p></details>
+  <div class="wahl"><button class="kb" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
-let KEY = null, CODE = "", MAN = null, BUCH = null, laeuft = false;
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]);
+let KEY = null, CODE = "", MAN = null, BUCH = null, laeuft = false, gesendetBis = 0, sicherNeu = false, SERIE = "";
+const cdVon = id => MAN && MAN.cds && MAN.cds[id];
 
 /* Schutz: kein Speichern, kein Quelltext, kein normales Drucken */
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
-  if ((e.ctrlKey || e.metaKey) && ["s","p","u","c","a"].includes(k)) { e.preventDefault(); e.stopPropagation(); }
+  if ((e.ctrlKey || e.metaKey) && (["s","p","u"].includes(k) || (["c","a"].includes(k) && e.target.tagName !== "INPUT"))) { e.preventDefault(); e.stopPropagation(); }
   if (k === "f12") e.preventDefault();
 }, true);
 document.addEventListener("dragstart", e => e.preventDefault());
+/* Fenster nicht schließen, solange noch Seiten zum Drucker gehen */
+addEventListener("beforeunload", e => { if (!sicherNeu && (laeuft || Date.now() < gesendetBis)) { e.preventDefault(); e.returnValue = ""; } });
 
-function zeige(n){ ["s0","s1","s2"].forEach(s => $(s).style.display = s === n ? "block" : "none"); }
+function zeige(n){ ["s0","s1","s2","s3"].forEach(s => $(s).hidden = s !== n); $("werkzeuge").hidden = n === "s0" || n === "s1"; scrollTo(0, 0); }
+function netz(){ const an = navigator.onLine; $("netz").classList.toggle("aus", !an); $("netzTxt").textContent = an ? "En ligne" : "Pas d'Internet"; }
+addEventListener("online", () => { netz(); if (KEY) aktualisieren(); }); addEventListener("offline", netz);
 
 const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x,16)));
 async function schluessel(code){
@@ -159,10 +178,21 @@ async function schluessel(code){
   return crypto.subtle.deriveKey({ name:"PBKDF2", salt: hex(MAN.salt), iterations: MAN.iter, hash:"SHA-256" },
     basis, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
 }
+/* Internet wackelt? Bis zu 4 Versuche. Adressen mit ?v=… ändern sich nie -> direkt aus dem Speicher (schnell) */
+async function holen(url){
+  let letzter;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, { cache: url.includes("?v=") ? "force-cache" : "no-cache" });
+      if (r.status === 404) throw Object.assign(new Error("Fichier introuvable : " + url), { ende:true });
+      if (!r.ok) throw new Error("Serveur " + r.status);
+      return new Uint8Array(await r.arrayBuffer());
+    } catch(e) { letzter = e; if (e.ende) break; await warte(1000 * (i + 1)); }
+  }
+  throw letzter.ende ? letzter : new Error("Pas de connexion Internet. Vérifiez la connexion puis réessayez. Rien n'a été compté.");
+}
 async function entschluesseln(url, key){
-  const r = await fetch(url, { cache:"no-cache" });   // immer die neueste Version (unverändert = schnell aus dem Speicher)
-  if (!r.ok) throw new Error("Fichier introuvable : " + url);
-  const b = new Uint8Array(await r.arrayBuffer());
+  const b = await holen(url);
   return crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, key || KEY, b.slice(12));
 }
 /* Jedes Buch hat einen eigenen Schlüssel; er liegt in info.json, verschlüsselt mit dem Druckcode */
@@ -174,64 +204,116 @@ async function buchSchluessel(id){
   return b.key;
 }
 
+
+/* Katalog: Bücher kommen automatisch von der Webseite, sortiert nach Serie */
+async function katalogLaden(){
+  const K = JSON.parse(new TextDecoder().decode(await holen("katalog.json"))), alt = MAN;
+  const infos = await Promise.all(K.produkte.map(p => holen("buecher/" + p.id + "/info.json").then(x => JSON.parse(new TextDecoder().decode(x))).catch(() => null)));
+  const M = { salt: K.einstellungen.druck.salt, iter: K.einstellungen.druck.iter, buecher: {}, cds: {}, reihen: [] };
+  K.produkte.forEach((p, i) => { const b = infos[i];
+    if (!b) { if (alt && alt.buecher[p.id]) M.buecher[p.id] = alt.buecher[p.id]; return; }   // ein Aussetzer lässt kein Buch verschwinden
+    if (b.druck && b.druck.teile && b.druck.schluessel) M.buecher[p.id] = { name: b.name.fr || b.name.de || p.id, serie: b.serie || "", seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
+      ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/", pdf: b.druck.pdf || null,
+      audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; });
+  /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
+  K.produkte.forEach((p, i) => { const b = infos[i]; if (!b || b.art !== "cd") return;
+    const quellen = Object.keys(M.buecher).filter(id => M.buecher[id].audio === p.id);
+    M.cds[p.id] = { name: b.name.fr || p.id, serie: b.serie || "audio", quellen, pisten: quellen.reduce((n, id) => n + M.buecher[id].audio_dateien.length, 0) }; });
+  const alle = K.produkte.map(p => p.id).filter(id => M.buecher[id] || M.cds[id]), serieVon = id => (M.buecher[id] || M.cds[id]).serie;
+  (K.serien || []).forEach(s => { const ids = alle.filter(id => serieVon(id) === s.id); if (ids.length) M.reihen.push({ id: s.id, name: s.name.fr || s.id, ids }); });
+  const rest = alle.filter(id => !M.reihen.some(r => r.ids.includes(id))); if (rest.length) M.reihen.push({ id: "_", name: "Autres", ids: rest });
+  MAN = M;
+}
 async function start(){
   if (NUR_MIT_DESKTOP_SYMBOL && !/PulsDruck\//.test(navigator.userAgent)) { zeige("s0"); return; }
-  try {
-    const K = await (await fetch("katalog.json", { cache:"no-cache" })).json();
-    MAN = { salt: K.einstellungen.druck.salt, iter: K.einstellungen.druck.iter, buecher: {} };
-    const infos = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)));
-    K.produkte.forEach((p, i) => { const b = infos[i];
-      if (b && b.druck && b.druck.teile && b.druck.schluessel) MAN.buecher[p.id] = { name: b.name.fr, seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
-        ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/", pdf: b.druck.pdf || null,
-        audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; });
-    /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
-    MAN.cds = {};
-    K.produkte.forEach((p, i) => { const b = infos[i]; if (!b || b.art !== "cd") return;
-      const quellen = Object.keys(MAN.buecher).filter(id => MAN.buecher[id].audio === p.id);
-      MAN.cds[p.id] = { name: b.name.fr, quellen, pisten: quellen.reduce((n, id) => n + MAN.buecher[id].audio_dateien.length, 0) }; });
-  }
-  catch(e) { zeige("s1"); $("f1").textContent = "Impossible de charger les livres. Vérifiez Internet."; return; }
   zeige("s1"); $("code").focus();
+  try { await katalogLaden(); } catch(e) { $("f1").textContent = "Impossible de charger les livres. Vérifiez Internet."; }
 }
+/* Neue Bücher und neue App-Version von selbst erkennen (alle 5 Minuten und beim Zurückkommen) */
+let ICH = null, letzteAkt = Date.now();
+async function aktualisieren(sichtbar){
+  if (laeuft || !KEY) return; letzteAkt = Date.now();
+  if (sichtbar) $("neuLaden").disabled = true;
+  try {
+    await katalogLaden(); netz();
+    const neu = new TextDecoder().decode(await holen("drucker.html"));
+    if (ICH === null) ICH = neu; else if (ICH !== neu) $("neuV").hidden = false;
+    if (!laeuft) { baueBuecher(); if (BUCH && !MAN.buecher[BUCH] && !cdVon(BUCH)) { BUCH = null; if (!$("s3").hidden) zeige("s2"); } }
+  } catch(e) { $("netz").classList.add("aus"); $("netzTxt").textContent = "Actualisation impossible"; }
+  $("neuLaden").disabled = false;
+}
+setInterval(() => aktualisieren(), 300000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - letzteAkt > 60000) aktualisieren(); });
+$("neuLaden").onclick = () => aktualisieren(true);
+$("marke").onclick = () => { if (!KEY || laeuft) return; zeige("s2"); aktualisieren(true); };
+$("zurueck").onclick = () => { if (!laeuft) { baueBuecher(); zeige("s2"); } };
+$("hilfeAuf").onclick = () => $("hilfe").showModal();
 
 $("code").addEventListener("keydown", e => { if (e.key === "Enter") $("los").click(); });
 $("los").onclick = async () => {
   $("f1").textContent = ""; $("los").disabled = true; $("los").textContent = "Vérification…";
   try {
+    if (!MAN) await katalogLaden();
+    const pruef = await holen("check.bin");
     CODE = $("code").value.trim().toUpperCase();
-    KEY = await schluessel(CODE);
-    const t = new TextDecoder().decode(await entschluesseln("check.bin"));
-    if (t !== "PULS-OK") throw 0;
-    $("code").value = "";
-    baueBuecher(); $("testhinweis").style.display = GOOGLE_TABELLE ? "none" : "block"; zeige("s2");
-  } catch(e) { KEY = null; $("f1").textContent = "Code incorrect."; }
+    try { const k = await schluessel(CODE); if (new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv: pruef.slice(0,12) }, k, pruef.slice(12))) !== "PULS-OK") throw 0; KEY = k; }
+    catch(e) { throw new Error("Code incorrect."); }
+    $("code").value = ""; baueBuecher(); netz(); zeige("s2"); aktualisieren();
+  } catch(e) { KEY = null; $("f1").textContent = e.message; }
   $("los").disabled = false; $("los").textContent = "Ouvrir";
 };
 
+/* ---------- Bücherregal ---------- */
 function baueBuecher(){
-  $("buecher").innerHTML = Object.entries(MAN.buecher).map(([id,b]) =>
-    `<div class="buch" data-id="${id}">${b.name}<small>${b.seiten} pages</small></div>`).join("") +
-    Object.entries(MAN.cds || {}).map(([id,c]) =>
-    `<div class="buch cd ${c.pisten ? "" : "aus"}" data-id="${id}" data-cd="1">💿 ${c.name}<small>${c.pisten ? c.pisten + " pistes audio" : "audio pas encore disponible"}</small></div>`).join("");
-  document.querySelectorAll(".buch").forEach(d => d.onclick = () => {
-    if (d.classList.contains("aus")) return;
-    document.querySelectorAll(".buch").forEach(x => x.classList.remove("an")); d.classList.add("an"); BUCH = d.dataset.id;
-    const cd = !!d.dataset.cd;
-    $("drucken").textContent = cd ? "Préparer les fichiers du CD" : "Imprimer";
-    $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : "Nombre d'exemplaires";
-    $("ndBox").style.display = cd ? "none" : ""; if (cd) { $("ndAn").checked = false; ndZeigen(); }
-    document.body.classList.toggle("panel", !cd);
-    $("vsSeite").value = 1; $("vsSeite").max = cd ? 1 : MAN.buecher[BUCH].seiten;
-    vorschau("vsSeite"); vorschau("ndVon"); vorschau("ndBis"); });
+  const suche = ($("suche") ? $("suche").value : "").trim().toLowerCase(), viele = Object.keys(MAN.buecher).length + Object.keys(MAN.cds).length > 12;
+  if (SERIE && !MAN.reihen.some(r => r.id === SERIE)) SERIE = "";
+  if (!$("suche")) { $("filter").innerHTML = '<div id="chips" style="display:contents"></div><input id="suche" type="search" placeholder="Chercher un livre" aria-label="Chercher un livre">'; $("suche").oninput = baueBuecher; }
+  $("suche").hidden = !viele;
+  $("chips").innerHTML = [{ id:"", name:"Tous" }, ...MAN.reihen].map(r => `<button type="button" class="${r.id === SERIE ? "an" : ""}" data-s="${r.id}">${esc(r.name)}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { SERIE = b.dataset.s; baueBuecher(); });
+  $("buecher").innerHTML = MAN.reihen.filter(r => !SERIE || r.id === SERIE).map(r => {
+    const ids = r.ids.filter(id => !suche || (MAN.buecher[id] || MAN.cds[id]).name.toLowerCase().includes(suche)); if (!ids.length) return "";
+    return `<div class="serie"><h2>${esc(r.name)}</h2><div class="regal">` + ids.map(id => { const b = MAN.buecher[id], c = MAN.cds[id];
+      return b ? `<button class="buch" data-id="${id}"><div class="bild"><img src="buecher/${id}/cover.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(b.name)}</b><small>${b.seiten} pages</small></button>`
+        : `<button class="buch cd ${c.pisten ? "" : "aus"}" data-id="${id}" ${c.pisten ? "" : 'aria-disabled="true"'}><div class="bild"><svg class="ic dreh"><use href="#i-cd"/></svg></div><b>${esc(c.name)}</b><small>${c.pisten ? c.pisten + " pistes audio" : "Audio pas encore disponible"}</small></button>`; }).join("") + "</div></div>";
+  }).join("") || '<p class="leer">Aucun livre trouvé.</p>';
+  document.querySelectorAll(".buch").forEach(d => d.onclick = () => { if (!d.classList.contains("aus")) waehlen(d.dataset.id); });
+  zeichneVerlauf();
 }
+function waehlen(id, teil){
+  if (laeuft) return;
+  BUCH = id; const cd = cdVon(id), b = MAN.buecher[id];
+  $("tName").textContent = (b || cd).name; $("tInfo").textContent = b ? b.seiten + " pages, A4" : cd.pisten + " pistes audio";
+  $("tBild").hidden = !b; if (b) $("tBild").src = "buecher/" + id + "/cover.jpg";
+  $("ndBox").hidden = $("vsPanel").hidden = !!cd; $(teil ? "ndAn" : "ganz").checked = true;
+  $("anzahl").value = 1; $("kunde").value = teil ? teil.kunde : ""; $("f2").textContent = ""; $("fortschritt").hidden = true;
+  $("vsSeite").value = 1; $("ndVon").value = teil ? teil.von : ""; $("ndBis").value = teil ? teil.bis : "";
+  ["vsSeite","ndVon","ndBis"].forEach(f => $(f).max = b ? b.seiten : 1);
+  zeige("s3"); ndZeigen(); vorladen();
+}
+/* Schneller: das Buch wird schon beim Öffnen im Hintergrund geladen */
+async function vorladen(){
+  const id = BUCH, t = $("bereit"); if (cdVon(id)) { t.textContent = ""; return; }
+  t.textContent = "Le livre se charge en arrière-plan…";
+  try { await pdfHolen(id, p => { if (BUCH === id && !laeuft) t.textContent = `Le livre se charge en arrière-plan : ${Math.round(p * 100)} %`; }); if (BUCH === id) t.textContent = "Livre prêt à imprimer."; }
+  catch(e) { if (BUCH === id) t.textContent = "Chargement interrompu. Il reprendra à l'impression."; }
+}
+const zahlVon = f => /^\d+$/.test($(f).value.trim()) ? parseInt($(f).value, 10) : 0;
 function ndZeigen(){
-  const an = $("ndAn").checked;
-  $("ndBox").classList.toggle("an", an); $("ndFelder").classList.toggle("an", an);
-  $("anzahlLabel").textContent = an ? "Nombre de copies de ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Nombre de CD à graver" : "Nombre d'exemplaires");
-  document.body.classList.toggle("nd", an);
-  $("drucken").textContent = an ? "Imprimer ces pages" : (BUCH && MAN.cds && MAN.cds[BUCH] ? "Préparer les fichiers du CD" : "Imprimer");
+  const an = $("ndAn").checked, cd = cdVon(BUCH);
+  $("ndFelder").hidden = !an; document.body.classList.toggle("nd", an);
+  $("anzahlLabel").textContent = cd ? "Nombre de CD à graver" : an ? "Nombre de copies de ces pages" : "Nombre d'exemplaires";
+  $("drucken").innerHTML = cd ? "Préparer les fichiers du CD" : '<svg class="ic"><use href="#i-druck"/></svg>' + (an ? "Imprimer ces pages" : "Imprimer");
+  rechnen(); if (!cd) ["vsSeite","ndVon","ndBis"].forEach(vorschau);
 }
-$("ndAn").onchange = () => { ndZeigen(); vorschau("ndVon"); vorschau("ndBis"); };
+function rechnen(){
+  const b = MAN && MAN.buecher[BUCH], k = zahlVon("anzahl"); if (!b || !k) { $("rechnung").textContent = ""; return; }
+  let s = b.seiten; if ($("ndAn").checked) { const v = zahlVon("ndVon"), e = zahlVon("ndBis") || v; if (!v || v > b.seiten || e > b.seiten) { $("rechnung").textContent = ""; return; } s = Math.abs(e - v) + 1; }
+  $("rechnung").textContent = `${(s * k).toLocaleString("fr-FR")} pages, soit ${(Math.ceil(s / 2) * k).toLocaleString("fr-FR")} feuilles A4 en recto-verso`;
+}
+$("ganz").onchange = $("ndAn").onchange = ndZeigen;
+["anzahl","ndVon","ndBis"].forEach(f => $(f).addEventListener("input", rechnen)); $("anzahl").addEventListener("focus", () => $("anzahl").select());
+document.querySelectorAll(".menge button").forEach(b => b.onclick = () => { $("anzahl").value = Math.max(1, Math.min(500, (zahlVon("anzahl") || 1) + +b.dataset.m)); rechnen(); });
 /* Vorschau: kleine Bilder der ersten und letzten Seite, damit der Drucker die richtige Seite findet */
 const TEILE = {};   // Cache: "buch/teil" -> Promise<Array<Blob>>
 function teilHolen(buch, t){
@@ -257,8 +339,8 @@ const VS = { ndVon: ["vsVon", "vsVonTxt"], ndBis: ["vsBis", "vsBisTxt"], vsSeite
 async function vorschau(feld){
   const cv = $(VS[feld][0]), txt = $(VS[feld][1]), g = cv.getContext("2d");
   const id = ++vsLauf[feld];
-  g.fillStyle = "#f3f6fd"; g.fillRect(0, 0, cv.width, cv.height);
-  if ((feld !== "vsSeite" && !$("ndAn").checked) || !BUCH || !MAN.buecher[BUCH]) { txt.textContent = feld === "vsSeite" ? "Choisissez un livre" : "Choisissez une page"; return; }
+  g.fillStyle = "#eef3ff"; g.fillRect(0, 0, cv.width, cv.height);
+  if ((feld !== "vsSeite" && !$("ndAn").checked) || !BUCH || !MAN.buecher[BUCH]) { txt.textContent = feld === "vsSeite" ? "" : "Choisissez une page"; return; }
   const n = MAN.buecher[BUCH].seiten, nr = parseInt($(feld).value) || 0;
   if (nr < 1 || nr > n) { txt.textContent = `Page de 1 à ${n}`; return; }
   txt.textContent = "Chargement…";
@@ -276,58 +358,63 @@ let vsTimer = {};
 document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
   const f = btn.dataset.f, n = BUCH && MAN.buecher[BUCH] ? MAN.buecher[BUCH].seiten : 1;
   const alt = parseInt($(f).value) || (f === "ndBis" ? n : 1);
-  $(f).value = Math.max(1, Math.min(n, alt + parseInt(btn.dataset.d))); vorschau(f);
+  $(f).value = Math.max(1, Math.min(n, alt + parseInt(btn.dataset.d))); vorschau(f); rechnen();
 });
 
-/* Zähler: Google-Tabelle (echt) oder Testmodus (nur dieser PC) */
-async function reservieren(buch, anzahl, kunde){
-  if (!GOOGLE_TABELLE) {
-    let z = 0; try { z = parseInt(localStorage.getItem("test_" + buch) || "0"); } catch(e) {}
-    try { localStorage.setItem("test_" + buch, z + anzahl); } catch(e) {}
-    return { ok:true, von:z + 1, bis:z + anzahl };
-  }
-  const istCd = !!(MAN.cds && MAN.cds[buch]);
-  const q = new URLSearchParams({ aktion:"druck", code:CODE, buch, name: (MAN.buecher[buch] || MAN.cds[buch]).name, anzahl, kunde,
-    art: istCd ? "cd" : "buch", seiten: istCd ? 0 : MAN.buecher[buch].seiten });
-  const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
-  return r.json();
+
+/* ---------- Zähler in der Google-Tabelle ----------
+   rid = Nummer dieses Auftrags. Kommt die Antwort wegen Internet nicht an, benutzt der nächste Versuch dieselbe Nummer:
+   das Google-Skript (ab Version 10) zählt sie nur einmal. */
+let OFFEN = null;
+async function melden(felder){
+  const kennung = JSON.stringify(felder);
+  if (!OFFEN || OFFEN.kennung !== kennung) OFFEN = { kennung, rid: crypto.randomUUID() };
+  const stopp = new AbortController(), uhr = setTimeout(() => stopp.abort(), 60000);
+  let t;
+  try { t = await (await fetch(GOOGLE_TABELLE + "?" + new URLSearchParams({ ...felder, code: CODE, rid: OFFEN.rid }), { signal: stopp.signal })).text(); }
+  catch(e) { throw new Error("Le tableau de comptage ne répond pas. Rien n'a été imprimé. Vérifiez Internet et réessayez avec les mêmes données."); }
+  finally { clearTimeout(uhr); }
+  let j; try { j = JSON.parse(t); } catch(e) { throw new Error("Réponse inattendue du tableau de comptage. Rien n'a été imprimé. Réessayez dans une minute."); }
+  OFFEN = null;
+  if (!j.ok) throw new Error(j.fehler || "Impression refusée.");
+  return j;
 }
-/* Nachdruck: fehlende Seiten eines schon gezählten Exemplars – zählt kein neues Buch */
-async function nachdruckMelden(buch, sv, sb, kunde, kopien){
-  if (!GOOGLE_TABELLE) return { ok:true };
-  const q = new URLSearchParams({ aktion:"nachdruck", code:CODE, buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde, kopien });
-  const r = await fetch(GOOGLE_TABELLE + "?" + q.toString());
-  const t = await r.text();
-  try { return JSON.parse(t); } catch(e) { return { ok:false, fehler:"La réimpression n'est pas encore activée par Valoris." }; }
-}
-async function seitenLaden(buch){
-  const b = MAN.buecher[buch], urls = [];
-  for (let t = 1; t <= b.teile; t++) {
-    const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(buch)));
-    const dv = new DataView(paket.buffer);
-    for (let pos = 0; pos < paket.length; ) {
-      const len = dv.getUint32(pos); pos += 4;
-      urls.push(URL.createObjectURL(new Blob([paket.slice(pos, pos + len)], { type:"image/jpeg" }))); pos += len;
-    }
-    fortschritt(t / b.teile * 0.4, `Préparation du livre… ${urls.length} / ${b.seiten} pages`);
-  }
-  return urls;
-}
+const reservieren = (buch, anzahl, kunde) => { const cd = cdVon(buch); return melden({ aktion:"druck", buch, name: (MAN.buecher[buch] || cd).name, anzahl, kunde, art: cd ? "cd" : "buch", seiten: cd ? 0 : MAN.buecher[buch].seiten }); };
+const nachdruckMelden = (buch, sv, sb, kunde, kopien) => melden({ aktion:"nachdruck", buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde, kopien });
+
 /* ===== Echtes PDF (300 dpi, Text scharf) – das ganze Buch in EINEM Druckauftrag ===== */
-let PDF_CACHE = { id: null, bytes: null };   // nur das zuletzt benutzte Buch im Speicher
-async function pdfHolen(buch, p0, p1){
-  if (PDF_CACHE.id === buch) return PDF_CACHE.bytes;
-  PDF_CACHE = { id: null, bytes: null };
-  const b = MAN.buecher[buch], key = await buchSchluessel(buch);
-  const alles = new Uint8Array(b.pdf.bytes); let pos = 0;
-  for (let t = 1; t <= b.pdf.teile; t++) {
-    const stueck = new Uint8Array(await entschluesseln(`${b.ort}pdf${String(t).padStart(2,"0")}.bin`, key));
-    alles.set(stueck, pos); pos += stueck.length;
-    fortschritt(p0 + (p1 - p0) * t / b.pdf.teile, `Chargement du livre en qualité impression… ${Math.round(pos / 1e6)} / ${Math.round(b.pdf.bytes / 1e6)} Mo`);
+let PDF = { id: null, lauf: null };   // nur das zuletzt benutzte Buch im Speicher
+function pdfHolen(buch, melder){
+  const b = MAN.buecher[buch], v = b.pdf ? (b.pdf.v || "") + b.pdf.bytes : "";
+  if (PDF.id === buch && PDF.v === v) { if (melder) PDF.melder = melder; return PDF.lauf; }
+  const P = PDF = { id: buch, v, melder };
+  P.lauf = (async () => {
+    const key = await buchSchluessel(buch);
+    if (!b.pdf) return pdfAusBildern(buch, p => P.melder && P.melder(p));
+    const teile = []; let fertig = 0, naechster = 0;
+    const arbeiter = async () => { while (naechster < b.pdf.teile && PDF === P) { const t = naechster++;
+      teile[t] = new Uint8Array(await entschluesseln(`${b.ort}pdf${String(t + 1).padStart(2,"0")}.bin` + (b.pdf.v ? "?v=" + b.pdf.v : ""), key)); fertig++; if (P.melder) P.melder(fertig / b.pdf.teile); } };
+    await Promise.all([arbeiter(), arbeiter(), arbeiter(), arbeiter()]);   // 4 Stücke gleichzeitig
+    if (PDF !== P) throw new Error("Chargement remplacé.");
+    const alles = new Uint8Array(b.pdf.bytes); let pos = 0;
+    if (teile.reduce((n, x) => n + x.length, 0) !== b.pdf.bytes) throw new Error("Livre incomplet. Rien n'a été compté. Cliquez sur « Actualiser » et réessayez.");
+    teile.forEach(x => { alles.set(x, pos); pos += x.length; });
+    return alles;
+  })().catch(e => { if (PDF === P) PDF = { id: null, lauf: null }; throw e; });
+  return P.lauf;
+}
+/* Buch ohne Druck-PDF (ältere Dateien): aus den Seitenbildern ein PDF bauen – auch EIN Druckauftrag */
+async function pdfAusBildern(buch, melder){
+  const b = MAN.buecher[buch], { PDFDocument } = await pdfLib(), d = await PDFDocument.create();
+  for (let t = 1; t <= b.teile; t++) {
+    for (const bild of await teilHolen(buch, t)) {
+      const jpg = await d.embedJpg(await bild.arrayBuffer());
+      d.addPage([595.28, 841.89]).drawImage(jpg, { x:0, y:0, width:595.28, height:841.89 });
+    }
+    melder(t / b.teile);
   }
-  if (pos !== b.pdf.bytes) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
-  PDF_CACHE = { id: buch, bytes: alles };
-  return alles;
+  if (d.getPageCount() !== b.seiten) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
+  return d.save();
 }
 let PDFLIB = null;
 function pdfLib(){
@@ -357,170 +444,129 @@ async function druckPdfBauen(bytes, gesamt, von, bis, kopien){
   }
   return ziel.save({ useObjectStreams:true });
 }
-let druckRahmen = null;
+/* Jeder Auftrag bekommt einen eigenen Rahmen. Er bleibt 20 Minuten stehen, damit ein langsamer Drucker nichts abbricht. */
+const RAHMEN = [];
 function pdfDrucken(bytes){
+  while (RAHMEN.length && Date.now() - RAHMEN[0].zeit > 1200000) { const r = RAHMEN.shift(); r.fr.remove(); URL.revokeObjectURL(r.url); }
   return new Promise((ok, nein) => {
-    if (druckRahmen) { URL.revokeObjectURL(druckRahmen.src); druckRahmen.remove(); }
-    const fr = druckRahmen = document.createElement("iframe");
-    fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+    const fr = document.createElement("iframe"), url = URL.createObjectURL(new Blob([bytes], { type:"application/pdf" }));
+    RAHMEN.push({ fr, url, zeit: Date.now() });
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"; fr.tabIndex = -1; fr.ariaHidden = "true";
     let fertig = false;
     const los = () => { if (fertig) return; fertig = true;
-      try { fr.contentWindow.focus(); fr.contentWindow.print(); ok(); } catch(e) { nein(new Error("L'impression n'a pas démarré.")); } };
+      try { fr.contentWindow.focus(); fr.contentWindow.print(); gesendetBis = Date.now() + 120000; ok(); } catch(e) { nein(new Error("L'impression n'a pas démarré.")); } };
     fr.onload = () => setTimeout(los, 1200);
     setTimeout(los, 20000);   // falls "onload" ausbleibt
-    fr.src = URL.createObjectURL(new Blob([bytes], { type:"application/pdf" }));
-    document.body.appendChild(fr);
+    fr.src = url; document.body.appendChild(fr);
   });
 }
-/* Sehr große Aufträge (viele Exemplare) in mehrere Aufträge zu höchstens ~2000 Seiten teilen */
-async function pdfAuftraege(buch, von, bis, kopien, txt){
-  const b = MAN.buecher[buch], bytes = await pdfHolen(buch, 0.05, 0.6);
-  const proAuftrag = Math.max(1, Math.floor(2000 / (bis - von + 1)));
-  for (let k = 0; k < kopien; k += proAuftrag) {
-    const anz = Math.min(proAuftrag, kopien - k);
+/* Ein Buch geht nie geteilt raus. Nur sehr viele Exemplare werden auf mehrere Aufträge verteilt (je höchstens ~1000 Seiten).
+   zaehlen(): Eintrag in der Google-Tabelle – erst wenn das Buch geladen und druckfertig ist. */
+async function pdfAuftraege(buch, von, bis, kopien, txt, zaehlen){
+  const b = MAN.buecher[buch], laden = p => fortschritt(0.05 + 0.55 * p, `Chargement du livre : ${Math.round(p * 100)} %`);
+  fortschritt(0.05, "Préparation du livre…");
+  const bytes = await pdfHolen(buch, laden), je = Math.max(1, Math.floor(1000 / (bis - von + 1)));
+  for (let k = 0; k < kopien; k += je) {
+    const anz = Math.min(je, kopien - k);
     fortschritt(0.6 + 0.3 * k / kopien, `Préparation de l'impression… ${txt}`);
     const druck = await druckPdfBauen(bytes, b.seiten, von, bis, anz);
+    if (k === 0) { fortschritt(0.9, "Enregistrement dans le tableau…"); await zaehlen(); }
     fortschritt(0.9 + 0.1 * (k + anz) / kopien, `Envoi à l'imprimante… ${txt}`);
     await pdfDrucken(druck);
-    if (k + anz < kopien) await warte(8000);
+    if (k + anz < kopien) await warte(12000);
   }
 }
-
-async function nachdrucken(kunde){
-  const f = $("f2"), b = MAN.buecher[BUCH], n = b.seiten;
-  let sv = parseInt($("ndVon").value) || 0, sb = parseInt($("ndBis").value) || 0;
-  if (sv && sb && sb < sv) { [sv, sb] = [sb, sv]; $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); }   // vertauscht → richtig herum
-  if (sv && !sb) { sb = sv; $("ndBis").value = sb; }
-  if (sv < 1 || sb > n) { f.textContent = `Les pages vont de 1 à ${n}.`; return; }
-  const kopien = parseInt($("anzahl").value) || 0;
-  if (kopien < 1 || kopien > 500) { f.textContent = "Nombre de copies : entre 1 et 500."; return; }
-  let urls = [];
+/* Testseite (2 Seiten): Farbe, Schärfe, Recto-Verso – wird nicht gezählt */
+$("testseite").onclick = async () => {
+  if (laeuft) return; $("testseite").disabled = true;
   try {
-    fortschritt(0, "Enregistrement…");
-    const res = await nachdruckMelden(BUCH, sv, sb, kunde, kopien);
-    if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Réimpression refusée.");
-    if (b.pdf) {
-      await pdfAuftraege(BUCH, sv, sb, kopien, `${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb}`);
-      fortschritt(1, "");
-      $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb} de ${b.name} (${kopien * (sb - sv + 1)} page${kopien * (sb - sv + 1) > 1 ? "s" : ""}). Aucun nouvel exemplaire compté.</span>`;
-      return;
-    }
-    for (let i = sv; i <= sb; i++) {
-      urls[i - 1] = URL.createObjectURL(await seiteBlob(BUCH, i));
-      fortschritt(0.4 * (i - sv + 1) / (sb - sv + 1), `Préparation… page ${i} (${i - sv + 1} / ${sb - sv + 1})`);
-    }
-    const druck = $("druck");
-    for (let k = 1; k <= kopien; k++)
-    for (let s = sv - 1; s < sb; s += SEITEN_PRO_AUFTRAG) {
-      druck.innerHTML = "";
-      for (let i = s; i < Math.min(sb, s + SEITEN_PRO_AUFTRAG); i++) {
-        const d = document.createElement("div"); d.className = "seite";
-        const img = new Image(); img.src = urls[i]; d.appendChild(img);
-        druck.appendChild(d);
-      }
-      await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      fortschritt(0.4 + 0.6 * ((k - 1) + (s - sv + 1) / (sb - sv + 1)) / kopien, `Copie ${k} / ${kopien} – pages ${s + 1}–${Math.min(sb, s + SEITEN_PRO_AUFTRAG)} (sur ${sv}–${sb})`);
-      window.print();
-      await warte(1500);
-    }
-    fortschritt(1, "");
-    $("status").innerHTML = `<span class="ok">✔ Terminé : ${kopien > 1 ? kopien + " × " : ""}pages ${sv} à ${sb} de ${b.name} (${kopien * (sb - sv + 1)} page${kopien * (sb - sv + 1) > 1 ? "s" : ""} au total). Aucun nouvel exemplaire compté.</span>`;
-  } catch(e) {
-    f.textContent = e.message || "Erreur.";
-  } finally {
-    $("druck").innerHTML = ""; urls.forEach(u => u && URL.revokeObjectURL(u));
-  }
+    const { PDFDocument, StandardFonts, rgb } = await pdfLib(), d = await PDFDocument.create(), f = await d.embedFont(StandardFonts.Helvetica);
+    ["Page de test 1 : recto", "Page de test 2 : verso"].forEach((t, i) => { const s = d.addPage([595.28, 841.89]);
+      s.drawText(t, { x:50, y:770, size:26, font:f }); s.drawText(new Date().toLocaleString("fr-FR").replace(/[^\x20-\x7e]/g, " "), { x:50, y:745, size:11, font:f });
+      [[0,.68,.94],[.93,0,.55],[1,.95,0],[0,0,0],[.04,.24,.94],[.06,.48,.24],[.76,.15,.24],[.48,.08,.95]].forEach((c, n) => s.drawRectangle({ x:50 + n * 62, y:610, width:56, height:100, color:rgb(...c) }));
+      [6,8,10,12,16].forEach((g, n) => s.drawText(`Texte net en taille ${g} : Puls 60 a 100 par minute`, { x:50, y:570 - n * 26, size:g, font:f }));
+      for (let n = 0; n < 24; n++) s.drawLine({ start:{ x:50 + n * 20, y:300 }, end:{ x:50 + n * 20, y:400 }, thickness:.25 + n * .1 });
+      s.drawRectangle({ x:14, y:14, width:567.28, height:813.89, borderWidth:.7, borderColor:rgb(.4,.4,.5) });
+      s.drawText(i ? "Le haut de cette page doit etre du meme cote que le haut du recto." : "Les couleurs sont vives ? Le cadre est complet ? Retournez la feuille.", { x:50, y:255, size:12, font:f }); });
+    await pdfDrucken(await d.save()); await sagen("Page de test envoyée", "Une feuille doit sortir de l'imprimante. Elle n'est pas comptée. Si rien ne sort, ouvrez « Aide ».");
+  } catch(e) { await sagen("Page de test impossible", e.message); }
+  $("testseite").disabled = false;
+};
+
+/* ---------- Rückfrage vor dem Drucken ---------- */
+function dialog(titel, zeilen, hinweis, ja){
+  return new Promise(ok => { const d = $("frage"); $("qTitel").textContent = titel; $("qListe").innerHTML = zeilen.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+    $("qHinweis").textContent = hinweis; $("qHinweis").hidden = !hinweis; $("ja").textContent = ja || "Compris"; $("nein").hidden = !ja; let a = false;
+    $("ja").onclick = () => { a = true; d.close(); }; $("nein").onclick = () => d.close(); d.onclose = () => ok(a); d.showModal(); $("ja").focus(); });
+}
+const sagen = (t, h) => dialog(t, [], h);
+
+/* ---------- Letzte Aufträge (nur auf diesem PC) ---------- */
+const verlaufLesen = () => { try { return JSON.parse(localStorage.getItem("puls_verlauf") || "[]"); } catch(e) { return []; } };
+function merken(x){ try { localStorage.setItem("puls_verlauf", JSON.stringify([{ zeit: Date.now(), ...x }, ...verlaufLesen()].slice(0, 30))); } catch(e) {} }
+function zeichneVerlauf(){
+  const v = verlaufLesen().slice(0, 8);
+  $("verlauf").innerHTML = v.length ? v.map((x, i) => `<tr><td>${new Date(x.zeit).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" })}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.was)}</td><td>${esc(x.kunde)}</td><td style="text-align:end">${MAN.buecher[x.buch] ? `<button class="kb" data-i="${i}">Réimprimer des pages</button>` : ""}</td></tr>`).join("") : '<tr><td class="leer">Pas encore de travaux.</td></tr>';
+  $("verlauf").querySelectorAll("button").forEach(b => b.onclick = () => { const x = v[b.dataset.i]; waehlen(x.buch, { von: x.von || 1, bis: x.bis || MAN.buecher[x.buch].seiten, kunde: x.kunde }); });
 }
 
-const warte = ms => new Promise(r => setTimeout(r, ms));
-function fortschritt(p, txt){ $("fortschritt").style.display = "block"; $("balken").style.width = Math.round(p*100) + "%"; $("status").textContent = txt; }
+function fortschritt(p, txt){ $("fortschritt").hidden = false; $("balken").style.width = Math.round(p * 100) + "%"; $("status").textContent = txt; }
+const nr4 = n => String(n).padStart(4, "0");
 
+/* ---------- Drucken ---------- */
 $("drucken").onclick = async () => {
   if (laeuft) return;
-  const f = $("f2"); f.textContent = "";
-  const anzahl = parseInt($("anzahl").value) || 0, kunde = $("kunde").value.trim();
-  if (!BUCH) { f.textContent = "Choisissez un livre."; return; }
-  if ($("ndAn").checked && MAN.buecher[BUCH]) {
-    if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; return; }
-    laeuft = true; $("drucken").disabled = true;
-    try { await nachdrucken(kunde); } finally { laeuft = false; $("drucken").disabled = false; }
-    return;
+  const f = $("f2"); f.textContent = ""; $("fortschritt").hidden = true;
+  const buch = BUCH, cd = cdVon(buch), b = MAN.buecher[buch], teil = !cd && $("ndAn").checked, anzahl = zahlVon("anzahl"), kunde = $("kunde").value.trim();
+  if (!b && !cd) { f.textContent = "Choisissez un livre."; return; }
+  let sv = 1, sb = b ? b.seiten : 0;
+  if (teil) {
+    sv = zahlVon("ndVon"); sb = zahlVon("ndBis") || sv;
+    if (sv > sb) [sv, sb] = [sb, sv];   // vertauscht → richtig herum
+    if (sv < 1 || sb > b.seiten) { f.textContent = `Les pages vont de 1 à ${b.seiten}.`; return; }
+    $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); rechnen();
   }
-  if (anzahl < 1 || anzahl > 500) { f.textContent = "Nombre d'exemplaires : entre 1 et 500."; return; }
-  if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; return; }
-  laeuft = true; $("drucken").disabled = true;
-  if (MAN.cds && MAN.cds[BUCH]) { try { await cdMachen(BUCH, anzahl, kunde); } catch(e) { f.textContent = e.message || "Erreur."; }
-    laeuft = false; $("drucken").disabled = false; return; }
-  const urls = [];
+  if (anzahl < 1 || anzahl > 500) { f.textContent = "Le nombre doit être entre 1 et 500."; return; }
+  if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; $("kunde").focus(); return; }
+  if (!navigator.onLine) { f.textContent = "Pas d'Internet. Rien n'a été imprimé ni compté."; return; }
+  laeuft = true; $("drucken").disabled = $("zurueck").disabled = true;
+  let wach = null, gezaehlt = false;
   try {
-    fortschritt(0, "Enregistrement de l'impression…");
-    const res = await reservieren(BUCH, anzahl, kunde);
-    if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Impression refusée.");
-    const b = MAN.buecher[BUCH], n = b.seiten;
-    if (b.pdf) {
-      await pdfAuftraege(BUCH, 1, n, anzahl, `${anzahl} exemplaire(s) · ${n} pages`);
-      fortschritt(1, "");
-      $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante en qualité impression : ${anzahl} exemplaire(s) de ${b.name} (n° ${String(res.von).padStart(4,"0")} à ${String(res.bis).padStart(4,"0")}), le livre complet en un seul travail.</span>`;
-      return;
-    }
-    for (let t = 1; t <= b.teile; t++) {
-      const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(BUCH)));
-      const dv = new DataView(paket.buffer);
-      for (let pos = 0; pos < paket.length; ) {
-        const len = dv.getUint32(pos); pos += 4;
-        urls.push(URL.createObjectURL(new Blob([paket.slice(pos, pos + len)], { type:"image/jpeg" }))); pos += len;
-      }
-      fortschritt(t / b.teile * 0.25, `Préparation du livre… ${urls.length} / ${n} pages`);
-    }
-    if (urls.length !== n) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
-    const druck = $("druck");
-    for (let ex = res.von; ex <= res.bis; ex++) {
-      for (let s = 0; s < n; s += SEITEN_PRO_AUFTRAG) {
-        druck.innerHTML = "";
-        for (let i = s; i < Math.min(n, s + SEITEN_PRO_AUFTRAG); i++) {
-          const d = document.createElement("div"); d.className = "seite";
-          const img = new Image(); img.src = urls[i]; d.appendChild(img);
-          druck.appendChild(d);
-        }
-        await Promise.all([...druck.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-        const fertig = (ex - res.von) + s / n, gesamt = res.bis - res.von + 1;
-        fortschritt(0.25 + 0.75 * fertig / gesamt, `Impression exemplaire ${ex - res.von + 1} / ${gesamt} (n° ${String(ex).padStart(4,"0")}) – pages ${s + 1}–${Math.min(n, s + SEITEN_PRO_AUFTRAG)}`);
-        window.print();
-        await warte(1500);
-      }
-    }
-    druck.innerHTML = "";
-    fortschritt(1, "");
-    $("status").innerHTML = `<span class="ok">✔ Terminé : ${anzahl} exemplaire(s) de ${b.name} envoyés à l'imprimante (n° ${String(res.von).padStart(4,"0")} à ${String(res.bis).padStart(4,"0")}).</span>`;
+    const s = sb - sv + 1;
+    const ja = await dialog(cd ? "Préparer ce CD ?" : "Lancer l'impression ?", cd ? [["CD", cd.name], ["Nombre", anzahl], ["Client", kunde]]
+      : [["Livre", b.name], ["Pages", teil ? `${sv} à ${sb}` : `livre complet (${b.seiten} pages)`], [teil ? "Copies" : "Exemplaires", anzahl], ["Papier", (Math.ceil(s / 2) * anzahl) + " feuilles A4 en recto-verso"], ["Client", kunde]],
+      cd ? "" : teil ? "Ces pages ne comptent pas comme un nouvel exemplaire." : "L'impression part sans autre question. Vérifiez qu'il y a assez de papier.", cd ? "Préparer" : "Imprimer");
+    if (!ja) return;
+    try { wach = await navigator.wakeLock.request("screen"); } catch(e) {}   // PC schläft beim Drucken nicht ein
+    if (cd) { await cdMachen(buch, anzahl, kunde); return; }
+    let res;
+    await pdfAuftraege(buch, sv, sb, anzahl, `${anzahl} × ${s} pages`, async () => {
+      res = teil ? await nachdruckMelden(buch, sv, sb, kunde, anzahl) : await reservieren(buch, anzahl, kunde); gezaehlt = true;
+      merken({ buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + (res.probe ? " (essai, non compté)" : ` (n° ${nr4(res.von)}${res.bis > res.von ? " à " + nr4(res.bis) : ""})`) });
+    });
+    fortschritt(1, ""); $("bereit").textContent = "";
+    $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ` + (teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb} de ${esc(b.name)}. Aucun nouvel exemplaire compté.`
+      : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""} de ${esc(b.name)}${res.probe ? " (essai, non compté)" : ` (n° ${nr4(res.von)}${res.bis > res.von ? " à " + nr4(res.bis) : ""})`}, livre complet de ${b.seiten} pages.`) + `</span><br>Laissez cette fenêtre ouverte jusqu'à la dernière page.`;
   } catch(e) {
-    f.textContent = e.message || "Erreur.";
-  } finally {
-    $("druck").innerHTML = ""; urls.forEach(u => URL.revokeObjectURL(u));
-    laeuft = false; $("drucken").disabled = false;
-  }
+    f.textContent = (e.message || "Erreur.") + (gezaehlt ? " L'exemplaire est déjà compté : utilisez « Quelques pages » pour imprimer sans le compter à nouveau." : ""); $("fortschritt").hidden = true;
+  } finally { laeuft = false; $("drucken").disabled = $("zurueck").disabled = false; if (wach) setTimeout(() => wach.release().catch(() => {}), 600000); }
 };
 
 /* ===== Audio-CD: MP3 entschlüsseln, als ZIP speichern, dann brennen ===== */
 async function cdMachen(id, anzahl, kunde){
-  const c = MAN.cds[id];
-  if (!c.pisten) throw new Error("L'audio de ce CD n'est pas encore disponible.");
-  fortschritt(0, "Enregistrement…");
-  const res = await reservieren(id, anzahl, kunde);
-  if (!res || !res.ok) throw new Error(res && res.fehler ? res.fehler : "Refusé.");
+  const c = cdVon(id); if (!c.pisten) throw new Error("L'audio de ce CD n'est pas encore disponible.");
   const dateien = []; let n = 0;
   for (const bid of c.quellen) {
-    const b = MAN.buecher[bid], key = await buchSchluessel(bid);
-    const ort = (b.audio_ort || "buecher/" + bid + "/audio/").replace(/\/?$/, "/");
-    for (const a of b.audio_dateien) {
-      dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(ort + a.datei, key)) });
-      n++; fortschritt(n / c.pisten * 0.95, `Préparation du CD… piste ${n} / ${c.pisten}`);
-    }
+    const b = MAN.buecher[bid], key = await buchSchluessel(bid), ort = (b.audio_ort || "buecher/" + bid + "/audio/").replace(/\/?$/, "/");
+    for (const a of b.audio_dateien) { dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(ort + a.datei, key)) }); n++; fortschritt(n / c.pisten * 0.9, `Préparation du CD : piste ${n} sur ${c.pisten}`); }
   }
-  const nom = c.name.replace(/–/g, "-").replace(/[^A-Za-z0-9À-ÿ\- ]+/g, "").trim().replace(/\s+/g, "_") + ".zip";
-  const a = document.createElement("a"); a.href = URL.createObjectURL(zipMachen(dateien)); a.download = nom; document.body.appendChild(a); a.click();
+  const zip = zipMachen(dateien), nom = c.name.replace(/–/g, "-").replace(/[^A-Za-z0-9À-ÿ\- ]+/g, "").trim().replace(/\s+/g, "_") + ".zip";
+  fortschritt(0.95, "Enregistrement dans le tableau…");
+  const res = await reservieren(id, anzahl, kunde);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zip); a.download = nom; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
-  fortschritt(1, "");
-  $("status").innerHTML = `<span class="ok">✔ Prêt : le fichier « ${nom} » est dans le dossier Téléchargements.<br>Ouvrez-le (clic droit → Extraire tout), puis gravez son contenu sur ${anzahl} CD.${res.probe ? " (CD d'essai, non compté)" : ""}</span>`;
+  merken({ buch: id, name: c.name, kunde, was: anzahl + " CD" }); fortschritt(1, "");
+  $("status").innerHTML = `<span class="ok">✔ Prêt : le fichier « ${nom} » est dans le dossier Téléchargements.</span><br>Clic droit, « Extraire tout », puis gravez son contenu sur ${anzahl} CD.${res.probe ? " (CD d'essai, non compté)" : ""}`;
 }
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function crc32(d){ let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
