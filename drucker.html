@@ -100,7 +100,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
 </head>
 <body oncontextmenu="return false">
 <header class="kopf"><button class="marke" id="marke" title="Accueil et actualiser"><img src="logo.png" alt="Valoris – accueil et actualiser"><span>Puls Impression</span></button>
-  <div class="rechts" id="werkzeuge" hidden><div class="netz" id="netz" role="status"><span class="punkt"></span><span id="netzTxt">En ligne</span></div>
+  <div class="rechts" id="werkzeuge" hidden><div class="netz" id="netz" role="status"><span class="punkt"></span><span id="netzTxt">En ligne</span></div><div class="netz" id="ordner" role="status"></div>
     <button class="kb" id="hilfeAuf">Aide</button><button class="kb" id="testseite"><svg class="ic"><use href="#i-druck"/></svg>Page de test</button><button class="kb" id="neuLaden"><svg class="ic"><use href="#i-neu"/></svg>Actualiser</button></div></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-druck" viewBox="0 0 24 24"><path d="M6.500 9V3.500h11V9M6.500 17.500H4.500A1.500 1.500 0 0 1 3 16v-5.500A1.500 1.500 0 0 1 4.500 9h15a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 1-1.500 1.500h-2M6.500 14h11v6.500h-11z"/></symbol>
@@ -111,6 +111,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
 <section class="box anm" id="s1" hidden><h2>Accès imprimeur</h2><p class="sub">Entrez votre code personnel.</p><label for="code">Code</label><input id="code" type="password" autocomplete="off"><button class="gross" id="los">Ouvrir</button><div class="fehler" id="f1" role="alert"></div></section>
 <section id="s2" hidden>
   <h1>Que voulez-vous imprimer ?</h1><p class="sub" style="margin:0">Choisissez un livre ou un CD.</p>
+  <div class="hinweis" id="wartend" hidden></div>
   <div class="filter" id="filter"></div>
   <div id="buecher"></div>
   <div class="box verlauf"><h2>Derniers travaux sur cet ordinateur</h2><table id="verlauf"></table></div>
@@ -124,7 +125,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
       <div id="ndFelder" hidden><div class="hinweis">Après un bourrage papier ou pour des pages perdues. Aucun nouvel exemplaire n'est compté.</div>
         <div class="zwei"><div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1"></div><div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1"></div></div></div>
       <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
-      <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" max="2000" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
+      <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
       <label for="kunde">Commande ou client</label><input id="kunde" type="text" maxlength="80" placeholder="ex. R261123-4821 ou École Sousse">
       <div class="rechnung" id="rechnung"></div>
       <button class="gross" id="drucken"></button>
@@ -149,11 +150,17 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
   <details><summary>Rien ne sort de l'imprimante</summary><p>Vérifiez que l'imprimante est allumée et choisie « par défaut » dans Windows. Regardez aussi la file d'attente de l'imprimante. Imprimez ensuite une page de test.</p></details>
   <details><summary>Couleurs pâles ou texte flou</summary><p>Dans Windows, ouvrez « Préférences d'impression » : couleur, qualité élevée, sans économie d'encre. Imprimez une page de test.</p></details>
   <details><summary>Le recto-verso est à l'envers</summary><p>Dans « Préférences d'impression », choisissez recto-verso avec retournement sur le bord long, format A4.</p></details>
+  <details><summary>Pas d'Internet</summary><p>Vous pouvez imprimer normalement. Les livres sont enregistrés sur cet ordinateur. Les impressions sont notées et envoyées automatiquement au retour d'Internet.</p></details>
   <details><summary>L'application ou l'ordinateur s'est arrêté</summary><p>Rouvrez l'application. Dans « Derniers travaux », cliquez sur « Réimprimer » : le livre n'est pas compté une deuxième fois.</p></details>
   <div class="wahl"><button class="kb" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
-const warte = ms => new Promise(r => setTimeout(r, ms));
+/* Uhr in einem eigenen Prozess: läuft auch dann normal weiter, wenn das Fenster minimiert ist */
+const UHR = (() => { try { const w = new Worker(URL.createObjectURL(new Blob(["onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])"]))), offen = {}; let n = 0; w.onmessage = e => { offen[e.data](); delete offen[e.data]; };
+  return (ms, f) => { offen[++n] = f; w.postMessage([n, ms]); }; } catch(e) { return (ms, f) => setTimeout(f, ms); } })();
+const warte = ms => new Promise(r => UHR(ms, r));
+/* Chrome darf die App im Hintergrund nicht einfrieren */
+if (navigator.locks) navigator.locks.request("puls-wach-" + Math.random(), () => new Promise(() => {}));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[c]);
 let KEY = null, CODE = "", MAN = null, BUCH = null, laeuft = false, gesendetBis = 0, sicherNeu = false, SERIE = "";
 const cdVon = id => MAN && MAN.cds && MAN.cds[id];
@@ -169,7 +176,7 @@ document.addEventListener("dragstart", e => e.preventDefault());
 addEventListener("beforeunload", e => { if (!sicherNeu && (laeuft || Date.now() < gesendetBis)) { e.preventDefault(); e.returnValue = ""; } });
 
 function zeige(n){ ["s0","s1","s2","s3"].forEach(s => $(s).hidden = s !== n); $("werkzeuge").hidden = n === "s0" || n === "s1"; scrollTo(0, 0); }
-function netz(){ const an = navigator.onLine; $("netz").classList.toggle("aus", !an); $("netzTxt").textContent = an ? "En ligne" : "Pas d'Internet"; }
+function netz(){ const an = navigator.onLine; $("netz").classList.toggle("aus", !an); $("netzTxt").textContent = an ? "En ligne" : "Hors ligne, impression possible"; }
 addEventListener("online", () => { netz(); if (KEY) aktualisieren(); }); addEventListener("offline", netz);
 
 const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x,16)));
@@ -180,8 +187,9 @@ async function schluessel(code){
 }
 /* Internet wackelt? Bis zu 4 Versuche. Adressen mit ?v=… ändern sich nie -> direkt aus dem Speicher (schnell) */
 async function holen(url){
+  if (url.includes("?v=")) { const x = await ordnerLesen(url); if (x) return x; }
   let letzter;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < (navigator.onLine ? 4 : 1); i++) {
     try {
       const r = await fetch(url, { cache: url.includes("?v=") ? "force-cache" : "no-cache" });
       if (r.status === 404) throw Object.assign(new Error("Fichier introuvable : " + url), { ende:true });
@@ -189,11 +197,73 @@ async function holen(url){
       return new Uint8Array(await r.arrayBuffer());
     } catch(e) { letzter = e; if (e.ende) break; await warte(1000 * (i + 1)); }
   }
-  throw letzter.ende ? letzter : new Error("Pas de connexion Internet. Vérifiez la connexion puis réessayez. Rien n'a été compté.");
+  throw letzter.ende ? letzter : new Error("Pas de connexion Internet. Ce livre n'est pas encore enregistré sur cet ordinateur. Connectez Internet une fois. Rien n'a été compté.");
 }
 async function entschluesseln(url, key){
-  const b = await holen(url);
-  return crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, key || KEY, b.slice(12));
+  for (let i = 0; ; i++) {
+    const b = await holen(url);
+    try { const klar = await crypto.subtle.decrypt({ name:"AES-GCM", iv: b.slice(0,12) }, key || KEY, b.slice(12)); if (url.includes("?v=")) ordnerSchreiben(url, b); return klar; }
+    catch(e) { if (i) throw new Error("Fichier endommagé. Rien n'a été compté. Cliquez sur « Actualiser » et réessayez."); await ordnerLoeschen(url); }   // beschädigtes Stück: neu laden
+  }
+}
+
+/* =====================================================================
+   ORDNER AUF DIESEM COMPUTER (versteckt, verschlüsselt)
+   Liegt im Profil der App (AppData\\Local\\PulsDruck). Die Bücher liegen dort genau so verschlüsselt wie auf der Webseite.
+   „puls-ordner“ = Dateien, Datenbank „puls“ = Schlüssel, Bücherliste, Druckliste ohne Internet.
+   ===================================================================== */
+let DB = null;
+const db = () => DB || (DB = new Promise((ok, nein) => { const r = indexedDB.open("puls", 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore("werte"); r.result.createObjectStore("drucke", { keyPath:"rid" }); }; r.onsuccess = () => ok(r.result); r.onerror = () => { DB = null; nein(r.error); }; }));
+const dbTun = async (lager, art, f) => { const t = (await db()).transaction(lager, art), r = f(t.objectStore(lager)); return new Promise((ok, nein) => { t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => nein(t.error); }); };
+const wert = k => dbTun("werte", "readonly", s => s.get(k)), merkWert = (k, v) => dbTun("werte", "readwrite", s => s.put(v, k)), wegWert = k => dbTun("werte", "readwrite", s => s.delete(k));
+const ORDNER = "puls-ordner";
+async function ordnerLesen(url){ try { const r = await (await caches.open(ORDNER)).match(url); return r ? new Uint8Array(await r.arrayBuffer()) : null; } catch(e) { return null; } }
+async function ordnerSchreiben(url, b){ try { const c = await caches.open(ORDNER); if (!(await c.match(url))) await c.put(url, new Response(b)); return true; } catch(e) { return false; } }
+async function ordnerLoeschen(url){ try { await (await caches.open(ORDNER)).delete(url); } catch(e) {} }
+/* Alle Dateien eines Buchs. v = Version: ändert sich das Buch in der Verwaltung, ändern sich alle Adressen */
+const zwei = n => String(n).padStart(2, "0");
+const teilUrl = (b, t) => `${b.ort}teil${zwei(t)}.bin?v=${b.v}`, pdfUrl = (b, t) => `${b.ort}pdf${zwei(t)}.bin?v=${b.v}`, tonUrl = (b, a) => (b.audio_ort || b.basis + "audio/").replace(/\/?$/, "/") + a.datei + "?v=" + b.v;
+const buchDateien = b => [...Array.from({ length: b.pdf ? b.pdf.teile : 0 }, (_, i) => pdfUrl(b, i + 1)), ...Array.from({ length: b.teile }, (_, i) => teilUrl(b, i + 1)), ...b.audio_dateien.map(a => tonUrl(b, a))];
+const version = x => { const t = JSON.stringify([x.druck, x.audio_dateien || 0, x.seiten]); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return (x.druck.pdf && x.druck.pdf.v || "0") + h.toString(16); };
+
+let STAND = null, FERTIG = {}, LIVE = false, SYNC = false, ordnerTxt = "";   // STAND = letzte Bücherliste, FERTIG[id] = info.json des Buchs, das vollständig im Ordner liegt
+function ordnerZeigen(txt){
+  if (txt !== undefined) ordnerTxt = txt;
+  const alle = MAN ? Object.keys(MAN.buecher) : [], n = alle.filter(imOrdner).length;
+  $("ordner").textContent = ordnerTxt || (alle.length ? (n === alle.length ? `${n} livres sur cet ordinateur ✓` : `${n} sur ${alle.length} livres sur cet ordinateur`) : "");
+  document.querySelectorAll(".buch[data-id]").forEach(d => { const s = d.querySelector(".da"); if (s) s.textContent = imOrdner(d.dataset.id) ? " ✓" : ""; });
+}
+const imOrdner = id => !!(MAN && MAN.buecher[id] && FERTIG[id] && version(FERTIG[id]) === MAN.buecher[id].v);
+/* Bücher im Hintergrund herunterladen: ein Stück nach dem anderen, damit Computer und Internet frei bleiben */
+async function ordnerFuellen(){
+  if (SYNC || !KEY || !LIVE) return; SYNC = true;
+  try {
+    const ids = Object.keys(MAN.buecher), n = ids.length;
+    for (const id of ids) {
+      const b = MAN.buecher[id], info = STAND.infos[id]; if (!b || !info || imOrdner(id)) continue;
+      const key = await buchSchluessel(id), urls = buchDateien(b), c = await caches.open(ORDNER); let i = 0;
+      for (const u of urls) {
+        ordnerZeigen(`Mise à jour du dossier : ${b.name}, ${Math.round(i++ / urls.length * 100)} %`);
+        if (await c.match(u)) continue;
+        const r = await fetch(u, { cache:"no-store", priority:"low" }); if (!r.ok) throw new Error("Serveur " + r.status);
+        const d = new Uint8Array(await r.arrayBuffer());
+        await crypto.subtle.decrypt({ name:"AES-GCM", iv: d.slice(0,12) }, key, d.slice(12));   // nur geprüfte Stücke speichern
+        await c.put(u, new Response(d)); await warte(250);
+      }
+      if (MAN.buecher[id] && MAN.buecher[id].v === b.v) { FERTIG[id] = info; await merkWert("fertig", FERTIG); }
+    }
+    await ordnerAufraeumen(); ordnerZeigen("");
+  } catch(e) { ordnerZeigen(e.name === "QuotaExceededError" ? "Disque plein : le dossier est incomplet" : ""); }
+  SYNC = false;
+}
+/* Alte Versionen erst löschen, wenn die neue vollständig da ist */
+async function ordnerAufraeumen(){
+  if (!LIVE || laeuft) return;
+  const soll = new Set(); for (const id in FERTIG) { if (!STAND.K.produkte.some(p => p.id === id)) { delete FERTIG[id]; continue; } buchDateien(buchAus(id, FERTIG[id])).forEach(u => soll.add(new URL(u, location).href)); }
+  Object.values(MAN.buecher).forEach(b => buchDateien(b).forEach(u => soll.add(new URL(u, location).href)));
+  await merkWert("fertig", FERTIG); const c = await caches.open(ORDNER);
+  for (const r of await c.keys()) if (!soll.has(r.url)) await c.delete(r);
 }
 /* Jedes Buch hat einen eigenen Schlüssel; er liegt in info.json, verschlüsselt mit dem Druckcode */
 async function buchSchluessel(id){
@@ -206,17 +276,21 @@ async function buchSchluessel(id){
 
 
 /* Katalog: Bücher kommen automatisch von der Webseite, sortiert nach Serie */
+const buchAus = (id, b) => { const basis = "buecher/" + id + "/"; return { name: b.name.fr || b.name.de || id, serie: b.serie || "", seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel, v: version(b), basis,
+  ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : basis + "druck/", pdf: b.druck.pdf || null, audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; };
 async function katalogLaden(){
-  const K = JSON.parse(new TextDecoder().decode(await holen("katalog.json"))), alt = MAN;
-  const infos = await Promise.all(K.produkte.map(p => holen("buecher/" + p.id + "/info.json").then(x => JSON.parse(new TextDecoder().decode(x))).catch(() => null)));
-  const M = { salt: K.einstellungen.druck.salt, iter: K.einstellungen.druck.iter, buecher: {}, cds: {}, reihen: [] };
-  K.produkte.forEach((p, i) => { const b = infos[i];
-    if (!b) { if (alt && alt.buecher[p.id]) M.buecher[p.id] = alt.buecher[p.id]; return; }   // ein Aussetzer lässt kein Buch verschwinden
-    if (b.druck && b.druck.teile && b.druck.schluessel) M.buecher[p.id] = { name: b.name.fr || b.name.de || p.id, serie: b.serie || "", seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel,
-      ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : "buecher/" + p.id + "/druck/", pdf: b.druck.pdf || null,
-      audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; });
+  const text = async u => JSON.parse(new TextDecoder().decode(await holen(u)));
+  const K = await text("katalog.json"), alt = STAND ? STAND.infos : {}, infos = {};
+  await Promise.all(K.produkte.map(async p => { try { infos[p.id] = await text("buecher/" + p.id + "/info.json"); } catch(e) { if (alt[p.id]) infos[p.id] = alt[p.id]; } }));   // ein Aussetzer lässt kein Buch verschwinden
+  STAND = { K, infos }; LIVE = true; manBauen(); merkWert("stand", STAND).catch(() => {});
+}
+/* Bücherliste: online die neuesten Bücher, ohne Internet die vollständigen Bücher aus dem Ordner */
+function manBauen(){
+  const { K, infos } = STAND, M = { salt: K.einstellungen.druck.salt, iter: K.einstellungen.druck.iter, buecher: {}, cds: {}, reihen: [] }, alt = MAN;
+  const inf = id => !LIVE && FERTIG[id] || infos[id];
+  K.produkte.forEach(p => { const b = inf(p.id); if (b && b.druck && b.druck.teile && b.druck.schluessel) { const x = buchAus(p.id, b), y = alt && alt.buecher[p.id]; M.buecher[p.id] = y && y.v === x.v && y.name === x.name ? y : x; } });
   /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
-  K.produkte.forEach((p, i) => { const b = infos[i]; if (!b || b.art !== "cd") return;
+  K.produkte.forEach(p => { const b = infos[p.id]; if (!b || b.art !== "cd") return;
     const quellen = Object.keys(M.buecher).filter(id => M.buecher[id].audio === p.id);
     M.cds[p.id] = { name: b.name.fr || p.id, serie: b.serie || "audio", quellen, pisten: quellen.reduce((n, id) => n + M.buecher[id].audio_dateien.length, 0) }; });
   const alle = K.produkte.map(p => p.id).filter(id => M.buecher[id] || M.cds[id]), serieVon = id => (M.buecher[id] || M.cds[id]).serie;
@@ -226,21 +300,44 @@ async function katalogLaden(){
 }
 async function start(){
   if (NUR_MIT_DESKTOP_SYMBOL && !/PulsDruck\//.test(navigator.userAgent)) { zeige("s0"); return; }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("druck-sw.js", { scope:"./drucker.html" }).catch(() => {});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  /* Code schon einmal eingegeben? Dann direkt öffnen, auch ohne Internet */
+  try {
+    const z = await wert("zugang"); STAND = await wert("stand") || null; FERTIG = await wert("fertig") || {};
+    if (z && STAND) { KEY = z.key; CODE = new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv: z.iv }, z.k2, z.code)); manBauen(); baueBuecher(); netz(); zeige("s2"); aktualisieren(); return; }
+  } catch(e) { KEY = null; }
   zeige("s1"); $("code").focus();
-  try { await katalogLaden(); } catch(e) { $("f1").textContent = "Impossible de charger les livres. Vérifiez Internet."; }
+  try { await katalogLaden(); } catch(e) { $("f1").textContent = "Impossible de charger les livres. Pour la première ouverture, il faut Internet."; }
 }
+/* Code merken: Schlüssel sind nicht auslesbar, der Code liegt verschlüsselt */
+async function zugangMerken(){
+  const k2 = await crypto.subtle.generateKey({ name:"AES-GCM", length:256 }, false, ["encrypt","decrypt"]), iv = crypto.getRandomValues(new Uint8Array(12));
+  await merkWert("zugang", { key: KEY, k2, iv, code: await crypto.subtle.encrypt({ name:"AES-GCM", iv }, k2, new TextEncoder().encode(CODE)) });
+}
+const codePasst = async (k, p) => { try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv: p.slice(0,12) }, k, p.slice(12))) === "PULS-OK"; } catch(e) { return false; } };
+async function codeNeu(){ await wegWert("zugang"); KEY = null; BUCH = null; zeige("s1"); $("f1").textContent = "Le code a changé. Entrez le nouveau code."; }
 /* Neue Bücher und neue App-Version von selbst erkennen (alle 5 Minuten und beim Zurückkommen) */
-let ICH = null, letzteAkt = Date.now();
+let ICH = null, letzteAkt = Date.now(), aktLaeuft = false;
 async function aktualisieren(sichtbar){
-  if (laeuft || !KEY) return; letzteAkt = Date.now();
+  if (laeuft || !KEY || aktLaeuft) return; letzteAkt = Date.now(); aktLaeuft = true;
   if (sichtbar) $("neuLaden").disabled = true;
   try {
+    await druckeNachtragen();
+    const pruef = new Uint8Array(await (await fetch("check.bin?" + Date.now(), { cache:"no-store" })).arrayBuffer().catch(() => new ArrayBuffer(0)));
     await katalogLaden(); netz();
+    if (LIVE && navigator.onLine && pruef.length > 12 && pruef.length < 200 && !laeuft && !await codePasst(KEY, pruef)) { await codeNeu(); return; }
     const neu = new TextDecoder().decode(await holen("drucker.html"));
-    if (ICH === null) ICH = neu; else if (ICH !== neu) $("neuV").hidden = false;
+    if (ICH === null) ICH = neu; else if (ICH !== neu) appNeu();
     if (!laeuft) { baueBuecher(); if (BUCH && !MAN.buecher[BUCH] && !cdVon(BUCH)) { BUCH = null; if (!$("s3").hidden) zeige("s2"); } }
-  } catch(e) { $("netz").classList.add("aus"); $("netzTxt").textContent = "Actualisation impossible"; }
-  $("neuLaden").disabled = false;
+    ordnerFuellen();
+  } catch(e) { LIVE = false; if (!laeuft && STAND) { manBauen(); baueBuecher(); } $("netz").classList.add("aus"); $("netzTxt").textContent = "Hors ligne, impression possible"; }
+  finally { aktLaeuft = false; $("neuLaden").disabled = false; ordnerZeigen(); }
+}
+/* Neue App-Version: von selbst neu starten, wenn gerade niemand druckt; sonst Hinweis */
+function appNeu(){
+  const ruhe = !laeuft && !$("s2").hidden && !document.querySelector("dialog[open]") && !RAHMEN.some(r => Date.now() - r.zeit < 2700000);
+  if (ruhe) { sicherNeu = true; location.reload(); } else $("neuV").hidden = false;
 }
 setInterval(() => aktualisieren(), 300000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - letzteAkt > 60000) aktualisieren(); });
@@ -256,8 +353,8 @@ $("los").onclick = async () => {
     if (!MAN) await katalogLaden();
     const pruef = await holen("check.bin");
     CODE = $("code").value.trim().toUpperCase();
-    try { const k = await schluessel(CODE); if (new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv: pruef.slice(0,12) }, k, pruef.slice(12))) !== "PULS-OK") throw 0; KEY = k; }
-    catch(e) { throw new Error("Code incorrect."); }
+    const k = await schluessel(CODE); if (!await codePasst(k, pruef)) throw new Error("Code incorrect.");
+    KEY = k; await zugangMerken().catch(() => {});
     $("code").value = ""; baueBuecher(); netz(); zeige("s2"); aktualisieren();
   } catch(e) { KEY = null; $("f1").textContent = e.message; }
   $("los").disabled = false; $("los").textContent = "Ouvrir";
@@ -274,11 +371,11 @@ function baueBuecher(){
   $("buecher").innerHTML = MAN.reihen.filter(r => !SERIE || r.id === SERIE).map(r => {
     const ids = r.ids.filter(id => !suche || (MAN.buecher[id] || MAN.cds[id]).name.toLowerCase().includes(suche)); if (!ids.length) return "";
     return `<div class="serie"><h2>${esc(r.name)}</h2><div class="regal">` + ids.map(id => { const b = MAN.buecher[id], c = MAN.cds[id];
-      return b ? `<button class="buch" data-id="${id}"><div class="bild"><img src="buecher/${id}/cover.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(b.name)}</b><small>${b.seiten} pages</small></button>`
+      return b ? `<button class="buch" data-id="${id}"><div class="bild"><img src="buecher/${id}/cover.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>${esc(b.name)}</b><small>${b.seiten} pages<span class="da" title="Enregistré sur cet ordinateur">${imOrdner(id) ? " ✓" : ""}</span></small></button>`
         : `<button class="buch cd ${c.pisten ? "" : "aus"}" data-id="${id}" ${c.pisten ? "" : 'aria-disabled="true"'}><div class="bild"><svg class="ic dreh"><use href="#i-cd"/></svg></div><b>${esc(c.name)}</b><small>${c.pisten ? c.pisten + " pistes audio" : "Audio pas encore disponible"}</small></button>`; }).join("") + "</div></div>";
   }).join("") || '<p class="leer">Aucun livre trouvé.</p>';
   document.querySelectorAll(".buch").forEach(d => d.onclick = () => { if (!d.classList.contains("aus")) waehlen(d.dataset.id); });
-  zeichneVerlauf();
+  zeichneVerlauf(); ordnerZeigen();
 }
 function waehlen(id, teil){
   if (laeuft) return;
@@ -295,7 +392,7 @@ function waehlen(id, teil){
 async function vorladen(){
   const id = BUCH, t = $("bereit"); if (cdVon(id)) { t.textContent = ""; return; }
   t.textContent = "Le livre se charge en arrière-plan…";
-  try { await pdfHolen(id, p => { if (BUCH === id && !laeuft) t.textContent = `Le livre se charge en arrière-plan : ${Math.round(p * 100)} %`; }); if (BUCH === id) t.textContent = "Livre prêt à imprimer."; }
+  try { await pdfOderOrdner(id, p => { if (BUCH === id && !laeuft) t.textContent = `Le livre se charge en arrière-plan : ${Math.round(p * 100)} %`; }); if (BUCH === id) t.textContent = "Livre prêt à imprimer."; }
   catch(e) { if (BUCH === id) t.textContent = "Chargement interrompu. Il reprendra à l'impression."; }
 }
 const zahlVon = f => /^\d+$/.test($(f).value.trim()) ? parseInt($(f).value, 10) : 0;
@@ -313,14 +410,14 @@ function rechnen(){
 }
 $("ganz").onchange = $("ndAn").onchange = ndZeigen;
 ["anzahl","ndVon","ndBis"].forEach(f => $(f).addEventListener("input", rechnen)); $("anzahl").addEventListener("focus", () => $("anzahl").select());
-document.querySelectorAll(".menge button").forEach(b => b.onclick = () => { $("anzahl").value = Math.max(1, Math.min(2000, (zahlVon("anzahl") || 1) + +b.dataset.m)); rechnen(); });
+document.querySelectorAll(".menge button").forEach(b => b.onclick = () => { $("anzahl").value = Math.max(1, (zahlVon("anzahl") || 1) + +b.dataset.m); rechnen(); });
 /* Vorschau: kleine Bilder der ersten und letzten Seite, damit der Drucker die richtige Seite findet */
 const TEILE = {};   // Cache: "buch/teil" -> Promise<Array<Blob>>
 function teilHolen(buch, t){
-  const k = buch + "/" + t;
+  const k = buch + "/" + t + "/" + MAN.buecher[buch].v;
   if (!TEILE[k]) TEILE[k] = (async () => {
     const b = MAN.buecher[buch];
-    const paket = new Uint8Array(await entschluesseln(`${b.ort}teil${String(t).padStart(2,"0")}.bin`, await buchSchluessel(buch)));
+    const paket = new Uint8Array(await entschluesseln(teilUrl(b, t), await buchSchluessel(buch)));
     const dv = new DataView(paket.buffer), out = [];
     for (let pos = 0; pos < paket.length; ) { const len = dv.getUint32(pos); pos += 4; out.push(new Blob([paket.slice(pos, pos + len)], { type:"image/jpeg" })); pos += len; }
     return out;
@@ -349,7 +446,7 @@ async function vorschau(feld){
     if (id !== vsLauf[feld]) return;
     g.drawImage(bmp, 0, 0, cv.width, cv.height);
     txt.textContent = `Page ${nr} sur ${n}`;
-  } catch(e) { if (id === vsLauf[feld]) txt.textContent = "Aperçu impossible (Internet ?)"; }
+  } catch(e) { if (id === vsLauf[feld]) txt.textContent = "Aperçu pas encore enregistré"; }
 }
 let vsTimer = {};
 ["ndVon","ndBis","vsSeite"].forEach(f => $(f).addEventListener("input", () => { clearTimeout(vsTimer[f]); vsTimer[f] = setTimeout(() => vorschau(f), 350); }));
@@ -363,21 +460,39 @@ document.querySelectorAll(".vs button").forEach(btn => btn.onclick = () => {
 
 
 /* ---------- Zähler in der Google-Tabelle ----------
-   rid = Nummer dieses Auftrags. Kommt die Antwort wegen Internet nicht an, benutzt der nächste Versuch dieselbe Nummer:
-   das Google-Skript (ab Version 10) zählt sie nur einmal. */
-let OFFEN = null;
+   Jeder Druck kommt zuerst in die Druckliste auf diesem Computer und wird dann an Google geschickt.
+   Ohne Internet wird trotzdem gedruckt; die Liste wird später von selbst nachgetragen (mit der richtigen Uhrzeit).
+   rid = Nummer dieses Auftrags: das Google-Skript (ab Version 12) zählt sie immer nur einmal. */
+async function senden(x, ms){
+  const stopp = new AbortController(); UHR(ms, () => stopp.abort());
+  const t = await (await fetch(GOOGLE_TABELLE + "?" + new URLSearchParams({ ...x.felder, code: CODE, rid: x.rid, zeit: x.zeit, ...(x.spaet ? { spaet: 1 } : {}) }), { signal: stopp.signal })).text();
+  return JSON.parse(t);   // keine lesbare Antwort = wie kein Internet
+}
+const GESPERRT = "Impression bloquée par Valoris.";
 async function melden(felder){
-  const kennung = JSON.stringify(felder);
-  if (!OFFEN || OFFEN.kennung !== kennung) OFFEN = { kennung, rid: crypto.randomUUID() };
-  const stopp = new AbortController(), uhr = setTimeout(() => stopp.abort(), 60000);
-  let t;
-  try { t = await (await fetch(GOOGLE_TABELLE + "?" + new URLSearchParams({ ...felder, code: CODE, rid: OFFEN.rid }), { signal: stopp.signal })).text(); }
-  catch(e) { throw new Error("Le tableau de comptage ne répond pas. Rien n'a été imprimé. Vérifiez Internet et réessayez avec les mêmes données."); }
-  finally { clearTimeout(uhr); }
-  let j; try { j = JSON.parse(t); } catch(e) { throw new Error("Réponse inattendue du tableau de comptage. Rien n'a été imprimé. Réessayez dans une minute."); }
-  OFFEN = null;
+  const x = { rid: crypto.randomUUID(), zeit: Date.now(), felder }; let j = null;
+  await dbTun("drucke", "readwrite", s => s.put(x));
+  if (navigator.onLine) try { j = await senden(x, 20000); } catch(e) {}
+  if (!j || (!j.ok && /^Error|Exception|lock|verrou/i.test(j.fehler || ""))) {   // Google nicht erreichbar -> später nachtragen
+    if (await wert("gesperrt").catch(() => 0)) { await dbTun("drucke", "readwrite", s => s.delete(x.rid)); throw new Error(GESPERRT); }
+    x.spaet = 1; await dbTun("drucke", "readwrite", s => s.put(x)); wartendZeigen(); return { ok:true, spaeter:true };
+  }
+  await dbTun("drucke", "readwrite", s => s.delete(x.rid));
+  await merkWert("gesperrt", j.fehler === GESPERRT ? 1 : 0).catch(() => {});
   if (!j.ok) throw new Error(j.fehler || "Impression refusée.");
-  return j;
+  UHR(3000, druckeNachtragen); return j;
+}
+async function wartendZeigen(){ const n = (await dbTun("drucke", "readonly", s => s.getAll())).filter(x => x.spaet).length; WARTEND = n; $("wartend").hidden = !n; $("wartend").textContent = n > 1 ? `${n} impressions seront enregistrées dès qu'il y a Internet.` : "1 impression sera enregistrée dès qu'il y a Internet."; }
+let WARTEND = 0, NACHTRAG = false;
+async function druckeNachtragen(){
+  if (NACHTRAG || !CODE) return; NACHTRAG = true;
+  try {
+    const liste = (await dbTun("drucke", "readonly", s => s.getAll())).filter(x => x.spaet || Date.now() - x.zeit > 120000).sort((a, b) => a.zeit - b.zeit);
+    if (navigator.onLine) for (const x of liste) { x.spaet = 1; const j = await senden(x, 60000); if (!j.ok) { if (!x.fehler) { x.fehler = j.fehler; await dbTun("drucke", "readwrite", s => s.put(x)); } continue; }
+      await dbTun("drucke", "readwrite", s => s.delete(x.rid)); }
+    if (navigator.onLine) { const j = await senden({ rid:"", zeit: 0, felder:{ aktion:"druck_status" } }, 20000); if (j.ok) await merkWert("gesperrt", j.erlaubt ? 0 : 1); }
+  } catch(e) {}
+  NACHTRAG = false; wartendZeigen().catch(() => {});
 }
 const reservieren = (buch, anzahl, kunde) => { const cd = cdVon(buch); return melden({ aktion:"druck", buch, name: (MAN.buecher[buch] || cd).name, anzahl, kunde, art: cd ? "cd" : "buch", seiten: cd ? 0 : MAN.buecher[buch].seiten }); };
 const nachdruckMelden = (buch, sv, sb, kunde, kopien) => melden({ aktion:"nachdruck", buch, name: MAN.buecher[buch].name, s_von:sv, s_bis:sb, seiten: MAN.buecher[buch].seiten, kunde, kopien });
@@ -385,7 +500,7 @@ const nachdruckMelden = (buch, sv, sb, kunde, kopien) => melden({ aktion:"nachdr
 /* ===== Echtes PDF (300 dpi, Text scharf) – das ganze Buch in EINEM Druckauftrag ===== */
 let PDF = { id: null, lauf: null };   // nur das zuletzt benutzte Buch im Speicher
 function pdfHolen(buch, melder){
-  const b = MAN.buecher[buch], v = b.pdf ? (b.pdf.v || "") + b.pdf.bytes : "";
+  const b = MAN.buecher[buch], v = b.v;
   if (PDF.id === buch && PDF.v === v) { if (melder) PDF.melder = melder; return PDF.lauf; }
   const P = PDF = { id: buch, v, melder };
   P.lauf = (async () => {
@@ -393,7 +508,7 @@ function pdfHolen(buch, melder){
     if (!b.pdf) return pdfAusBildern(buch, p => P.melder && P.melder(p));
     const teile = []; let fertig = 0, naechster = 0;
     const arbeiter = async () => { while (naechster < b.pdf.teile && PDF === P) { const t = naechster++;
-      teile[t] = new Uint8Array(await entschluesseln(`${b.ort}pdf${String(t + 1).padStart(2,"0")}.bin` + (b.pdf.v ? "?v=" + b.pdf.v : ""), key)); fertig++; if (P.melder) P.melder(fertig / b.pdf.teile); } };
+      teile[t] = new Uint8Array(await entschluesseln(pdfUrl(b, t + 1), key)); fertig++; if (P.melder) P.melder(fertig / b.pdf.teile); } };
     await Promise.all([arbeiter(), arbeiter(), arbeiter(), arbeiter()]);   // 4 Stücke gleichzeitig
     if (PDF !== P) throw new Error("Chargement remplacé.");
     const alles = new Uint8Array(b.pdf.bytes); let pos = 0;
@@ -402,6 +517,11 @@ function pdfHolen(buch, melder){
     return alles;
   })().catch(e => { if (PDF === P) PDF = { id: null, lauf: null }; throw e; });
   return P.lauf;
+}
+/* Neue Version noch nicht da und Internet weg? Dann die vollständige Version aus dem Ordner nehmen */
+async function pdfOderOrdner(buch, melder){
+  try { return await pdfHolen(buch, melder); }
+  catch(e) { const f = FERTIG[buch]; if (!f || version(f) === MAN.buecher[buch].v) throw e; MAN.buecher[buch] = buchAus(buch, f); if (BUCH === buch) $("tInfo").textContent = f.seiten + " pages, A4"; return pdfHolen(buch, melder); }
 }
 /* Buch ohne Druck-PDF (ältere Dateien): aus den Seitenbildern ein PDF bauen – auch EIN Druckauftrag */
 async function pdfAusBildern(buch, melder){
@@ -413,7 +533,7 @@ async function pdfAusBildern(buch, melder){
     }
     melder(t / b.teile);
   }
-  if (d.getPageCount() !== b.seiten) throw new Error("Livre incomplet. Vérifiez Internet et réessayez.");
+  if (d.getPageCount() !== b.seiten) throw new Error("Livre incomplet. Rien n'a été compté. Réessayez.");
   return d.save();
 }
 let PDFLIB = null;
@@ -459,8 +579,8 @@ function pdfDrucken(bytes){
     let fertig = false;
     const los = () => { if (fertig) return; fertig = true;
       try { fr.contentWindow.focus(); fr.contentWindow.print(); gesendetBis = Date.now() + 120000; ok(); } catch(e) { nein(new Error("L'impression n'a pas démarré.")); } };
-    fr.onload = () => setTimeout(los, 1200);
-    setTimeout(los, 20000);   // falls "onload" ausbleibt
+    fr.onload = () => UHR(1200, los);
+    UHR(20000, los);   // falls "onload" ausbleibt
     fr.src = url; document.body.appendChild(fr);
   });
 }
@@ -469,7 +589,8 @@ function pdfDrucken(bytes){
 async function pdfAuftraege(buch, von, bis, kopien, txt, zaehlen){
   const b = MAN.buecher[buch], laden = p => fortschritt(0.05 + 0.55 * p, `Chargement du livre : ${Math.round(p * 100)} %`);
   fortschritt(0.05, "Préparation du livre…");
-  const bytes = await pdfHolen(buch, laden), je = Math.max(1, Math.floor(1000 / (bis - von + 1)));
+  const bytes = await pdfOderOrdner(buch, laden); if (MAN.buecher[buch].v !== b.v) throw new Error("Ce livre vient de changer de version. Rien n'a été compté. Vérifiez puis cliquez encore une fois sur « Imprimer ».");
+  const je = Math.max(1, Math.floor(1000 / (bis - von + 1)));
   let druck = null, fuer = 0;
   for (let k = 0; k < kopien; k += je) {
     const anz = Math.min(je, kopien - k);
@@ -480,7 +601,7 @@ async function pdfAuftraege(buch, von, bis, kopien, txt, zaehlen){
     await pdfDrucken(druck);
     if (k + anz < kopien) {   // dem Drucker Zeit geben (0,25 s pro Seite), damit sich nichts staut – der Druck selbst läuft ohne Pause
       const ende = Date.now() + Math.max(12000, anz * (bis - von + 1) * PAUSE_MS);
-      while (Date.now() < ende) { fortschritt(0.9 + 0.1 * (k + anz) / kopien, `${k + anz} sur ${kopien} exemplaires envoyés. La suite part automatiquement dans ${Math.ceil((ende - Date.now()) / 1000)} s. Laissez la fenêtre ouverte.`); await warte(1000); }
+      while (Date.now() < ende) { fortschritt(0.9 + 0.1 * (k + anz) / kopien, `${k + anz} sur ${kopien} exemplaires envoyés. La suite part automatiquement dans ${Math.ceil((ende - Date.now()) / 1000)} s. Vous pouvez réduire la fenêtre, mais ne la fermez pas.`); await warte(1000); }
     }
   }
 }
@@ -520,6 +641,7 @@ function zeichneVerlauf(){
 
 function fortschritt(p, txt){ $("fortschritt").hidden = false; $("balken").style.width = Math.round(p * 100) + "%"; $("status").textContent = txt; }
 const nr4 = n => String(n).padStart(4, "0");
+const nummer = r => r.spaeter ? " (hors ligne)" : r.probe ? " (essai, non compté)" : ` (n° ${nr4(r.von)}${r.bis > r.von ? " à " + nr4(r.bis) : ""})`;
 
 /* ---------- Drucken ---------- */
 $("drucken").onclick = async () => {
@@ -534,9 +656,8 @@ $("drucken").onclick = async () => {
     if (sv < 1 || sb > b.seiten) { f.textContent = `Les pages vont de 1 à ${b.seiten}.`; return; }
     $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); rechnen();
   }
-  if (anzahl < 1 || anzahl > 2000) { f.textContent = "Le nombre doit être entre 1 et 2000."; return; }
+  if (anzahl < 1) { f.textContent = "Indiquez le nombre d'exemplaires."; return; }
   if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; $("kunde").focus(); return; }
-  if (!navigator.onLine) { f.textContent = "Pas d'Internet. Rien n'a été imprimé ni compté."; return; }
   laeuft = true; $("drucken").disabled = $("zurueck").disabled = true;
   let wach = null, gezaehlt = false;
   try {
@@ -550,11 +671,11 @@ $("drucken").onclick = async () => {
     let res;
     await pdfAuftraege(buch, sv, sb, anzahl, `${anzahl} × ${s} pages`, async () => {
       res = teil ? await nachdruckMelden(buch, sv, sb, kunde, anzahl) : await reservieren(buch, anzahl, kunde); gezaehlt = true;
-      merken({ buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + (res.probe ? " (essai, non compté)" : ` (n° ${nr4(res.von)}${res.bis > res.von ? " à " + nr4(res.bis) : ""})`) });
+      merken({ buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + nummer(res) });
     });
     fortschritt(1, ""); $("bereit").textContent = "";
     $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ` + (teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb} de ${esc(b.name)}. Aucun nouvel exemplaire compté.`
-      : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""} de ${esc(b.name)}${res.probe ? " (essai, non compté)" : ` (n° ${nr4(res.von)}${res.bis > res.von ? " à " + nr4(res.bis) : ""})`}, livre complet de ${b.seiten} pages.`) + `</span><br>Laissez cette fenêtre ouverte jusqu'à la dernière page.`;
+      : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""} de ${esc(b.name)}${nummer(res)}, livre complet de ${b.seiten} pages.`) + `</span><br>Vous pouvez réduire cette fenêtre et continuer à travailler. Ne la fermez pas avant la dernière page.`;
   } catch(e) {
     f.textContent = (e.message || "Erreur.") + (gezaehlt ? " L'exemplaire est déjà compté : utilisez « Quelques pages » pour imprimer sans le compter à nouveau." : ""); $("fortschritt").hidden = true;
   } finally { laeuft = false; $("drucken").disabled = $("zurueck").disabled = false; if (wach) setTimeout(() => wach.release().catch(() => {}), 600000); }
@@ -565,8 +686,8 @@ async function cdMachen(id, anzahl, kunde){
   const c = cdVon(id); if (!c.pisten) throw new Error("L'audio de ce CD n'est pas encore disponible.");
   const dateien = []; let n = 0;
   for (const bid of c.quellen) {
-    const b = MAN.buecher[bid], key = await buchSchluessel(bid), ort = (b.audio_ort || "buecher/" + bid + "/audio/").replace(/\/?$/, "/");
-    for (const a of b.audio_dateien) { dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(ort + a.datei, key)) }); n++; fortschritt(n / c.pisten * 0.9, `Préparation du CD : piste ${n} sur ${c.pisten}`); }
+    const b = MAN.buecher[bid], key = await buchSchluessel(bid);
+    for (const a of b.audio_dateien) { dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(tonUrl(b, a), key)) }); n++; fortschritt(n / c.pisten * 0.9, `Préparation du CD : piste ${n} sur ${c.pisten}`); }
   }
   const zip = zipMachen(dateien), nom = c.name.replace(/–/g, "-").replace(/[^A-Za-z0-9À-ÿ\- ]+/g, "").trim().replace(/\s+/g, "_") + ".zip";
   fortschritt(0.95, "Enregistrement dans le tableau…");
