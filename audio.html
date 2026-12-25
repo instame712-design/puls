@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puls Audio</title><meta name="robots" content="noindex">
+<link rel="icon" href="icons/puls.ico"><link rel="apple-touch-icon" href="icons/puls-icon.png">
+<style>
+:root{--navy:#0b1a3a;--blau:#0a3cf0;--grau:#5b6b8f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:var(--navy);background:#f4f7ff}
+main{max-width:640px;margin:0 auto;padding:14px 16px 150px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+header img{height:30px}
+button{font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+#sprachen{display:flex;gap:4px}#sprachen button{min-width:42px;min-height:38px;border:1px solid #d6def3;background:#fff;color:var(--navy);border-radius:19px;font-size:14px}
+#sprachen .an{background:var(--blau);color:#fff}
+.buch{display:flex;gap:16px;align-items:center;margin-bottom:16px}.buch img{width:92px;border-radius:6px;box-shadow:0 6px 18px rgba(11,26,58,.22)}
+h1{font-size:25px;line-height:1.15;margin:0 0 4px}p{margin:0 0 6px;color:var(--grau)}
+.alle{width:100%;background:var(--blau);color:#fff;border:0;border-radius:14px;padding:15px;margin-bottom:6px}.alle:disabled{opacity:.6}
+ol{list-style:none;margin:16px 0;padding:0;background:#fff;border-radius:16px;overflow:hidden}
+li{display:flex;align-items:center;border-bottom:1px solid #e6ecfa}li:last-child{border:0}
+li .sp{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:start;background:none;border:0;padding:12px 14px;min-height:58px;color:var(--navy)}
+li .sp span{overflow-wrap:anywhere}li i{flex:none;width:36px;height:36px;border-radius:50%;background:#e8eeff;color:var(--blau);display:grid;place-items:center;font-style:normal;font-size:14px}
+li.an{background:#eef3ff}li.an i{background:var(--blau);color:#fff}
+li .ab{flex:none;width:54px;min-height:58px;border:0;background:none;color:var(--grau);font-size:20px}
+#spieler{position:fixed;inset:auto 0 0;background:var(--navy);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+#spieler div{max-width:640px;margin:0 auto}#spieler b{display:block;margin-bottom:8px;overflow-wrap:anywhere}#spieler audio{width:100%;height:42px}
+form{background:#fff;border-radius:16px;padding:20px}form label{font-weight:700;display:block;margin-bottom:6px}
+form input{width:100%;font:700 22px/1.2 inherit;letter-spacing:3px;text-transform:uppercase;padding:12px;border:2px solid #d6def3;border-radius:12px;margin-bottom:12px;direction:ltr}
+form select{width:100%;font-size:17px;padding:12px;border:2px solid #d6def3;border-radius:12px;margin-bottom:12px;background:#fff;color:var(--navy)}
+#meldung{color:#b01c33;font-weight:700;min-height:24px;margin-top:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img src="logo.png" alt="Valoris"></a><div id="sprachen"></div></header>
+<form id="eingabe" hidden><h1 id="fTitel"></h1><p id="fText"></p><label for="buch" id="lBuch"></label><select id="buch"></select><label for="code" id="lCode"></label><input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" required><button class="alle" id="fLos"></button></form>
+<section id="hoeren" hidden><div class="buch"><img id="cover" alt=""><div><h1 id="titel"></h1><p id="anzahl"></p></div></div>
+<button class="alle" id="alle" type="button"></button><p id="zipText"></p><ol id="liste"></ol></section>
+<div id="meldung" role="status"></div>
+</main>
+<div id="spieler"><div><b id="jetzt"></b><audio id="ton" controls></audio></div></div>
+<script>
+/* Adresse im QR-Code: audio.html#<buch>.<code>  oder  audio.html#<buch>.<code>.<nummer>
+   Der Code steht nach dem #, er wird nie an einen Server geschickt. Er öffnet nur die Audios, nicht das Buch. */
+const $ = id => document.getElementById(id);
+const T = {
+  de:{ aufn:"{n} Aufnahmen · kostenlos zu Ihrem Buch", alle:"⬇ Alle herunterladen (ZIP, {mb} MB)", zip:"ZIP-Datei für den Computer. Auf dem Handy können Sie direkt hören.", lade:"Aufnahme {a} von {b} …", fTitel:"Audio zu Ihrem Buch", fText:"Scannen Sie den QR-Code im Buch, oder geben Sie den Code ein, der darunter steht.", buch:"Buch", code:"Code aus dem Buch", los:"Audio öffnen", falsch:"Dieser Code passt nicht zu diesem Buch.", netz:"Die Aufnahme lädt nicht. Bitte prüfen Sie das Internet und versuchen Sie es noch einmal.", bald:"Die Audios zu diesem Buch kommen bald.", ab:"Herunterladen" },
+  fr:{ aufn:"{n} pistes · gratuites avec votre livre", alle:"⬇ Tout télécharger (ZIP, {mb} Mo)", zip:"Fichier ZIP pour l’ordinateur. Sur le téléphone, vous pouvez écouter directement.", lade:"Piste {a} sur {b} …", fTitel:"L’audio de votre livre", fText:"Scannez le code QR du livre ou entrez le code écrit en dessous.", buch:"Livre", code:"Code du livre", los:"Ouvrir l’audio", falsch:"Ce code ne correspond pas à ce livre.", netz:"La piste ne se charge pas. Vérifiez Internet et réessayez.", bald:"L’audio de ce livre arrive bientôt.", ab:"Télécharger" },
+  ar:{ aufn:"{n} تسجيلًا · مجانًا مع كتابك", alle:"⬇ تنزيل الكل (ZIP، {mb} ميغابايت)", zip:"ملف ZIP للحاسوب. على الهاتف يمكنك الاستماع مباشرة.", lade:"التسجيل {a} من {b} …", fTitel:"تسجيلات كتابك", fText:"امسح رمز QR الموجود في الكتاب أو أدخل الرمز المكتوب تحته.", buch:"الكتاب", code:"الرمز من الكتاب", los:"فتح التسجيلات", falsch:"هذا الرمز لا يناسب هذا الكتاب.", netz:"تعذّر تحميل التسجيل. تحقق من الإنترنت وحاول مرة أخرى.", bald:"تسجيلات هذا الكتاب ستتوفر قريبًا.", ab:"تنزيل" },
+  en:{ aufn:"{n} tracks · free with your book", alle:"⬇ Download all (ZIP, {mb} MB)", zip:"ZIP file for computers. On a phone you can listen directly.", lade:"Track {a} of {b} …", fTitel:"Audio for your book", fText:"Scan the QR code in the book, or enter the code printed below it.", buch:"Book", code:"Code from the book", los:"Open audio", falsch:"This code does not match this book.", netz:"The track does not load. Please check your internet and try again.", bald:"The audio for this book is coming soon.", ab:"Download" } };
+let L = "de", INFO = null, ID = "", KEY = null, NR = -1, URLS = {}, MELD = "";
+const t = (k, w = {}) => T[L][k].replace(/\{(\w+)\}/g, (_, x) => w[x]);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const auf = async (key, x) => new Uint8Array(await crypto.subtle.decrypt({ name:"AES-GCM", iv: x.slice(0, 12) }, key, x.slice(12)));
+const alsKey = d => crypto.subtle.importKey("raw", d, "AES-GCM", false, ["decrypt"]);
+const melde = k => { MELD = k; $("meldung").textContent = k ? t(k) : ""; };
+const nameVon = i => INFO.audio_dateien[i].titel || INFO.audio_dateien[i].name.replace(/\.mp3$/i, "").replace(/_/g, " ");
+function sprache(l){
+  L = T[l] ? l : "de"; try { localStorage.setItem("puls_lang", L); } catch(e) {}
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  $("sprachen").replaceChildren(...["de","fr","ar","en"].map(x => { const b = document.createElement("button"); b.type = "button"; b.textContent = x === "ar" ? "ع" : x.toUpperCase(); b.className = x === L ? "an" : ""; b.onclick = () => sprache(x); return b; }));
+  $("fTitel").textContent = t("fTitel"); $("fText").textContent = t("fText"); $("lBuch").textContent = t("buch"); $("lCode").textContent = t("code"); $("fLos").textContent = t("los");
+  if (KEY) zeigen(); melde(MELD);
+}
+async function oeffnen(id, code){
+  KEY = null; melde("");
+  if (!/^[a-z0-9_]+$/.test(id)) throw "falsch";
+  const r = await fetch("buecher/" + id + "/info.json", { cache:"no-cache" }).catch(() => { throw "netz"; }); if (!r.ok) throw "falsch";
+  const info = await r.json(); if (!info.audio_qr) throw "bald";
+  const q = info.audio_qr, roh = await crypto.subtle.importKey("raw", new TextEncoder().encode(code.toUpperCase().replace(/[^A-Z0-9]/g, "")), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name:"PBKDF2", hash:"SHA-256", salt: Uint8Array.from(q.salt.match(/../g), x => parseInt(x, 16)), iterations: q.iter }, roh, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+  try { KEY = await alsKey(await auf(k, b64(q.key))); } catch(e) { throw "falsch"; }
+  Object.values(URLS).forEach(u => URL.revokeObjectURL(u)); URLS = {}; NR = -1; INFO = info; ID = id;
+  $("eingabe").hidden = true; $("hoeren").hidden = false; zeigen();
+}
+function zeigen(){
+  const a = INFO.audio_dateien, mb = Math.ceil(a.reduce((s, x) => s + x.mb, 0));
+  $("cover").src = "buecher/" + ID + "/cover.jpg"; $("titel").textContent = INFO.name[L] || INFO.name.de; $("anzahl").textContent = t("aufn", { n: a.length });
+  if (!$("alle").disabled) $("alle").textContent = t("alle", { mb }); $("zipText").textContent = t("zip");
+  $("liste").replaceChildren(...a.map((x, i) => {
+    const li = document.createElement("li"), sp = document.createElement("button"), k = document.createElement("i"), s = document.createElement("span"), ab = document.createElement("button");
+    li.className = i === NR ? "an" : ""; sp.type = ab.type = "button"; sp.className = "sp"; ab.className = "ab"; k.textContent = "▶"; s.textContent = nameVon(i); sp.append(k, s);
+    ab.textContent = "⬇"; ab.setAttribute("aria-label", t("ab") + ": " + nameVon(i)); sp.onclick = () => spiele(i, true); ab.onclick = () => einzeln(i); li.append(sp, ab); return li; }));
+}
+async function holen(i){
+  const ort = (INFO.audio_ort || "buecher/" + ID + "/audio/").replace(/\/?$/, "/");
+  try { const r = await fetch(ort + INFO.audio_dateien[i].datei); if (!r.ok) throw 0; return await auf(KEY, new Uint8Array(await r.arrayBuffer())); } catch(e) { throw "netz"; }
+}
+const adresse = async i => URLS[i] || (URLS[i] = URL.createObjectURL(new Blob([await holen(i)], { type:"audio/mpeg" })));
+async function spiele(i, start){
+  NR = i; zeigen(); melde(""); $("spieler").style.display = "block"; $("jetzt").textContent = nameVon(i) + " …";
+  try { const u = await adresse(i); if (NR !== i) return; $("ton").src = u; $("jetzt").textContent = nameVon(i); if (start) await $("ton").play().catch(() => {}); } catch(e) { melde("netz"); }   /* spielt das Handy nicht von selbst, tippt man auf ▶ */
+}
+$("ton").onended = () => { if (NR + 1 < INFO.audio_dateien.length) spiele(NR + 1, true); };
+function speichern(u, name){ const a = document.createElement("a"); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); }
+async function einzeln(i){ melde(""); try { speichern(await adresse(i), INFO.audio_dateien[i].name); } catch(e) { melde("netz"); } }
+$("alle").onclick = async () => {
+  const b = $("alle"), a = INFO.audio_dateien, dateien = []; b.disabled = true; melde("");
+  try { for (let i = 0; i < a.length; i++) { b.textContent = t("lade", { a: i + 1, b: a.length }); dateien.push({ name: a[i].name, daten: await holen(i) }); }
+    const u = URL.createObjectURL(zipMachen(dateien)); speichern(u, "Puls_Audio_" + ID + ".zip"); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  } catch(e) { melde("netz"); }
+  b.disabled = false; zeigen();
+};
+$("eingabe").onsubmit = async e => { e.preventDefault(); $("fLos").disabled = true; try { await oeffnen($("buch").value, $("code").value); } catch(x) { melde(T.de[x] ? x : "netz"); } $("fLos").disabled = false; };
+async function start(){
+  const [id, code, nr] = decodeURIComponent(location.hash.slice(1)).split("."); $("ton").pause(); $("spieler").style.display = "none";
+  if (id && code) { try { await oeffnen(id, code); if (INFO.audio_dateien[nr - 1]) { await spiele(nr - 1, false); $("liste").children[nr - 1].scrollIntoView({ block:"center" }); } return; } catch(x) { melde(T.de[x] ? x : "netz"); } }
+  $("hoeren").hidden = true; $("eingabe").hidden = false;
+  try { const K = await (await fetch("katalog.json", { cache:"no-cache" })).json(), I = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.json()).catch(() => null)));
+    $("buch").replaceChildren(...K.produkte.map((p, i) => [p.id, I[i]]).filter(([, b]) => b && b.audio_qr).map(([x, b]) => { const o = document.createElement("option"); o.value = x; o.textContent = b.name[L] || b.name.de; o.selected = x === id; return o; }));
+    if (!$("buch").options.length) { $("eingabe").hidden = true; melde("bald"); } } catch(e) { melde("netz"); }
+}
+addEventListener("hashchange", start);
+{ let l = null; try { l = localStorage.getItem("puls_lang"); } catch(e) {} sprache(l || (navigator.language || "de").slice(0, 2)); start(); }
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d){ let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipMachen(dateien){
+  const teile = [], zentral = []; let pos = 0;
+  dateien.forEach(f => {
+    const name = new TextEncoder().encode(f.name), crc = crc32(f.daten), n = f.daten.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true);
+    h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true);
+    teile.push(new Uint8Array(h.buffer), name, f.daten);
+    const z = new DataView(new ArrayBuffer(46));
+    z.setUint32(0, 0x02014b50, true); z.setUint16(4, 20, true); z.setUint16(6, 20, true); z.setUint16(8, 0x0800, true); z.setUint32(16, crc, true);
+    z.setUint32(20, n, true); z.setUint32(24, n, true); z.setUint16(28, name.length, true); z.setUint32(42, pos, true);
+    zentral.push(new Uint8Array(z.buffer), name); pos += 30 + name.length + n;
+  });
+  const groesse = zentral.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, dateien.length, true); e.setUint16(10, dateien.length, true); e.setUint32(12, groesse, true); e.setUint32(16, pos, true);
+  return new Blob([...teile, ...zentral, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+</script></body></html>

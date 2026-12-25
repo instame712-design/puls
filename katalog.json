@@ -768,5 +768,75 @@
       "de": "",
       "ar": ""
     }
-  }
+  },
+  "seiten": [
+    {
+      "id": "pflege",
+      "serien": [
+        "pflege",
+        "azubi",
+        "integration"
+      ],
+      "name": {
+        "de": "Pflege & Integration",
+        "fr": "Soins & intégration",
+        "ar": "التمريض والاندماج",
+        "en": "Nursing & integration"
+      }
+    },
+    {
+      "id": "fach1",
+      "serien": [
+        "physio",
+        "biotech"
+      ],
+      "name": {
+        "de": "Physio & Biotech",
+        "fr": "Kiné & biotech",
+        "ar": "العلاج الطبيعي والتكنولوجيا الحيوية",
+        "en": "Physio & biotech"
+      }
+    },
+    {
+      "id": "fach2",
+      "serien": [
+        "medizin",
+        "ata",
+        "ota",
+        "natur"
+      ],
+      "name": {
+        "de": "Medizin, OP & Biologie",
+        "fr": "Médecine, bloc & biologie",
+        "ar": "الطب وغرفة العمليات وعلم الأحياء",
+        "en": "Medicine, theatre & biology"
+      }
+    },
+    {
+      "id": "pruef1",
+      "serien": [
+        "goethe",
+        "oesd"
+      ],
+      "name": {
+        "de": "Goethe & ÖSD",
+        "fr": "Goethe & ÖSD",
+        "ar": "Goethe و ÖSD",
+        "en": "Goethe & ÖSD"
+      }
+    },
+    {
+      "id": "pruef2",
+      "serien": [
+        "telc",
+        "ecl"
+      ],
+      "name": {
+        "de": "telc & ECL",
+        "fr": "telc & ECL",
+        "ar": "telc و ECL",
+        "en": "telc & ECL"
+      }
+    }
+  ]
 }

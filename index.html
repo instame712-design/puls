@@ -57,6 +57,29 @@ h2 { font-size: 30px; margin: 0 0 8px; }
 .vorteil { background: var(--hell); border-radius: 14px; padding: 18px; }
 .vorteil b { display:block; font-size: 17px; margin-bottom: 4px; }
 .regionbox { background:#fff8e8; border:1px solid #f3d9a4; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; font-weight:600; }
+.serienleiste { position:sticky; top:var(--kopf,50px); z-index:8; display:flex; gap:8px; overflow-x:auto; padding:12px 4px; margin:0 -4px 14px; background:rgba(250,251,255,.96); scrollbar-width:thin; }
+.serienleiste button { flex:none; border:2px solid #d6def3; background:#fff; color:var(--navy); padding:9px 16px; border-radius:22px; font-weight:700; cursor:pointer; font-family:inherit; font-size:15px; }
+.serienleiste button.seite { border-color:#9db4f5; background:#eef3ff; }
+.serienleiste button.on { background:var(--blau); color:#fff; border-color:var(--blau); }
+.serienleiste button .b { display:inline-block; width:8px; height:8px; border-radius:50%; background:#ff9f1c; margin-inline-start:7px; vertical-align:middle; }
+.serienleiste button:focus-visible, .blaettern button:focus-visible { outline:3px solid #ff9f1c; outline-offset:2px; }
+.seitentitel { font-size:24px; margin:4px 0 14px; }
+.blaettern { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin-top:34px; }
+.blaettern button { min-width:46px; min-height:46px; border:2px solid #d6def3; background:#fff; color:var(--navy); border-radius:14px; font-weight:800; cursor:pointer; font-family:inherit; font-size:16px; padding:8px 14px; }
+.blaettern button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+.blaettern button:disabled { opacity:.35; cursor:default; }
+.gruppe span { scroll-margin-top:calc(var(--kopf,50px) + 76px); }
+#buecher { scroll-margin-top:var(--kopf,50px); }
+.korbknopf { position:fixed; bottom:22px; inset-inline-start:18px; z-index:30; background:var(--navy); color:#fff; border:2px solid #fff; border-radius:28px; padding:13px 18px; font-weight:800; font-size:16px; font-family:inherit; cursor:pointer; box-shadow:0 8px 22px rgba(11,26,58,.35); }
+.korbknopf b { background:#ff9f1c; color:#0b1a3a; border-radius:12px; padding:2px 9px; margin-inline-start:6px; }
+.karte.kommt { position:relative; background:#f4f5f8; }
+.karte.kommt .bild img { filter:grayscale(1) contrast(.92); opacity:.72; }
+.karte.kommt .band { position:absolute; top:12px; inset-inline-end:12px; z-index:2; background:#ff9f1c; color:#0b1a3a; font-weight:800; font-size:13px; padding:4px 11px; border-radius:7px; }
+.karte.kommt .preis { color:#5b6b8f; }
+.karte.kommt .res { width:100%; border:2px solid var(--navy); background:#fff; color:var(--navy); border-radius:12px; padding:11px; font-weight:800; cursor:pointer; font-family:inherit; font-size:15px; margin-top:auto; }
+.karte.kommt .res:hover { background:var(--navy); color:#fff; }
+@media (min-width:900px){ .serienleiste { flex-wrap:wrap; } }
+@media (max-width:520px){ .blaettern .wort { display:none; } }
 .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 20px; }
 .chips button { border:2px solid #d6def3; background:#fff; color:var(--navy); padding:8px 16px; border-radius:22px; font-weight:700; cursor:pointer; font-family:inherit; }
 .chips button.on { background: var(--blau); color:#fff; border-color: var(--blau); }
@@ -239,8 +262,10 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <h2 data-t="buchTitel"></h2>
   <p class="sub" data-t="buchSub"></p>
   <div class="regionbox" id="regionbox"></div>
-  <div class="chips" id="chips"></div>
+  <nav class="serienleiste" id="chips" aria-label="Serien"></nav>
+  <h3 class="seitentitel" id="seitenTitel"></h3>
   <div class="produkte" id="produkte"><div id="laden">…</div></div>
+  <nav class="blaettern" id="blaettern" aria-label="Seiten"></nav>
 </div></section>
 
 <!-- Werbung: Video + bald neue Bücher (aus katalog.json → werbung) -->
@@ -249,8 +274,8 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
     <h2 style="color:#fff" data-t="videoTitel"></h2>
     <video id="promo" controls playsinline preload="metadata" style="width:100%;max-width:860px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.4);background:#000" controlsList="nodownload"></video>
   </div>
-  <h2 style="color:#fff"><span data-t="baldTitel"></span> <span id="baldJahr"></span></h2>
-  <p class="sub" style="color:#c9d3ee" data-t="baldSub"></p>
+  <h2 style="color:#fff" id="baldKopf"><span data-t="baldTitel"></span> <span id="baldJahr"></span></h2>
+  <p class="sub" id="baldUnter" style="color:#c9d3ee" data-t="baldSub"></p>
   <div class="bald-grid" id="baldGrid"></div>
 </div></section>
 
@@ -324,6 +349,7 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <span data-t="copyright"></span>
 </div></footer>
 
+<button type="button" class="korbknopf" id="korbKnopf" style="display:none" onclick="zumKorb()"></button>
 <a class="wa-float" id="waFloat" target="_blank" title="WhatsApp">✆</a>
 
 <div id="landWahl"><div class="box">
@@ -507,6 +533,7 @@ const EU_ZONEN = ["Amsterdam","Athens","Berlin","Bratislava","Brussels","Buchare
 
 /* Texte für die Reservierung */
 Object.assign(T.fr, { resKnopf:"🔔 Réserver", resTitel:"Réserver un livre à paraître", resSub:"Gratuit et sans engagement. Nous vous prévenons dès que le livre est prêt.", resBuecher:"Je réserve :", resMail:"E-mail (pour être prévenu)", resTel:"WhatsApp / téléphone", resOk:"J'accepte que Valoris me contacte par e-mail ou WhatsApp quand le livre est prêt. Mes données servent uniquement à cela.", resSenden:"Réserver gratuitement", resDanke:"Merci ! Votre réservation est enregistrée. Nous vous prévenons dès que le livre est prêt.", resFehlerKontakt:"Indiquez un e-mail ou un numéro WhatsApp.", resFehlerBuch:"Choisissez au moins un livre.", resFehler:"Erreur. Réessayez ou écrivez-nous sur WhatsApp.", cdDazu:"💿 CD audio", audioKurz:"🎧 Avec écoute" });
+Object.assign(T.fr, { korbKnopf:"Panier", zurueck:"Précédent", weiter:"Suivant" }); Object.assign(T.de, { korbKnopf:"Warenkorb", zurueck:"Zurück", weiter:"Weiter" }); Object.assign(T.ar, { korbKnopf:"السلة", zurueck:"السابق", weiter:"التالي" }); Object.assign(T.en, { korbKnopf:"Cart", zurueck:"Back", weiter:"Next" });
 Object.assign(T.de, { resKnopf:"🔔 Reservieren", resTitel:"Kommendes Buch reservieren", resSub:"Kostenlos und unverbindlich. Wir benachrichtigen Sie, sobald das Buch fertig ist.", resBuecher:"Ich reserviere:", resMail:"E-Mail (für die Benachrichtigung)", resTel:"WhatsApp / Telefon", resOk:"Ich bin einverstanden, dass Valoris mich per E-Mail oder WhatsApp benachrichtigt, wenn das Buch fertig ist. Meine Daten werden nur dafür genutzt.", resSenden:"Kostenlos reservieren", resDanke:"Danke! Ihre Reservierung ist gespeichert. Wir benachrichtigen Sie, sobald das Buch fertig ist.", resFehlerKontakt:"Bitte E-Mail oder WhatsApp-Nummer angeben.", resFehlerBuch:"Bitte mindestens ein Buch wählen.", resFehler:"Fehler. Bitte noch einmal versuchen oder per WhatsApp schreiben.", cdDazu:"💿 Audio-CD", audioKurz:"🎧 Mit Hören" });
 Object.assign(T.ar, { resKnopf:"🔔 احجز", resTitel:"احجز كتابًا قادمًا", resSub:"مجانًا وبدون أي التزام. سنُعلمك فور جاهزية الكتاب.", resBuecher:"أحجز:", resMail:"البريد الإلكتروني (للإشعار)", resTel:"واتساب / الهاتف", resOk:"أوافق على أن تتواصل معي Valoris عبر البريد الإلكتروني أو واتساب عندما يصبح الكتاب جاهزًا. تُستخدم بياناتي لهذا الغرض فقط.", resSenden:"احجز مجانًا", resDanke:"شكرًا! تم تسجيل حجزك. سنُعلمك فور جاهزية الكتاب.", resFehlerKontakt:"يرجى إدخال البريد الإلكتروني أو رقم واتساب.", resFehlerBuch:"يرجى اختيار كتاب واحد على الأقل.", resFehler:"حدث خطأ. حاول مرة أخرى أو راسلنا على واتساب.", cdDazu:"💿 قرص صوتي", audioKurz:"🎧 مع الاستماع" });
 Object.assign(T.en, { resKnopf:"🔔 Reserve", resTitel:"Reserve an upcoming book", resSub:"Free and without obligation. We will notify you as soon as the book is ready.", resBuecher:"I reserve:", resMail:"E-mail (for the notification)", resTel:"WhatsApp / phone", resOk:"I agree that Valoris may contact me by e-mail or WhatsApp when the book is ready. My data is used only for this.", resSenden:"Reserve for free", resDanke:"Thank you! Your reservation is saved. We will notify you as soon as the book is ready.", resFehlerKontakt:"Please enter an e-mail or a WhatsApp number.", resFehlerBuch:"Please choose at least one book.", resFehler:"Error. Please try again or write to us on WhatsApp.", cdDazu:"💿 Audio CD", audioKurz:"🎧 With listening" });
@@ -521,7 +548,7 @@ const tx = o => o ? (o[L] || o.en || o.fr || o.de || "") : "";
 const ist = () => K.regionen[R];
 const preis = p => { const x = (p.preise || {})[R]; return (x != null && ist().art === "pdf" && !(B[p.id] && B[p.id].druck)) ? null : x; };
 const geld = (x, w) => (w === "TND" ? x.toFixed(2) + " TND" : x.toFixed(2).replace(".", L === "de" ? "," : ".") + " €");
-const ordner = id => "buecher/" + id + "/";
+const ordner = id => "buecher/" + id + "/";   /* große Dateien dürfen in einem anderen Repository liegen: info.json -> druck.ort und audio_ort, z. B. "/puls-2/pflege1/druck/" */
 
 function gespeicherteRegion(){ try { const s = localStorage.getItem("puls_region"); if (s && K.regionen[s]) return s; } catch(e) {} return null; }
 function regionVorschlag(){
@@ -564,7 +591,7 @@ async function laden(){
   R = gespeicherteRegion() || regionVorschlag(); L = spracheErkennen();
   document.querySelectorAll(".rabattcode").forEach(i => i.addEventListener("input", () => { rechneDruck(); rechnePdf(); }));
   $("waFooter").textContent = K.einstellungen.whatsapp_anzeige || ("+" + K.einstellungen.whatsapp);
-  sprache(L);
+  ausAdresse(); sprache(L);
   if (!gespeicherteRegion()) landFenster();
   offeneNachsenden();
 }
@@ -613,11 +640,36 @@ function heroCovers(){
     return `<img src="${ordner(p.id)}cover.jpg" alt="" draggable="false" onerror="this.remove()" style="inset-inline-start:${x}%;top:${y}px;transform:rotate(${r}deg);z-index:${i}">`;
   }).join("");
 }
+/* ----- Seiten: katalog.json -> "seiten". Jede Seite zeigt ihre Serien; der Warenkorb bleibt auf allen Seiten derselbe. ----- */
+let SEITE = 0;
+const seiten = () => { const s = K.seiten && K.seiten.length ? K.seiten : [{ id:"alle", serien:K.serien.map(x => x.id), name:{} }]; return s.map(x => ({ ...x, serien:x.serien.filter(serieDa) })).filter(x => x.serien.length); };
+const bald = id => baldListe().filter(b => b.serie === id && !K.produkte.some(p => p.id === b.id));   /* sobald ein Buch verkauft wird, verschwindet die graue Karte von selbst */
+const serieDa = id => bald(id).length || K.produkte.some(p => serieVon(p.id) === id && (ist().art === "druck" || B[p.id].art === "buch"));
+const serieName = id => { const s = K.serien.find(x => x.id === id); return s ? tx(s.name).split(" – ")[0] : id; };
 function chips(){
-  const merk = SERIE; SERIE = "alle"; const benutzt = new Set(sichtbar().map(p => serieVon(p.id))); SERIE = benutzt.has(merk) ? merk : "alle";
-  const s = [{ id:"alle", name:{ fr:t("alle"), de:t("alle"), ar:t("alle") } }].concat(K.serien.filter(x => benutzt.has(x.id)));
-  $("chips").innerHTML = s.map(x => `<button class="${x.id === SERIE ? "on" : ""}" onclick="SERIE='${x.id}';chips();produkte()">${esc(tx(x.name))}</button>`).join("");
+  const s = seiten(); SEITE = Math.min(Math.max(0, SEITE), s.length - 1);
+  $("chips").innerHTML = s.map((x, n) => x.serien.map(id => `<button type="button" class="${n === SEITE ? "seite" : ""} ${id === SERIE ? "on" : ""}" ${id === SERIE ? 'aria-current="true"' : ""} onclick="zurSerie('${id}')">${esc(serieName(id))}${K.produkte.some(p => serieVon(p.id) === id) ? "" : `<span class="b" title="${esc(t("baldBand"))}"></span>`}</button>`).join("")).join("");
+  const an = $("chips").querySelector(".on") || $("chips").querySelector(".seite"); if (an) $("chips").scrollTo({ left: an.offsetLeft - $("chips").clientWidth / 2 + an.clientWidth / 2 });
+  $("seitenTitel").textContent = tx(s[SEITE].name) || "";
+  $("blaettern").innerHTML = s.length < 2 ? "" : `<button type="button" ${SEITE ? "" : "disabled"} onclick="zurSeite(${SEITE - 1})" aria-label="${t("zurueck")}">${L === "ar" ? "→" : "←"} <span class="wort">${t("zurueck")}</span></button>` + s.map((x, n) => `<button type="button" class="${n === SEITE ? "on" : ""}" ${n === SEITE ? 'aria-current="page"' : ""} title="${esc(tx(x.name))}" onclick="zurSeite(${n})">${n + 1}</button>`).join("") + `<button type="button" ${SEITE < s.length - 1 ? "" : "disabled"} onclick="zurSeite(${SEITE + 1})" aria-label="${t("weiter")}"><span class="wort">${t("weiter")}</span> ${L === "ar" ? "←" : "→"}</button>`;
 }
+function zurSeite(n, still){
+  SEITE = n; SERIE = "alle"; chips(); produkte(); merkSeite();
+  if (!still) $("buecher").scrollIntoView({ behavior:"smooth" });
+}
+function zurSerie(id){
+  const n = seiten().findIndex(x => x.serien.includes(id)); if (n < 0) return;
+  SEITE = n; SERIE = id; chips(); produkte(); merkSeite();
+  const g = $("serie-" + id); if (g) g.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+/* Adresse mit #serie: Link zum Teilen, und „Zurück“ im Browser funktioniert */
+function merkSeite(){ const z = "#" + (SERIE !== "alle" ? SERIE : "seite-" + (SEITE + 1)); if (location.hash !== z) history.pushState(null, "", z); }
+function ausAdresse(){
+  const h = decodeURIComponent(location.hash.slice(1)), s = seiten(), m = /^seite-(\d+)$/.exec(h);
+  if (m && s[m[1] - 1]) { SEITE = m[1] - 1; SERIE = "alle"; } else { const n = s.findIndex(x => x.serien.includes(h)); if (n < 0) return false; SEITE = n; SERIE = h; }
+  return true;
+}
+addEventListener("popstate", () => { if (!K) return; if (!ausAdresse()) { SEITE = 0; SERIE = "alle"; } chips(); produkte(); });
 function produkte(){ setTimeout(animieren, 0);
   const druck = ist().art === "druck", w = ist().waehrung;
   const karte = p => {
@@ -643,13 +695,15 @@ function produkte(){ setTimeout(animieren, 0);
         ${kauf}
       </div></div>`;
   };
-  // nach Serien gruppiert: Pflege (+ CD), Azubi (+ CD), Integration …
-  const liste = sichtbar();
-  $("produkte").innerHTML = K.serien.map(s => {
-    const teil = liste.filter(p => serieVon(p.id) === s.id);
-    if (!teil.length) return "";
-    return (SERIE === "alle" ? `<h3 class="gruppe">${esc(tx(s.name))}</h3>` : "") + teil.map(karte).join("");
-  }).join("");
+  const w2 = K.werbung || {};
+  const karteKommt = b => `<div class="karte kommt"><div class="band">${t("baldBand")}${w2.jahr ? " · " + esc(w2.jahr) : ""}</div>
+      <div class="bild"><img src="${esc(b.cover)}" alt="" draggable="false" loading="lazy" onerror="this.remove()"></div>
+      <div class="inhalt"><h3>${esc(b.name)}</h3><div class="text">${esc(tx(b.text))}</div>
+        <button type="button" class="res" onclick="resAuf('${b.id}')">${t("resKnopf")}</button></div></div>`;
+  // Serien der Seite; Serien mit gleicher "zeile" (z. B. OTA + Natur) stehen zusammen in einer Reihe
+  const se = seiten()[SEITE], gruppen = [];
+  se.serien.forEach(id => { const z = (bald(id)[0] || {}).zeile || id, zu = !K.produkte.some(p => serieVon(p.id) === id) && gruppen.find(g => g.z === z || g.ids.includes(z)); zu ? zu.ids.push(id) : gruppen.push({ z, ids:[id] }); });
+  $("produkte").innerHTML = gruppen.map(g => `<h3 class="gruppe">${g.ids.map(id => `<span id="serie-${id}">${esc(serieName(id))}</span>`).join(" · ")}</h3>` + g.ids.map(id => K.produkte.filter(p => serieVon(p.id) === id && (druck || B[p.id].art === "buch")).map(karte).join("") + bald(id).map(karteKommt).join("")).join("")).join("");
 }
 function details(id){
   const b = B[id], p = K.produkte.find(x => x.id === id), i = b.praes && (b.praes[L] || b.praes.en || b.praes.fr);
@@ -690,7 +744,7 @@ function baldListe(){
 function werbung(){
   const w = K.werbung || {}, liste = baldListe();
   const v = w.videos || {}, vid = (L === "ar" || ["TN","EG","MA"].includes(R)) ? (v.ar || v.de) : (v.de || v.ar);
-  $("werbung").style.display = (liste.length || vid) ? "" : "none";
+  const unten = !(K.seiten && K.seiten.length); $("werbung").style.display = ((unten && liste.length) || vid) ? "" : "none"; ["baldGrid","baldKopf","baldUnter"].forEach(id => $(id).style.display = unten ? "" : "none");
   $("videoBox").style.display = vid ? "" : "none";
   if (vid && $("promo").getAttribute("src") !== vid) $("promo").setAttribute("src", vid);
   $("baldJahr").textContent = w.jahr || "";
@@ -748,7 +802,15 @@ function korbZeichnen(zeilen, summe, rb, lief, w, korbId, summeId){
   $(summeId).textContent = `${t("total")} : ${geld(total, w)}`;
   return total;
 }
+/* Warenkorb-Knopf: auf jeder Seite sichtbar, sobald etwas im Korb liegt */
+function korbKnopf(){
+  const n = ist().art === "druck" ? Object.values(menge).reduce((a, x) => a + x, 0) : pdfKorb.size;
+  $("korbKnopf").style.display = n ? "" : "none"; $("korbKnopf").innerHTML = "🛒 " + t("korbKnopf") + "<b>" + n + "</b>";
+}
+function zumKorb(){ $(ist().art === "druck" ? "bestellungDruck" : "bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
+new ResizeObserver(() => document.documentElement.style.setProperty("--kopf", document.querySelector("header").offsetHeight + "px")).observe(document.querySelector("header"));
 function rechneDruck(){
+  korbKnopf();
   if (!K || ist().art !== "druck") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
   K.produkte.forEach(p => { const m = menge[p.id], pr = preis(p); if (m > 0 && pr != null) {
@@ -758,6 +820,7 @@ function rechneDruck(){
   return { summe, rb, lief, total, pos, w };
 }
 function rechnePdf(){
+  korbKnopf();
   if (!K || ist().art !== "pdf") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
   K.produkte.forEach(p => { const pr = preis(p); if (pdfKorb.has(p.id) && pr != null) {

@@ -124,7 +124,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
     <div class="box">
       <div class="titel"><img id="tBild" alt=""><div><h2 id="tName"></h2><span class="leer" id="tInfo"></span></div></div>
       <div class="art" id="ndBox"><label><input type="radio" name="art" id="ganz" checked>Livre complet</label><label><input type="radio" name="art" id="ndAn">Quelques pages</label></div>
-      <div id="ndFelder" hidden><div class="hinweis">Après un bourrage papier ou pour des pages perdues. Aucun nouvel exemplaire n'est compté.</div>
+      <div id="ndFelder" hidden>
         <div class="zwei"><div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1"></div><div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1"></div></div></div>
       <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
       <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
@@ -279,7 +279,7 @@ async function buchSchluessel(id){
 
 /* Katalog: Bücher kommen automatisch von der Webseite, sortiert nach Serie */
 const buchAus = (id, b) => { const basis = "buecher/" + id + "/"; return { name: b.name.fr || b.name.de || id, serie: b.serie || "", seiten: b.seiten, teile: b.druck.teile, schluessel: b.druck.schluessel, v: version(b), basis,
-  ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : basis + "druck/", pdf: b.druck.pdf || null, audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "" }; };
+  ort: b.druck.ort ? b.druck.ort.replace(/\/?$/, "/") : basis + "druck/", pdf: b.druck.pdf || null, audio: b.audio || "", audio_dateien: b.audio_dateien || [], audio_ort: b.audio_ort || "", audio_key: b.audio_key || "" }; };
 async function katalogLaden(){
   const text = async u => JSON.parse(new TextDecoder().decode(await holen(u)));
   const K = await text("katalog.json"), alt = STAND ? STAND.infos : {}, infos = {};
@@ -679,7 +679,7 @@ $("drucken").onclick = async () => {
       merken({ rid: res.rid, buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + nummer(res) });
     });
     fortschritt(1, ""); $("bereit").textContent = "";
-    $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ` + (teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb} de ${esc(b.name)}. Aucun nouvel exemplaire compté.`
+    $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ` + (teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb} de ${esc(b.name)}.`
       : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""} de ${esc(b.name)}${nummer(res)}, livre complet de ${b.seiten} pages.`) + `</span><br>Vous pouvez réduire cette fenêtre et continuer à travailler. Ne la fermez pas avant la dernière page.`;
   } catch(e) {
     f.textContent = (e.message || "Erreur.") + (gezaehlt ? " L'exemplaire est déjà compté : utilisez « Quelques pages » pour imprimer sans le compter à nouveau." : ""); $("fortschritt").hidden = true;
@@ -687,11 +687,17 @@ $("drucken").onclick = async () => {
 };
 
 /* ===== Audio-CD: MP3 entschlüsseln, als ZIP speichern, dann brennen ===== */
+/* Neue Audio-Pakete haben einen eigenen Schlüssel (info.audio_key), mit dem Buch-Schlüssel verpackt */
+async function tonSchluessel(b, key){
+  if (!b.audio_key) return key;
+  const x = Uint8Array.from(atob(b.audio_key), c => c.charCodeAt(0));
+  return crypto.subtle.importKey("raw", await crypto.subtle.decrypt({ name:"AES-GCM", iv: x.slice(0, 12) }, key, x.slice(12)), "AES-GCM", false, ["decrypt"]);
+}
 async function cdMachen(id, anzahl, kunde){
   const c = cdVon(id); if (!c.pisten) throw new Error("L'audio de ce CD n'est pas encore disponible.");
   const dateien = []; let n = 0;
   for (const bid of c.quellen) {
-    const b = MAN.buecher[bid], key = await buchSchluessel(bid);
+    const b = MAN.buecher[bid], key = await tonSchluessel(b, await buchSchluessel(bid));
     for (const a of b.audio_dateien) { dateien.push({ name: b.name + "/" + a.name, daten: new Uint8Array(await entschluesseln(tonUrl(b, a), key)) }); n++; fortschritt(n / c.pisten * 0.9, `Préparation du CD : piste ${n} sur ${c.pisten}`); }
   }
   const zip = zipMachen(dateien), nom = c.name.replace(/–/g, "-").replace(/[^A-Za-z0-9À-ÿ\- ]+/g, "").trim().replace(/\s+/g, "_") + ".zip";
