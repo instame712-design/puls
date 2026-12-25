@@ -259,19 +259,19 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <div class="formular">
     <form id="formDruck" autocomplete="on">
       <div class="zwei">
-        <div class="feld"><label data-t="fVorname"></label><input name="vorname" required></div>
-        <div class="feld"><label data-t="fNachname"></label><input name="nachname" required></div>
+        <div class="feld"><label data-t="fVorname"></label><input name="vorname" maxlength="60" required></div>
+        <div class="feld"><label data-t="fNachname"></label><input name="nachname" maxlength="60" required></div>
       </div>
-      <div class="feld"><label data-t="fFirma"></label><input name="firma"></div>
+      <div class="feld"><label data-t="fFirma"></label><input name="firma" maxlength="100"></div>
       <div class="feld"><label data-t="fTel"></label><input name="tel" type="tel" value="+216 " required></div>
-      <div class="feld"><label data-t="fStrasse"></label><input name="strasse" required></div>
+      <div class="feld"><label data-t="fStrasse"></label><input name="strasse" maxlength="150" required></div>
       <div class="zwei">
-        <div class="feld"><label data-t="fOrt"></label><input name="ort" required></div>
-        <div class="feld"><label data-t="fPlz"></label><input name="plz" inputmode="numeric" required></div>
+        <div class="feld"><label data-t="fOrt"></label><input name="ort" maxlength="80" required></div>
+        <div class="feld"><label data-t="fPlz"></label><input name="plz" maxlength="12" inputmode="numeric" required></div>
       </div>
       <div class="feld"><label data-t="fGouv"></label><select name="gouv" id="gouv" required></select></div>
       <div class="feld"><label data-t="fCode"></label><input name="code" class="rabattcode" style="text-transform:uppercase"></div>
-      <div class="feld"><label data-t="fNotiz"></label><textarea name="notiz" rows="2"></textarea></div>
+      <div class="feld"><label data-t="fNotiz"></label><textarea name="notiz" rows="2" maxlength="500"></textarea></div>
       <div class="feld"><label style="font-weight:400"><input type="checkbox" name="ok" required style="width:auto"> <span data-t="fDaten"></span></label></div>
       <div class="fehler" id="fehlerDruck"></div>
       <button class="btn blau" type="submit" data-t="btnSenden"></button>
@@ -564,6 +564,7 @@ async function laden(){
   $("waFooter").textContent = K.einstellungen.whatsapp_anzeige || ("+" + K.einstellungen.whatsapp);
   sprache(L);
   if (!gespeicherteRegion()) landFenster();
+  offeneNachsenden();
 }
 function sprache(l){
   L = l; document.documentElement.lang = l; document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
@@ -676,7 +677,7 @@ function bestelleEins(id){
   else { pdfKorb.add(id); produkte(); rechnePdf(); $("bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
 }
 function aendere(id, d){ menge[id] = Math.max(0, (menge[id] || 0) + d); produkte(); rechneDruck(); }
-function setze(id, v){ menge[id] = Math.max(0, parseInt(v) || 0); rechneDruck(); }
+function setze(id, v){ menge[id] = Math.min(999, Math.max(0, parseInt(v) || 0)); rechneDruck(); }
 function pdfUmschalten(id){ pdfKorb.has(id) ? pdfKorb.delete(id) : pdfKorb.add(id); produkte(); rechnePdf(); }
 
 /* ===================== Werbung ===================== */
@@ -765,12 +766,29 @@ function rechnePdf(){
 }
 const quelle = () => new URLSearchParams(location.search).get("src") || "site";
 const bestellNr = () => "R" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.floor(1000 + Math.random()*9000);
-function anTabelle(daten){
-  const u = K.einstellungen.google_tabelle; if (!u) return;
-  try { fetch(u, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(daten) }); } catch(x) {}
+/* Bestellung in die Google-Tabelle: wartet auf die Antwort, bis zu 4 Versuche. Gleiche Nummer = wird dort nur einmal eingetragen.
+   Was nicht ankommt, bleibt im Browser gespeichert und wird beim nächsten Öffnen der Seite noch einmal gesendet. */
+const OFFENE = "puls_offene_bestellung";
+async function anTabelle(daten){
+  const u = K.einstellungen.google_tabelle; if (!u) return false;
+  try { localStorage.setItem(OFFENE, JSON.stringify({ zeit: Date.now(), daten })); } catch(x) {}
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(u, { method:"POST", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(daten) });
+      const j = await r.json();
+      if (j.ok) { try { localStorage.removeItem(OFFENE); } catch(x) {} return true; }
+    } catch(x) {}
+    await new Promise(ok => setTimeout(ok, 2000 * (i + 1)));
+  }
+  return false;
+}
+function offeneNachsenden(){
+  try { const o = JSON.parse(localStorage.getItem(OFFENE) || "null");
+    if (o && Date.now() - o.zeit < 7 * 864e5) anTabelle(o.daten); else localStorage.removeItem(OFFENE); } catch(x) {}
 }
 
 /* ===================== Bestellung Tunesien ===================== */
+let letzteBestellung = { inhalt:"", wa:"" };
 $("formDruck").addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target), err = $("fehlerDruck"); err.textContent = "";
@@ -778,6 +796,9 @@ $("formDruck").addEventListener("submit", e => {
   if (!k.pos.length) { err.textContent = t("errProdukt"); return; }
   if ((f.get("tel") || "").replace(/\D/g, "").length < 8) { err.textContent = t("errTel"); return; }
   if (k.rb.code && !k.rb.prozent) { err.textContent = t("errCode"); return; }
+  const knopf = e.target.querySelector('button[type="submit"]'); if (knopf.disabled) return;
+  const inhalt = JSON.stringify([k.pos, k.total, [...f.entries()]]);
+  if (inhalt === letzteBestellung.inhalt) { $("okDruck").style.display = "block"; window.open(letzteBestellung.wa, "_blank"); return; }   // zweiter Klick = keine zweite Bestellung
   const nr = bestellNr();
   let msg = `*Commande Puls ${nr}*\n\n`;
   k.pos.forEach(p => msg += `• ${p.menge} × ${p.name} (${p.preis} ${k.w})\n`);
@@ -788,13 +809,14 @@ $("formDruck").addEventListener("submit", e => {
   msg += `Téléphone : ${f.get("tel")}\nAdresse : ${f.get("strasse")}, ${f.get("plz")} ${f.get("ort")}, ${f.get("gouv")}\n`;
   if (f.get("notiz")) msg += `Remarque : ${f.get("notiz")}\n`;
   msg += `Langue : ${L.toUpperCase()}\nSource : ${quelle()}`;
-  anTabelle({ aktion:"bestellung", nr, region:R, waehrung:k.w, zahlung:"Bar bei Lieferung",
+  letzteBestellung = { inhalt, wa: waLink(msg) }; knopf.disabled = true; $("okDruck").style.display = "none";
+  const gesendet = anTabelle({ aktion:"bestellung", nr, region:R, waehrung:k.w, zahlung:"Bar bei Lieferung",
     vorname:f.get("vorname"), nachname:f.get("nachname"), firma:f.get("firma"), tel:f.get("tel"), email:"",
     strasse:f.get("strasse"), plz:f.get("plz"), ort:f.get("ort"), gouv:f.get("gouv"),
     positionen:k.pos, code:k.rb.code, rabatt:k.rb.prozent, lieferung:k.lief, total:k.total,
     notiz:f.get("notiz"), sprache:L, quelle:quelle() });
   window.open(waLink(msg), "_blank");
-  $("okDruck").style.display = "block";
+  gesendet.then(ok => { knopf.disabled = false; if (ok) $("okDruck").style.display = "block"; else { err.textContent = t("resFehler"); letzteBestellung.inhalt = ""; } });
 });
 
 /* ===================== Bestellung PDF mit PayPal ===================== */

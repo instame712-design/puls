@@ -124,7 +124,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
       <div id="ndFelder" hidden><div class="hinweis">Après un bourrage papier ou pour des pages perdues. Aucun nouvel exemplaire n'est compté.</div>
         <div class="zwei"><div><label for="ndVon">De la page</label><input id="ndVon" type="number" min="1"></div><div><label for="ndBis">À la page</label><input id="ndBis" type="number" min="1"></div></div></div>
       <label for="anzahl" id="anzahlLabel">Nombre d'exemplaires</label>
-      <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" max="500" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
+      <div class="menge"><button type="button" data-m="-1" aria-label="Moins">−</button><input id="anzahl" type="number" min="1" max="2000" value="1"><button type="button" data-m="1" aria-label="Plus">+</button></div>
       <label for="kunde">Commande ou client</label><input id="kunde" type="text" maxlength="80" placeholder="ex. R261123-4821 ou École Sousse">
       <div class="rechnung" id="rechnung"></div>
       <button class="gross" id="drucken"></button>
@@ -313,7 +313,7 @@ function rechnen(){
 }
 $("ganz").onchange = $("ndAn").onchange = ndZeigen;
 ["anzahl","ndVon","ndBis"].forEach(f => $(f).addEventListener("input", rechnen)); $("anzahl").addEventListener("focus", () => $("anzahl").select());
-document.querySelectorAll(".menge button").forEach(b => b.onclick = () => { $("anzahl").value = Math.max(1, Math.min(500, (zahlVon("anzahl") || 1) + +b.dataset.m)); rechnen(); });
+document.querySelectorAll(".menge button").forEach(b => b.onclick = () => { $("anzahl").value = Math.max(1, Math.min(2000, (zahlVon("anzahl") || 1) + +b.dataset.m)); rechnen(); });
 /* Vorschau: kleine Bilder der ersten und letzten Seite, damit der Drucker die richtige Seite findet */
 const TEILE = {};   // Cache: "buch/teil" -> Promise<Array<Blob>>
 function teilHolen(buch, t){
@@ -444,13 +444,17 @@ async function druckPdfBauen(bytes, gesamt, von, bis, kopien){
   }
   return ziel.save({ useObjectStreams:true });
 }
-/* Jeder Auftrag bekommt einen eigenen Rahmen. Er bleibt 20 Minuten stehen, damit ein langsamer Drucker nichts abbricht. */
-const RAHMEN = [];
+/* Jeder Auftrag bekommt einen eigenen Rahmen. Er bleibt 45 Minuten stehen, damit ein langsamer Drucker nichts abbricht. */
+const RAHMEN = [], PAUSE_MS = 250;
 function pdfDrucken(bytes){
-  while (RAHMEN.length && Date.now() - RAHMEN[0].zeit > 1200000) { const r = RAHMEN.shift(); r.fr.remove(); URL.revokeObjectURL(r.url); }
+  while (RAHMEN.length && Date.now() - RAHMEN[0].zeit > 2700000) { const r = RAHMEN.shift(); r.fr.remove(); URL.revokeObjectURL(r.url); }
+  const alt = RAHMEN.find(x => x.bytes === bytes);
+  if (alt) {   // gleiches Paket noch einmal: denselben Rahmen wieder benutzen (spart viel Speicher)
+    try { alt.zeit = Date.now(); alt.fr.contentWindow.focus(); alt.fr.contentWindow.print(); gesendetBis = Date.now() + 120000; return Promise.resolve(); } catch(e) { return Promise.reject(new Error("L'impression n'a pas démarré.")); }
+  }
   return new Promise((ok, nein) => {
     const fr = document.createElement("iframe"), url = URL.createObjectURL(new Blob([bytes], { type:"application/pdf" }));
-    RAHMEN.push({ fr, url, zeit: Date.now() });
+    RAHMEN.push({ fr, url, bytes, zeit: Date.now() });
     fr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"; fr.tabIndex = -1; fr.ariaHidden = "true";
     let fertig = false;
     const los = () => { if (fertig) return; fertig = true;
@@ -466,14 +470,18 @@ async function pdfAuftraege(buch, von, bis, kopien, txt, zaehlen){
   const b = MAN.buecher[buch], laden = p => fortschritt(0.05 + 0.55 * p, `Chargement du livre : ${Math.round(p * 100)} %`);
   fortschritt(0.05, "Préparation du livre…");
   const bytes = await pdfHolen(buch, laden), je = Math.max(1, Math.floor(1000 / (bis - von + 1)));
+  let druck = null, fuer = 0;
   for (let k = 0; k < kopien; k += je) {
     const anz = Math.min(je, kopien - k);
     fortschritt(0.6 + 0.3 * k / kopien, `Préparation de l'impression… ${txt}`);
-    const druck = await druckPdfBauen(bytes, b.seiten, von, bis, anz);
+    if (fuer !== anz) { druck = await druckPdfBauen(bytes, b.seiten, von, bis, anz); fuer = anz; }   // gleiche Pakete nur einmal bauen
     if (k === 0) { fortschritt(0.9, "Enregistrement dans le tableau…"); await zaehlen(); }
     fortschritt(0.9 + 0.1 * (k + anz) / kopien, `Envoi à l'imprimante… ${txt}`);
     await pdfDrucken(druck);
-    if (k + anz < kopien) await warte(12000);
+    if (k + anz < kopien) {   // dem Drucker Zeit geben (0,25 s pro Seite), damit sich nichts staut – der Druck selbst läuft ohne Pause
+      const ende = Date.now() + Math.max(12000, anz * (bis - von + 1) * PAUSE_MS);
+      while (Date.now() < ende) { fortschritt(0.9 + 0.1 * (k + anz) / kopien, `${k + anz} sur ${kopien} exemplaires envoyés. La suite part automatiquement dans ${Math.ceil((ende - Date.now()) / 1000)} s. Laissez la fenêtre ouverte.`); await warte(1000); }
+    }
   }
 }
 /* Testseite (2 Seiten): Farbe, Schärfe, Recto-Verso – wird nicht gezählt */
@@ -526,7 +534,7 @@ $("drucken").onclick = async () => {
     if (sv < 1 || sb > b.seiten) { f.textContent = `Les pages vont de 1 à ${b.seiten}.`; return; }
     $("ndVon").value = sv; $("ndBis").value = sb; vorschau("ndVon"); vorschau("ndBis"); rechnen();
   }
-  if (anzahl < 1 || anzahl > 500) { f.textContent = "Le nombre doit être entre 1 et 500."; return; }
+  if (anzahl < 1 || anzahl > 2000) { f.textContent = "Le nombre doit être entre 1 et 2000."; return; }
   if (kunde.length < 3) { f.textContent = "Indiquez la commande ou le client."; $("kunde").focus(); return; }
   if (!navigator.onLine) { f.textContent = "Pas d'Internet. Rien n'a été imprimé ni compté."; return; }
   laeuft = true; $("drucken").disabled = $("zurueck").disabled = true;
