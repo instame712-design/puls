@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Puls · Impression (accès imprimeur)</title>
+<link rel="icon" href="icons/drucken.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/drucken-icon.png">
 <script>
 /* DIESE DATEI MUSST DU NICHT ÄNDERN, WENN EIN NEUES BUCH DAZUKOMMT.
    Die Bücher kommen automatisch aus katalog.json und buecher/<id>/info.json.
@@ -292,7 +294,7 @@ function manBauen(){
   /* Audio-CDs: die MP3 kommen aus den Büchern, die auf diese CD zeigen (info.audio) */
   K.produkte.forEach(p => { const b = infos[p.id]; if (!b || b.art !== "cd") return;
     const quellen = Object.keys(M.buecher).filter(id => M.buecher[id].audio === p.id);
-    M.cds[p.id] = { name: b.name.fr || p.id, serie: b.serie || "audio", quellen, pisten: quellen.reduce((n, id) => n + M.buecher[id].audio_dateien.length, 0) }; });
+    M.cds[p.id] = { name: b.name.fr || p.id, serie: quellen.length ? M.buecher[quellen[0]].serie : b.serie || "audio", quellen, pisten: quellen.reduce((n, id) => n + M.buecher[id].audio_dateien.length, 0) }; });
   const alle = K.produkte.map(p => p.id).filter(id => M.buecher[id] || M.cds[id]), serieVon = id => (M.buecher[id] || M.cds[id]).serie;
   (K.serien || []).forEach(s => { const ids = alle.filter(id => serieVon(id) === s.id); if (ids.length) M.reihen.push({ id: s.id, name: s.name.fr || s.id, ids }); });
   const rest = alle.filter(id => !M.reihen.some(r => r.ids.includes(id))); if (rest.length) M.reihen.push({ id: "_", name: "Autres", ids: rest });

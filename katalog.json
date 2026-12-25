@@ -155,6 +155,15 @@
       }
     },
     {
+      "id": "natur",
+      "name": {
+        "fr": "Puls Natur",
+        "de": "Puls Natur",
+        "ar": "Puls Natur – علم الأحياء",
+        "en": "Puls Natur"
+      }
+    },
+    {
       "id": "physio",
       "name": {
         "fr": "Puls Physio",
@@ -424,6 +433,32 @@
           "fr": "Kenntnisprüfung avec cas cliniques",
           "ar": "امتحان المعادلة مع حالات",
           "en": "Kenntnisprüfung with case studies"
+        }
+      },
+      {
+        "id": "natur1",
+        "name": "Puls Natur 1",
+        "serie": "natur",
+        "zeile": "ota",
+        "cover": "werbung/natur1.jpg",
+        "text": {
+          "de": "Biologie: Zelle, Gene und Forschung, B2",
+          "fr": "Biologie : cellule, gènes et recherche, B2",
+          "ar": "علم الأحياء: الخلية والجينات والبحث، B2",
+          "en": "Biology: cells, genes and research, B2"
+        }
+      },
+      {
+        "id": "natur2",
+        "name": "Puls Natur 2",
+        "serie": "natur",
+        "zeile": "ota",
+        "cover": "werbung/natur2.jpg",
+        "text": {
+          "de": "Biologie: Mensch, Umwelt und Beruf, B2",
+          "fr": "Biologie : l'être humain, l'environnement et le métier, B2",
+          "ar": "علم الأحياء: الإنسان والبيئة والمهنة، B2",
+          "en": "Biology: humans, environment and career, B2"
         }
       },
       {
