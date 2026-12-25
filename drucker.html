@@ -114,7 +114,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
   <div class="hinweis" id="wartend" hidden></div>
   <div class="filter" id="filter"></div>
   <div id="buecher"></div>
-  <div class="box verlauf"><h2>Derniers travaux sur cet ordinateur</h2><table id="verlauf"></table></div>
+  <div class="box verlauf"><h2>Impressions sur cet ordinateur</h2><table id="verlauf"></table><button class="kb" id="mehr" style="margin-top:14px" hidden></button></div>
 </section>
 <section id="s3" hidden>
   <button class="kb" id="zurueck" style="margin-bottom:16px">← Tous les livres</button>
@@ -151,7 +151,7 @@ dialog .wahl .kb{box-shadow:inset 0 0 0 1.5px #c7d4f2}
   <details><summary>Couleurs pâles ou texte flou</summary><p>Dans Windows, ouvrez « Préférences d'impression » : couleur, qualité élevée, sans économie d'encre. Imprimez une page de test.</p></details>
   <details><summary>Le recto-verso est à l'envers</summary><p>Dans « Préférences d'impression », choisissez recto-verso avec retournement sur le bord long, format A4.</p></details>
   <details><summary>Pas d'Internet</summary><p>Vous pouvez imprimer normalement. Les livres sont enregistrés sur cet ordinateur. Les impressions sont notées et envoyées automatiquement au retour d'Internet.</p></details>
-  <details><summary>L'application ou l'ordinateur s'est arrêté</summary><p>Rouvrez l'application. Dans « Derniers travaux », cliquez sur « Réimprimer » : le livre n'est pas compté une deuxième fois.</p></details>
+  <details><summary>L'application ou l'ordinateur s'est arrêté</summary><p>Rouvrez l'application. Dans « Impressions sur cet ordinateur », cliquez sur « Réimprimer » : le livre n'est pas compté une deuxième fois.</p></details>
   <div class="wahl"><button class="kb" onclick="this.closest('dialog').close()">Fermer</button></div></dialog>
 <script>
 const $ = id => document.getElementById(id);
@@ -475,15 +475,15 @@ async function melden(felder){
   if (navigator.onLine) try { j = await senden(x, 20000); } catch(e) {}
   if (!j || (!j.ok && /^Error|Exception|lock|verrou/i.test(j.fehler || ""))) {   // Google nicht erreichbar -> später nachtragen
     if (await wert("gesperrt").catch(() => 0)) { await dbTun("drucke", "readwrite", s => s.delete(x.rid)); throw new Error(GESPERRT); }
-    x.spaet = 1; await dbTun("drucke", "readwrite", s => s.put(x)); wartendZeigen(); return { ok:true, spaeter:true };
+    x.spaet = 1; await dbTun("drucke", "readwrite", s => s.put(x)); wartendZeigen(); return { ok:true, spaeter:true, rid: x.rid };
   }
   await dbTun("drucke", "readwrite", s => s.delete(x.rid));
   await merkWert("gesperrt", j.fehler === GESPERRT ? 1 : 0).catch(() => {});
   if (!j.ok) throw new Error(j.fehler || "Impression refusée.");
-  UHR(3000, druckeNachtragen); return j;
+  UHR(3000, druckeNachtragen); return { ...j, rid: x.rid };
 }
-async function wartendZeigen(){ const n = (await dbTun("drucke", "readonly", s => s.getAll())).filter(x => x.spaet).length; WARTEND = n; $("wartend").hidden = !n; $("wartend").textContent = n > 1 ? `${n} impressions seront enregistrées dès qu'il y a Internet.` : "1 impression sera enregistrée dès qu'il y a Internet."; }
-let WARTEND = 0, NACHTRAG = false;
+async function wartendZeigen(){ const o = (await dbTun("drucke", "readonly", s => s.getAll())).filter(x => x.spaet), n = o.length; OFFENE = new Set(o.map(x => x.rid)); if (MAN && !$("s2").hidden) zeichneVerlauf(); $("wartend").hidden = !n; $("wartend").textContent = n > 1 ? `${n} impressions seront enregistrées dès qu'il y a Internet.` : "1 impression sera enregistrée dès qu'il y a Internet."; }
+let NACHTRAG = false;
 async function druckeNachtragen(){
   if (NACHTRAG || !CODE) return; NACHTRAG = true;
   try {
@@ -632,12 +632,15 @@ const sagen = (t, h) => dialog(t, [], h);
 
 /* ---------- Letzte Aufträge (nur auf diesem PC) ---------- */
 const verlaufLesen = () => { try { return JSON.parse(localStorage.getItem("puls_verlauf") || "[]"); } catch(e) { return []; } };
-function merken(x){ try { localStorage.setItem("puls_verlauf", JSON.stringify([{ zeit: Date.now(), ...x }, ...verlaufLesen()].slice(0, 30))); } catch(e) {} }
+function merken(x){ try { localStorage.setItem("puls_verlauf", JSON.stringify([{ zeit: Date.now(), ...x }, ...verlaufLesen()].slice(0, 10000))); } catch(e) {} }
+let ALLE = false, OFFENE = new Set();
 function zeichneVerlauf(){
-  const v = verlaufLesen().slice(0, 8);
-  $("verlauf").innerHTML = v.length ? v.map((x, i) => `<tr><td>${new Date(x.zeit).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" })}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.was)}</td><td>${esc(x.kunde)}</td><td style="text-align:end">${MAN.buecher[x.buch] ? `<button class="kb" data-i="${i}">Réimprimer des pages</button>` : ""}</td></tr>`).join("") : '<tr><td class="leer">Pas encore de travaux.</td></tr>';
+  const alle = verlaufLesen(), v = alle.slice(0, ALLE ? 500 : 8);
+  $("verlauf").innerHTML = v.length ? v.map((x, i) => `<tr><td>${new Date(x.zeit).toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit" })}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.was)}</td><td>${esc(x.kunde)}</td><td class="${OFFENE.has(x.rid) ? "" : "ok"}">${x.rid ? OFFENE.has(x.rid) ? "En attente d'Internet" : "Enregistré ✓" : ""}</td><td style="text-align:end">${MAN.buecher[x.buch] ? `<button class="kb" data-i="${i}">Réimprimer des pages</button>` : ""}</td></tr>`).join("") : '<tr><td class="leer">Pas encore de travaux.</td></tr>';
+  $("mehr").hidden = alle.length <= 8; $("mehr").textContent = ALLE ? "Afficher moins" : `Tout afficher (${alle.length})`;
   $("verlauf").querySelectorAll("button").forEach(b => b.onclick = () => { const x = v[b.dataset.i]; waehlen(x.buch, { von: x.von || 1, bis: x.bis || MAN.buecher[x.buch].seiten, kunde: x.kunde }); });
 }
+$("mehr").onclick = () => { ALLE = !ALLE; zeichneVerlauf(); };
 
 function fortschritt(p, txt){ $("fortschritt").hidden = false; $("balken").style.width = Math.round(p * 100) + "%"; $("status").textContent = txt; }
 const nr4 = n => String(n).padStart(4, "0");
@@ -671,7 +674,7 @@ $("drucken").onclick = async () => {
     let res;
     await pdfAuftraege(buch, sv, sb, anzahl, `${anzahl} × ${s} pages`, async () => {
       res = teil ? await nachdruckMelden(buch, sv, sb, kunde, anzahl) : await reservieren(buch, anzahl, kunde); gezaehlt = true;
-      merken({ buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + nummer(res) });
+      merken({ rid: res.rid, buch, name: b.name, kunde, von: sv, bis: sb, was: teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb}` : `${anzahl} exemplaire${anzahl > 1 ? "s" : ""}` + nummer(res) });
     });
     fortschritt(1, ""); $("bereit").textContent = "";
     $("status").innerHTML = `<span class="ok">✔ Envoyé à l'imprimante : ` + (teil ? `${anzahl > 1 ? anzahl + " × " : ""}pages ${sv} à ${sb} de ${esc(b.name)}. Aucun nouvel exemplaire compté.`
@@ -694,7 +697,7 @@ async function cdMachen(id, anzahl, kunde){
   const res = await reservieren(id, anzahl, kunde);
   const a = document.createElement("a"); a.href = URL.createObjectURL(zip); a.download = nom; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
-  merken({ buch: id, name: c.name, kunde, was: anzahl + " CD" }); fortschritt(1, "");
+  merken({ rid: res.rid, buch: id, name: c.name, kunde, was: anzahl + " CD" }); fortschritt(1, "");
   $("status").innerHTML = `<span class="ok">✔ Prêt : le fichier « ${nom} » est dans le dossier Téléchargements.</span><br>Clic droit, « Extraire tout », puis gravez son contenu sur ${anzahl} CD.${res.probe ? " (CD d'essai, non compté)" : ""}`;
 }
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
