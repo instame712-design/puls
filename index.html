@@ -728,6 +728,8 @@ const seiten = () => { const s = K.seiten && K.seiten.length ? K.seiten : [{ id:
 const bald = id => baldListe().filter(b => b.serie === id && !K.produkte.some(p => p.id === b.id));   /* sobald ein Buch verkauft wird, verschwindet die graue Karte von selbst */
 const serieDa = id => bald(id).length || K.produkte.some(p => serieVon(p.id) === id && (ist().art === "druck" || B[p.id].art === "buch"));
 const serieName = id => { const s = K.serien.find(x => x.id === id); return s ? tx(s.name).split(" – ")[0] : id; };
+/* Prüfungsbücher immer A1, A2, B1, B2, C1, auch wenn manche schon verkauft werden; alle anderen behalten ihre Reihenfolge */
+const niveau = id => { const m = /_(a1|a2|b1|b2|c1)$/.exec(id); return m ? ["a1", "a2", "b1", "b2", "c1"].indexOf(m[1]) + 1 : 0; };
 const zuKaufen = id => K.produkte.some(p => serieVon(p.id) === id && B[p.id].art === "buch" && !nochNicht(p));
 const reservierbar = id => K.produkte.find(p => serieVon(p.id) === id && B[p.id].art === "buch" && nochNicht(p));
 const bildVon = id => { const b = (baldListe().find(x => x.id === id) || {}).cover; return K.produkte.some(x => x.id === id) ? ordner(id) + "cover.jpg" : b || ""; };
@@ -800,7 +802,7 @@ function produkte(){ setTimeout(animieren, 0);
   /* Eine Reihe pro Serie, alles in der Mitte. CD am Ende: die echte, sonst (Serie kommt erst) die angekündigte. Ohne CD: katalog.json -> serien -> "cd": false
      Zwei Serien in einer Reihe: katalog.json -> seiten -> "zusammen"; ihre CDs stehen dann darunter in einer eigenen Reihe. */
   const teile = id => { const da = K.produkte.filter(p => serieVon(p.id) === id), kommt = bald(id), cds = druck ? da.filter(p => B[p.id].art === "cd") : [], buch = da.filter(p => B[p.id].art === "buch");
-    return { id, kaufbar: buch.some(p => !nochNicht(p)), ab: buch.find(nochNicht), offen: kommt.length > 0, buecher: buch.map(karte).concat(kommt.map(karteKommt)), cds: cds.length ? cds.map(karte) : druck && (kommt.length || buch.length) && (K.serien.find(x => x.id === id) || {}).cd !== false ? [cdKommt(id, buch.length > 0)] : [] }; };
+    return { id, kaufbar: buch.some(p => !nochNicht(p)), ab: buch.find(nochNicht), offen: kommt.length > 0, buecher: buch.map(p => [p.id, karte(p)]).concat(kommt.map(b => [b.id, karteKommt(b)])).sort((a, b) => niveau(a[0]) - niveau(b[0])).map(x => x[1]), cds: cds.length ? cds.map(karte) : druck && (kommt.length || buch.length) && (K.serien.find(x => x.id === id) || {}).cd !== false ? [cdKommt(id, buch.length > 0)] : [] }; };
   const se = seiten()[SEITE], reihen = []; se.serien.forEach(id => { const g = (se.zusammen || []).find(x => x.includes(id)), r = g && reihen.find(x => x.some(y => g.includes(y.id))); r ? r.push(teile(id)) : reihen.push([teile(id)]); });
   const zeilen = r => r.length > 1 ? [r.flatMap(x => x.buecher), r.flatMap(x => x.cds)] : [[...r[0].buecher, ...r[0].cds]];
   /* alle Karten einer Seite gleich breit: 5 in einer Reihe, bei 5 Büchern + CD 6 */
