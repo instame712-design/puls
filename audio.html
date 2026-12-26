@@ -68,7 +68,7 @@ function sprache(l){
 async function oeffnen(id, code){
   KEY = null; melde("");
   if (!/^[a-z0-9_]+$/.test(id)) throw "falsch";
-  const r = await fetch("buecher/" + id + "/info.json", { cache:"no-cache" }).catch(() => { throw "netz"; }); if (!r.ok) throw "falsch";
+  const r = await fetch("buecher/" + id + "/info.json", { cache:"no-cache" }).catch(() => { throw "netz"; }); if (r.status === 404) throw "bald"; if (!r.ok) throw "netz";
   const info = await r.json(); if (!info.audio_qr) throw "bald";
   const q = info.audio_qr, roh = await crypto.subtle.importKey("raw", new TextEncoder().encode(code.toUpperCase().replace(/[^A-Z0-9]/g, "")), "PBKDF2", false, ["deriveKey"]);
   const k = await crypto.subtle.deriveKey({ name:"PBKDF2", hash:"SHA-256", salt: Uint8Array.from(q.salt.match(/../g), x => parseInt(x, 16)), iterations: q.iter }, roh, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
@@ -107,7 +107,7 @@ $("alle").onclick = async () => {
 $("eingabe").onsubmit = async e => { e.preventDefault(); $("fLos").disabled = true; try { await oeffnen($("buch").value, $("code").value); } catch(x) { melde(T.de[x] ? x : "netz"); } $("fLos").disabled = false; };
 async function start(){
   const [id, code, nr] = decodeURIComponent(location.hash.slice(1)).split("."); $("ton").pause(); $("spieler").style.display = "none";
-  if (id && code) { try { await oeffnen(id, code); if (INFO.audio_dateien[nr - 1]) { await spiele(nr - 1, false); $("liste").children[nr - 1].scrollIntoView({ block:"center" }); } return; } catch(x) { melde(T.de[x] ? x : "netz"); } }
+  if (id && code) { try { await oeffnen(id, code); if (INFO.audio_dateien[nr - 1]) { await spiele(nr - 1, false); $("liste").children[nr - 1].scrollIntoView({ block:"center" }); } return; } catch(x) { melde(T.de[x] ? x : "netz"); if (x === "bald") { $("hoeren").hidden = $("eingabe").hidden = true; return; } } }
   $("hoeren").hidden = true; $("eingabe").hidden = false;
   try { const K = await (await fetch("katalog.json", { cache:"no-cache" })).json(), I = await Promise.all(K.produkte.map(p => fetch("buecher/" + p.id + "/info.json", { cache:"no-cache" }).then(r => r.json()).catch(() => null)));
     $("buch").replaceChildren(...K.produkte.map((p, i) => [p.id, I[i]]).filter(([, b]) => b && b.audio_qr).map(([x, b]) => { const o = document.createElement("option"); o.value = x; o.textContent = b.name[L] || b.name.de; o.selected = x === id; return o; }));
