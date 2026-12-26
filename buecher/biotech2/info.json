@@ -1,0 +1,100 @@
+{
+ "serie": "biotech",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Biotech 2",
+  "de": "Puls Biotech 2",
+  "ar": "Puls Biotech 2",
+  "en": "Puls Biotech 2"
+ },
+ "kurz": {
+  "de": "Themen 21–40: Methoden, Qualität und Ihr Weg in den Beruf. In Farbe, mit Lösungen und Hörskripten. Audio folgt online über den QR-Code im Buch.",
+  "fr": "Thèmes 21–40 : méthodes, qualité et votre entrée dans le métier. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+  "ar": "المواضيع 21–40: الطرق المخبرية والجودة وطريقك إلى المهنة. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+  "en": "Topics 21–40: methods, quality and your way into the job. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Von der PCR bis zum Vorstellungsgespräch.",
+   "text": "Puls Biotech 2 führt Sie weiter: Sie sprechen über PCR, ELISA, HPLC und Bioreaktor, bereiten sich auf ein Audit vor und lesen Studien. Danach geht es um Ihren Beruf: Arbeitsvertrag, Bewerbung, Vorstellungsgespräch und die ersten Wochen in Deutschland.",
+   "punkte": [
+    "20 Themen mit je 11 Seiten, von der DNA bis zum Start in Deutschland",
+    "Methoden erklären, Ergebnisse besprechen, Fehler suchen",
+    "40 Gespräche aus Labor und Büro, mit Hörskript",
+    "GMP, Audit, Abweichung und Freigabe verständlich erklärt",
+    "Bewerbung, Gespräch und Arbeitsrecht, dazu alle Lösungen"
+   ],
+   "fuer": "Fachkräfte und Studierende der Biotechnologie, Niveau B2.",
+   "fakten": [
+    "20 Themen",
+    "40 Gespräche",
+    "Niveau B2"
+   ]
+  },
+  "fr": {
+   "slogan": "De la PCR à l’entretien d’embauche.",
+   "text": "Puls Biotech 2 vous mène plus loin : vous parlez de PCR, d’ELISA, d’HPLC et de bioréacteur, vous préparez un audit et vous lisez des études. Ensuite, il s’agit de votre carrière : contrat, candidature, entretien et premières semaines en Allemagne.",
+   "punkte": [
+    "20 thèmes de 11 pages, de l’ADN à l’arrivée en Allemagne",
+    "Expliquer une méthode, discuter des résultats, chercher une erreur",
+    "40 dialogues de laboratoire et de bureau avec transcription",
+    "BPF, audit, écart et libération expliqués simplement",
+    "Candidature, entretien, droit du travail et tous les corrigés"
+   ],
+   "fuer": "Professionnels et étudiants en biotechnologie, niveau B2.",
+   "fakten": [
+    "20 thèmes",
+    "40 dialogues",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "من تقنية PCR إلى مقابلة العمل.",
+   "text": "يأخذك Puls Biotech 2 خطوة أبعد: تتحدث عن PCR وELISA وHPLC والمفاعل الحيوي، وتستعد للتدقيق وتقرأ الدراسات. ثم يأتي دور مهنتك: عقد العمل، طلب التوظيف، المقابلة والأسابيع الأولى في ألمانيا.",
+   "punkte": [
+    "20 موضوعًا، في كل موضوع 11 صفحة، من الحمض النووي إلى البداية في ألمانيا",
+    "شرح الطرق ومناقشة النتائج والبحث عن الأخطاء",
+    "40 حوارًا من المختبر والمكتب مع نصوص الاستماع",
+    "شرح مبسط لقواعد التصنيع الجيد والتدقيق والانحراف والإفراج عن المنتج",
+    "طلب التوظيف والمقابلة وقانون العمل وجميع الحلول"
+   ],
+   "fuer": "للمتخصصين والطلاب في التكنولوجيا الحيوية، المستوى B2.",
+   "fakten": [
+    "20 موضوعًا",
+    "40 حوارًا",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "From PCR to the job interview.",
+   "text": "Puls Biotech 2 takes you further: you talk about PCR, ELISA, HPLC and bioreactors, prepare for an audit and read studies. Then it is about your career: employment contract, application, interview and your first weeks in Germany.",
+   "punkte": [
+    "20 topics of 11 pages each, from DNA to starting out in Germany",
+    "Explain methods, discuss results, find errors",
+    "40 conversations from lab and office with transcripts",
+    "GMP, audits, deviations and release clearly explained",
+    "Application, interview, employment law and all answer keys"
+   ],
+   "fuer": "Biotechnology professionals and students, level B2.",
+   "fakten": [
+    "20 topics",
+    "40 conversations",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 274,
+ "vorschau": 30,
+ "druck": {
+  "teile": 14,
+  "paket": 20,
+  "ort": "/puls-biotech2/druck/",
+  "schluessel": "kJ6JZv56n3rYe7iSHkav23Fe3PAUPXZ73JVB4OTeAypDQbjt5WRebkNSNJtCHCSJl86GpR4hAqyrFKpy",
+  "pdf": {
+   "teile": 2,
+   "bytes": 21108437,
+   "seiten": 274,
+   "v": "9dbd53df17"
+  }
+ }
+}

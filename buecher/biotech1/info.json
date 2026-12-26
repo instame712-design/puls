@@ -1,0 +1,100 @@
+{
+ "serie": "biotech",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Biotech 1",
+  "de": "Puls Biotech 1",
+  "ar": "Puls Biotech 1",
+  "en": "Puls Biotech 1"
+ },
+ "kurz": {
+  "de": "Themen 1–20: Laboralltag von der Sicherheit bis zur Entsorgung. In Farbe, mit Lösungen und Hörskripten. Audio folgt online über den QR-Code im Buch.",
+  "fr": "Thèmes 1–20 : le quotidien au laboratoire, de la sécurité à l’élimination des déchets. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+  "ar": "المواضيع 1–20: العمل اليومي في المختبر من السلامة إلى التخلص من النفايات. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+  "en": "Topics 1–20: everyday lab work from safety to waste disposal. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Pipettieren können Sie schon. Hier lernen Sie die Sprache dazu.",
+   "text": "Sie haben Biotechnologie studiert oder im Labor gelernt und möchten in Deutschland arbeiten? Puls Biotech 1 begleitet Sie vom ersten Tag an: Unterweisung, Gefahrstoffe, SOP, Laborprotokoll, Zellkultur, Teamsitzung und Telefon. Sie hören und sprechen wie im echten Labor.",
+   "punkte": [
+    "20 Themen mit je 11 Seiten, vom ersten Tag bis zur Entsorgung",
+    "Fachwortschatz mit Artikel, Plural und einfacher Erklärung",
+    "40 Gespräche aus dem Labor, mit Hörskript",
+    "Ein Praxisfall in jedem Thema: Was tun Sie?",
+    "Grammatik für das Labor und alle Lösungen"
+   ],
+   "fuer": "Fachkräfte und Studierende der Biotechnologie, Niveau B2.",
+   "fakten": [
+    "20 Themen",
+    "40 Gespräche",
+    "Niveau B2"
+   ]
+  },
+  "fr": {
+   "slogan": "Vous savez déjà pipeter. Ici, vous apprenez la langue qui va avec.",
+   "text": "Vous avez étudié la biotechnologie ou appris le métier au laboratoire et vous voulez travailler en Allemagne ? Puls Biotech 1 vous accompagne dès le premier jour : consignes de sécurité, substances dangereuses, procédures, cahier de laboratoire, culture cellulaire, réunion d’équipe et téléphone.",
+   "punkte": [
+    "20 thèmes de 11 pages, du premier jour à l’élimination des déchets",
+    "Vocabulaire spécialisé avec article, pluriel et explication simple",
+    "40 dialogues de laboratoire avec transcription",
+    "Un cas pratique dans chaque thème : que faites-vous ?",
+    "Grammaire utile au laboratoire et tous les corrigés"
+   ],
+   "fuer": "Professionnels et étudiants en biotechnologie, niveau B2.",
+   "fakten": [
+    "20 thèmes",
+    "40 dialogues",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "أنت تتقن العمل بالماصة. هنا تتعلم اللغة التي تحتاجها.",
+   "text": "هل درست التكنولوجيا الحيوية أو تعلمت العمل في المختبر وتريد العمل في ألمانيا؟ يرافقك Puls Biotech 1 منذ اليوم الأول: تعليمات السلامة، المواد الخطرة، إجراءات العمل، سجل المختبر، زراعة الخلايا، اجتماع الفريق والهاتف.",
+   "punkte": [
+    "20 موضوعًا، في كل موضوع 11 صفحة، من اليوم الأول إلى التخلص من النفايات",
+    "مفردات متخصصة مع الأداة والجمع وشرح بسيط",
+    "40 حوارًا من المختبر مع نصوص الاستماع",
+    "حالة عملية في كل موضوع: ماذا تفعل؟",
+    "قواعد مفيدة للمختبر وجميع الحلول"
+   ],
+   "fuer": "للمتخصصين والطلاب في التكنولوجيا الحيوية، المستوى B2.",
+   "fakten": [
+    "20 موضوعًا",
+    "40 حوارًا",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "You already know how to pipette. Here you learn the language for it.",
+   "text": "Have you studied biotechnology or trained in a lab, and do you want to work in Germany? Puls Biotech 1 supports you from day one: safety briefing, hazardous substances, SOPs, lab records, cell culture, team meetings and phone calls.",
+   "punkte": [
+    "20 topics of 11 pages each, from the first day to waste disposal",
+    "Specialist vocabulary with article, plural and simple explanation",
+    "40 lab conversations with transcripts",
+    "A practical case in every topic: what do you do?",
+    "Grammar for the lab and all answer keys"
+   ],
+   "fuer": "Biotechnology professionals and students, level B2.",
+   "fakten": [
+    "20 topics",
+    "40 conversations",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 276,
+ "vorschau": 30,
+ "druck": {
+  "teile": 14,
+  "paket": 20,
+  "ort": "/puls-biotech1/druck/",
+  "schluessel": "fiIU4/YwHHlJsB3CD1khIoaopVx1alHF4LX7xIiz/qcAHPCdGt314zw/IB117OnCweJBBb4jSvfSPG6W",
+  "pdf": {
+   "teile": 2,
+   "bytes": 20432180,
+   "seiten": 276,
+   "v": "41a8c2d7e7"
+  }
+ }
+}

@@ -300,6 +300,26 @@
       }
     },
     {
+      "id": "biotech1",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 18.99
+      }
+    },
+    {
+      "id": "biotech2",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 18.99
+      }
+    },
+    {
       "id": "audio_pflege",
       "preise": {
         "TN": 2
@@ -496,32 +516,6 @@
           "fr": "Kenntnisprüfung orale et pratique",
           "ar": "امتحان المعادلة الشفهي والعملي",
           "en": "Oral and practical Kenntnisprüfung"
-        }
-      },
-      {
-        "id": "biotech1",
-        "name": "Puls Biotech 1",
-        "serie": "biotech",
-        "zeile": "physio",
-        "cover": "werbung/biotech1.jpg",
-        "text": {
-          "de": "Laboralltag in der Biotechnologie, B2",
-          "fr": "Le quotidien en laboratoire de biotechnologie, B2",
-          "ar": "العمل اليومي في مختبر التكنولوجيا الحيوية، B2",
-          "en": "Everyday work in the biotech lab, B2"
-        }
-      },
-      {
-        "id": "biotech2",
-        "name": "Puls Biotech 2",
-        "serie": "biotech",
-        "zeile": "physio",
-        "cover": "werbung/biotech2.jpg",
-        "text": {
-          "de": "Methoden und Beruf, B2",
-          "fr": "Méthodes et métier, B2",
-          "ar": "الطرق والمهنة، B2",
-          "en": "Methods and career, B2"
         }
       },
       {
@@ -762,6 +756,126 @@
           "fr": "15 examens blancs ECL C1",
           "ar": "15 نموذج امتحان ECL C1",
           "en": "15 practice tests ECL C1"
+        }
+      },
+      {
+        "id": "audio_medizin",
+        "name": "CD Puls Medizin",
+        "serie": "medizin",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_ata",
+        "name": "CD Puls ATA",
+        "serie": "ata",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_ota",
+        "name": "CD Puls OTA",
+        "serie": "ota",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_natur",
+        "name": "CD Puls Natur",
+        "serie": "natur",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_physio",
+        "name": "CD Puls Physio",
+        "serie": "physio",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_biotech",
+        "name": "CD Puls Biotech",
+        "serie": "biotech",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_telc",
+        "name": "CD Puls telc",
+        "serie": "telc",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_goethe",
+        "name": "CD Puls Goethe",
+        "serie": "goethe",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_oesd",
+        "name": "CD Puls ÖSD",
+        "serie": "oesd",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
+        }
+      },
+      {
+        "id": "audio_ecl",
+        "name": "CD Puls ECL",
+        "serie": "ecl",
+        "cover": "logo.png",
+        "text": {
+          "de": "Alle Hörtexte der Serie auf einer CD",
+          "fr": "Tous les dialogues de la série sur un CD",
+          "ar": "جميع حوارات السلسلة على قرص واحد",
+          "en": "All audio of the series on one CD"
         }
       }
     ],
