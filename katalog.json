@@ -72,9 +72,10 @@
       "waehrung": "EUR",
       "flagge": "🇪🇺",
       "sprachen": [
-        "de"
+        "de",
+        "en"
       ],
-      "anzeige": "EU · Europäische Union",
+      "anzeige": "EU · European Union",
       "name": {
         "fr": "UE",
         "de": "EU",
@@ -87,10 +88,9 @@
       "waehrung": "EUR",
       "flagge": "🌍",
       "sprachen": [
-        "de",
         "en"
       ],
-      "anzeige": "Andere Länder · Other countries",
+      "anzeige": "Other countries",
       "name": {
         "fr": "Autres pays",
         "de": "Andere Länder",

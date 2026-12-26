@@ -642,9 +642,11 @@ const FLAGGEN = {"TN": "<path fill=\"#e70013\" d=\"M0 0h60v40H0z\"/><circle cx=\
 const flagge = id => FLAGGEN[id] ? `<svg class="flagge" viewBox="0 0 60 40" aria-hidden="true">${FLAGGEN[id]}</svg>` : `<span aria-hidden="true">${(K.regionen[id] || {}).flagge || "🌍"}</span>`;
 const SPRACHNAME = { fr:"FR", ar:"عربي", de:"DE", en:"EN" };
 function erlaubt(){ return (ist().sprachen || ["fr","ar","de"]).filter(x => T[x]); }
+/* EU: Browser auf Deutsch -> Deutsch, alle anderen (Italien, Polen …) -> Englisch. Andere Regionen: die erste Sprache aus katalog.json */
+function startSprache(){ const l = erlaubt(); return R === "EU" && l.includes("en") && !/^de\b/i.test(navigator.language || "") ? "en" : l[0]; }
 function spracheErkennen(){
   let s = null; try { s = localStorage.getItem("puls_lang"); } catch(e) {}
-  return erlaubt().includes(s) ? s : erlaubt()[0];
+  return erlaubt().includes(s) ? s : startSprache();
 }
 function landFenster(){
   const tipp = gespeicherteRegion() || regionVorschlag();
@@ -657,7 +659,7 @@ function landSetzen(id){
   R = id; try { localStorage.setItem("puls_region", R); } catch(e) {}
   $("landWahl").style.display = "none";
   pdfKorb.clear(); K.produkte.forEach(p => menge[p.id] = 0);
-  sprache(erlaubt()[0]);   /* neues Land → seine erste Sprache (z. B. Ägypten → Arabisch) */
+  sprache(startSprache());   /* neues Land → seine erste Sprache (z. B. Ägypten → Arabisch) */
 }
 function waLink(text){ return "https://wa.me/" + K.einstellungen.whatsapp + "?text=" + encodeURIComponent(text); }
 
