@@ -70,16 +70,16 @@
     "EU": {
       "art": "pdf",
       "waehrung": "EUR",
-      "flagge": "🇩🇪",
+      "flagge": "🇪🇺",
       "sprachen": [
         "de"
       ],
-      "anzeige": "Deutschland & EU",
+      "anzeige": "EU · Europäische Union",
       "name": {
-        "fr": "Allemagne et UE",
-        "de": "Deutschland & EU",
-        "ar": "ألمانيا والاتحاد الأوروبي",
-        "en": "Germany & EU"
+        "fr": "UE",
+        "de": "EU",
+        "ar": "الاتحاد الأوروبي",
+        "en": "EU"
       }
     },
     "WELT": {

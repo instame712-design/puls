@@ -36,7 +36,8 @@ header img { height: 34px; }
 #landWahl .laender { display:grid; gap:10px; }
 #landWahl .laender button { display:flex; align-items:center; gap:14px; width:100%; padding:14px 18px; border:2px solid #d6def3; border-radius:14px; background:#fff; font-size:18px; font-weight:700; color:var(--navy); cursor:pointer; font-family:inherit; text-align:start; }
 #landWahl .laender button:hover, #landWahl .laender button.tipp { border-color:var(--blau); background:var(--hell); }
-#landWahl .laender .fl { font-size:30px; }
+#landWahl .laender .fl { font-size:36px; line-height:1; width:46px; flex:none; text-align:center; }
+.flagge { width:1.5em; height:1em; border-radius:.14em; box-shadow:0 0 0 1px rgba(11,26,58,.18); vertical-align:-.12em; display:inline-block; margin-inline-end:.2em; } #landWahl .flagge { margin:0; width:46px; height:auto; aspect-ratio:3/2; border-radius:5px; display:block; }
 #landWahl .laender small { display:block; font-weight:500; color:var(--grau); font-size:13px; }
 .hero { background: linear-gradient(135deg, #0b1a3a 0%, #0a3cf0 60%, #7a14f2 100%); color:#fff; padding: 52px 0 60px; overflow:hidden; }
 .hero .wrap { display:grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items:center; }
@@ -66,8 +67,6 @@ h2 { font-size: 30px; margin: 0 0 8px; }
 .serienleiste button.on { background:var(--blau); color:#fff; border-color:var(--blau); } .serienleiste button.on small { color:#dfe7ff; }
 .serienleiste button:focus-visible { outline:3px solid #ff9f1c; outline-offset:2px; }
 #buecher { scroll-margin-top:var(--kopf,50px); }
-.korbknopf { position:fixed; bottom:22px; inset-inline-start:18px; z-index:30; background:var(--navy); color:#fff; border:2px solid #fff; border-radius:28px; padding:13px 18px; font-weight:800; font-size:16px; font-family:inherit; cursor:pointer; box-shadow:0 8px 22px rgba(11,26,58,.35); }
-.korbknopf b { background:#ff9f1c; color:#0b1a3a; border-radius:12px; padding:2px 9px; margin-inline-start:6px; }
 /* Eine Reihe = eine Spezialität: Bücher, am Ende die CD (nur Tunesien) */
 .reihe { background:#fff; border:1px solid #e3e9f8; border-radius:20px; padding:18px 20px 22px; margin-bottom:20px; scroll-margin-top:calc(var(--kopf,50px) + 92px); }
 .reihe > .rkopf { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
@@ -245,6 +244,25 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
 @media (max-width:1079px) { .regal { grid-template-columns:minmax(0,1fr); gap:20px; } .seitenmenue { top:calc(var(--kopf,50px) + 6px); padding:8px; border-radius:16px; box-shadow:0 8px 22px rgba(11,26,58,.28); } .seitenmenue h4, .seitenmenue button { display:none; } .seitenmenue select { display:block; } .d3 .reihe h3 span { scroll-margin-top:calc(var(--kopf,50px) + 84px); } }
 @media (min-width:1080px) { .regal .produkte { padding-bottom:110px; } }
 @media (max-width:560px) { .d3 .serienleiste button em { position:relative; bottom:auto; inset-inline-start:auto; align-self:flex-start; margin-top:8px; } .d3 .serienleiste button .faecher { transform:scale(.6); bottom:-24px; } }
+/* Das Menü links geht bis ganz unten mit; Video und Bestellung stehen deshalb rechts daneben */
+.rechts { min-width:0; } .regal .produkte { padding-bottom:26px !important; }
+.rechts > section { padding:32px 0; border-radius:22px; margin-top:22px; } .rechts > section > .wrap { max-width:none; padding:0 30px; } #bestellungDruck, #bestellungPdf { background:#fff; border:1px solid #e3e9f8; scroll-margin-top:calc(var(--kopf,50px) + 14px); }
+.rechts .formular { max-width:1080px; margin:22px auto 0; } .rechts .korb { top:calc(var(--kopf,50px) + 14px); }
+@media (max-width:1079px) { .rechts > section > .wrap { padding:0 16px; } #bestellungDruck, #bestellungPdf { scroll-margin-top:calc(var(--kopf,50px) + 78px); } .rechts .korb { position:static; } .regal:has(.formular :focus) .seitenmenue { visibility:hidden; } }
+.kz { display:flex; align-items:center; justify-content:space-between; gap:10px; } .kn { min-width:0; } .pm { flex:none; display:inline-flex; align-items:center; gap:4px; background:#fff; border:1px solid #cfd8f3; border-radius:22px; padding:3px; } .pm b { min-width:24px; text-align:center; }
+.pm button { width:34px; height:34px; border:0; border-radius:50%; background:var(--hell); color:var(--blau); font-size:20px; font-weight:800; line-height:1; cursor:pointer; } .pm button:hover { background:var(--blau); color:#fff; } .korb td:last-child { padding-inline-start:12px; vertical-align:middle; }
+.kmehr { width:100%; margin-top:12px; padding:11px 12px; border:1.5px dashed #9db4f5; border-radius:12px; background:#fff; color:var(--blau); font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+#buecher { padding-bottom:18px; }
+/* Einkaufswagen oben rechts */
+header .wrap { max-width:1560px; }
+.wagenknopf { position:relative; display:inline-flex; align-items:center; gap:7px; border:0; border-radius:22px; padding:9px 15px; background:var(--navy); color:#fff; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; } .wagenknopf svg { width:21px; height:21px; } .wagenknopf b { background:#ff9f1c; color:#0b1a3a; border-radius:12px; min-width:24px; padding:1px 7px; text-align:center; } .wagenknopf:hover { background:var(--blau); }
+.wagenknopf:focus-visible { outline:3px solid #ff9f1c; outline-offset:2px; } .huepf { animation:huepf .45s; } @keyframes huepf { 40% { transform:scale(1.14); } }
+#wagen { position:fixed; z-index:35; top:calc(var(--kopf,64px) + 8px); inset-inline-end:max(14px, calc((100vw - 1560px) / 2 + 14px)); width:min(410px, calc(100vw - 28px)); max-height:calc(100vh - var(--kopf,64px) - 24px); overflow:auto; background:#fff; border:1px solid #dfe6f7; border-radius:18px; padding:16px 18px 18px; box-shadow:0 22px 60px rgba(11,26,58,.32); } #wagen[hidden] { display:none; }
+.wkopf { display:flex; justify-content:space-between; align-items:center; } .wkopf h3 { margin:0; font-size:19px; } .wzu { width:40px; height:40px; border:0; border-radius:50%; background:var(--hell); color:var(--navy); font-size:24px; line-height:1; cursor:pointer; }
+#wagen table { width:100%; border-collapse:collapse; font-size:15px; margin-top:6px; } #wagen td { padding:7px 0; border-bottom:1px solid #e3e9f8; } #wagen td:last-child { text-align:end; white-space:nowrap; padding-inline-start:12px; } #wagen .summe { margin:14px 0; } #wagenWeiter { width:100%; } #wagenWeiter:disabled { opacity:.45; cursor:default; }
+.wunten { position:fixed; z-index:30; bottom:22px; inset-inline-start:18px; padding:13px 18px; font-size:16px; border:2px solid #fff; border-radius:28px; box-shadow:0 8px 22px rgba(11,26,58,.35); }
+#wagen.unten { top:auto; bottom:84px; inset-inline-end:auto; inset-inline-start:18px; max-height:calc(100vh - var(--kopf,64px) - 100px); }
+@media (max-width:820px) { .wagenknopf .wt { display:none; } .wagenknopf { padding:9px 12px; } }
 </style>
 </head>
 <body class="d3" oncontextmenu="return false">
@@ -254,6 +272,7 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <div class="rechts">
     <button class="landbtn" id="landBtn" onclick="landFenster()"></button>
     <div class="lang" id="langBox"></div>
+    <button type="button" class="wagenknopf" id="korbKnopf" onclick="wagenAuf()" aria-expanded="false" aria-controls="wagen"></button>
   </div>
 </div></header>
 
@@ -287,9 +306,8 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <div class="regionbox" id="regionbox"></div>
   <nav class="serienleiste" id="chips" aria-label="Serien"></nav>
   <div class="regal"><nav class="seitenmenue" id="seitenmenue" aria-label="Alle Serien"></nav>
-  <div class="produkte" id="produkte"><div id="laden">…</div></div></div>
-</div></section>
-
+  <div class="rechts">
+  <div class="produkte" id="produkte"><div id="laden">…</div></div>
 <!-- Werbung: Video + bald neue Bücher (aus katalog.json → werbung) -->
 <section id="werbung" style="display:none;background:linear-gradient(135deg,#0b1a3a,#16306e);color:#fff"><div class="wrap">
   <div id="videoBox" style="display:none;margin-bottom:34px">
@@ -300,7 +318,6 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <p class="sub" id="baldUnter" style="color:#c9d3ee" data-t="baldSub"></p>
   <div class="bald-grid" id="baldGrid"></div>
 </div></section>
-
 <!-- Bestellung Tunesien: gedruckte Bücher, Barzahlung -->
 <section id="bestellungDruck"><div class="wrap">
   <h2 data-t="formTitel"></h2>
@@ -330,12 +347,12 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
     <div class="korb">
       <h3 style="margin-top:0" data-t="korbTitel"></h3>
       <table id="korbDruck"></table>
+      <div id="korbDruckMehr"></div>
       <p class="summe" id="summeDruck"></p>
       <p class="hinweis" data-t="korbHinweisTN"></p>
     </div>
   </div>
 </div></section>
-
 <!-- Bestellung andere Länder: PDF, PayPal -->
 <section id="bestellungPdf"><div class="wrap">
   <h2 data-t="pdfTitel"></h2>
@@ -359,11 +376,17 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
     <div class="korb">
       <h3 style="margin-top:0" data-t="korbTitel"></h3>
       <table id="korbPdf"></table>
+      <div id="korbPdfMehr"></div>
       <p class="summe" id="summePdf"></p>
       <p class="hinweis" data-t="korbHinweisPdf"></p>
     </div>
   </div>
 </div></section>
+  </div></div>
+</div></section>
+
+
+
 
 <footer><div class="wrap">
   <b>Valoris</b> · Zeppelinstraße 34 · 61352 Bad Homburg · Germany · <a href="https://valoris-recruiting.de" target="_blank">valoris-recruiting.de</a><br>
@@ -371,7 +394,13 @@ header { transition: box-shadow .3s; } header.schatten { box-shadow: 0 6px 24px 
   <span data-t="copyright"></span>
 </div></footer>
 
-<button type="button" class="korbknopf" id="korbKnopf" style="display:none" onclick="zumKorb()"></button>
+<!-- Einkaufswagen: Knopf oben rechts (immer sichtbar), ein zweiter unten links; beide öffnen dieses eine Fenster -->
+<button type="button" class="wagenknopf wunten" id="korbUnten" onclick="wagenAuf(undefined, true)" aria-expanded="false" aria-controls="wagen" style="display:none"></button>
+<div id="wagen" role="dialog" aria-labelledby="wagenTitel" hidden>
+  <div class="wkopf"><h3 id="wagenTitel" data-t="korbTitel"></h3><button type="button" class="wzu" onclick="wagenAuf(false)" aria-label="×">×</button></div>
+  <table id="wagenTab"></table><div id="wagenMehr"></div><p class="summe" id="wagenSumme"></p>
+  <button type="button" class="btn blau" id="wagenWeiter" onclick="zumKorb()" data-t="zurBestellung"></button>
+</div>
 <a class="wa-float" id="waFloat" target="_blank" title="WhatsApp">✆</a>
 
 <div id="landWahl"><div class="box">
@@ -424,7 +453,7 @@ const T = {
    buchTitel:"Nos livres", buchSub:"Choisissez un domaine. Cliquez sur un livre pour voir sa présentation ou feuilleter des pages.",
    alle:"Tous", apercu:"Feuilleter", details:"Présentation", qte:"Quantité", bientot:"Bientôt disponible",
    inKorb:"Ajouter (PDF)", imKorb:"✓ Dans le panier",
-   regionTN:"🇹🇳 Tunisie : livres imprimés, livraison à domicile, paiement en espèces.",
+   regionTN:"Tunisie : livres imprimés, livraison à domicile, paiement en espèces.",
    regionPDF:"📄 {land} : livres en PDF personnel, paiement par PayPal, livraison automatique par e-mail.",
    formTitel:"Commande en ligne gratuite (Tunisie)", formSub:"Sans paiement en ligne. Notre partenaire en Tunisie vous appelle pour confirmer. Paiement en espèces à la livraison.",
    pdfTitel:"Acheter en PDF", pdfSub:"Payez avec PayPal. Vous recevez aussitôt par e-mail votre livre PDF personnel et votre code pour l'ouvrir.",
@@ -458,7 +487,7 @@ const T = {
    buchTitel:"Unsere Bücher", buchSub:"Wählen Sie einen Bereich aus. Klicken Sie auf ein Buch für die Vorstellung oder zum Blättern.",
    alle:"Alle", apercu:"Blättern", details:"Vorstellung", qte:"Anzahl", bientot:"Bald erhältlich",
    inKorb:"Hinzufügen (PDF)", imKorb:"✓ Im Warenkorb",
-   regionTN:"🇹🇳 Tunesien: gedruckte Bücher, Lieferung nach Hause, Barzahlung.",
+   regionTN:"Tunesien: gedruckte Bücher, Lieferung nach Hause, Barzahlung.",
    regionPDF:"📄 {land}: Bücher als persönliches PDF, Zahlung mit PayPal, automatische Lieferung per E-Mail.",
    formTitel:"Kostenlose Online-Bestellung (Tunesien)", formSub:"Ohne Online-Zahlung. Unser Partner in Tunesien ruft Sie zur Bestätigung an. Barzahlung bei Lieferung.",
    pdfTitel:"Als PDF kaufen", pdfSub:"Bezahlen Sie mit PayPal. Sie bekommen sofort per E-Mail Ihr persönliches PDF-Buch und Ihren Code zum Öffnen.",
@@ -492,7 +521,7 @@ const T = {
    buchTitel:"كتبنا", buchSub:"اختر مجالًا. اضغط على كتاب لترى التقديم أو لتتصفح بعض الصفحات.",
    alle:"الكل", apercu:"تصفح", details:"التقديم", qte:"الكمية", bientot:"قريبًا",
    inKorb:"أضف (PDF)", imKorb:"✓ في السلة",
-   regionTN:"🇹🇳 تونس: كتب مطبوعة، توصيل إلى المنزل، الدفع نقدًا.",
+   regionTN:"تونس: كتب مطبوعة، توصيل إلى المنزل، الدفع نقدًا.",
    regionPDF:"📄 {land}: كتب PDF شخصية، الدفع بـ PayPal، توصيل تلقائي عبر البريد الإلكتروني.",
    formTitel:"طلب مجاني عبر الإنترنت (تونس)", formSub:"بدون دفع عبر الإنترنت. سيتصل بك شريكنا في تونس للتأكيد. الدفع نقدًا عند الاستلام.",
    pdfTitel:"اشترِ بصيغة PDF", pdfSub:"ادفع بـ PayPal. يصلك فورًا عبر البريد الإلكتروني كتابك الشخصي ورمزك لفتحه.",
@@ -526,7 +555,7 @@ const T = {
    buchTitel:"Our books", buchSub:"Choose a field. Click a book to see its presentation or browse some pages.",
    alle:"All", apercu:"Browse", details:"Presentation", qte:"Quantity", bientot:"Coming soon",
    inKorb:"Add (PDF)", imKorb:"✓ In cart",
-   regionTN:"🇹🇳 Tunisia: printed books, home delivery, cash payment.",
+   regionTN:"Tunisia: printed books, home delivery, cash payment.",
    regionPDF:"📄 {land}: books as a personal PDF, payment with PayPal, automatic delivery by e-mail.",
    formTitel:"Free online order (Tunisia)", formSub:"No online payment. Our partner in Tunisia will call you to confirm. Cash on delivery.",
    pdfTitel:"Buy as PDF", pdfSub:"Pay with PayPal. You immediately receive your personal PDF book and your code to open it by e-mail.",
@@ -556,6 +585,8 @@ const EU_ZONEN = ["Amsterdam","Athens","Berlin","Bratislava","Brussels","Buchare
 /* Texte für die Reservierung */
 Object.assign(T.fr, { resKnopf:"🔔 Réserver", resTitel:"Réserver un livre à paraître", resSub:"Gratuit et sans engagement. Nous vous prévenons dès que le livre est prêt.", resBuecher:"Je réserve :", resMail:"E-mail (pour être prévenu)", resTel:"WhatsApp / téléphone", resOk:"J'accepte que Valoris me contacte par e-mail ou WhatsApp quand le livre est prêt. Mes données servent uniquement à cela.", resSenden:"Réserver gratuitement", resDanke:"Merci ! Votre réservation est enregistrée. Nous vous prévenons dès que le livre est prêt.", resFehlerKontakt:"Indiquez un e-mail ou un numéro WhatsApp.", resFehlerBuch:"Choisissez au moins un livre.", resFehler:"Erreur. Réessayez ou écrivez-nous sur WhatsApp.", cdDazu:"💿 CD audio", audioKurz:"🎧 Avec écoute" });
 Object.assign(T.fr, { korbKnopf:"Panier", zurueck:"Précédent", weiter:"Suivant" }); Object.assign(T.de, { korbKnopf:"Warenkorb", zurueck:"Zurück", weiter:"Weiter" }); Object.assign(T.ar, { korbKnopf:"السلة", zurueck:"السابق", weiter:"التالي" }); Object.assign(T.en, { korbKnopf:"Cart", zurueck:"Back", weiter:"Next" });
+Object.assign(T.de, { mehrBuch:"Buch oder CD hinzufügen", mehrPdf:"Buch hinzufügen", weg:"entfernen" }); Object.assign(T.fr, { mehrBuch:"Ajouter un livre ou un CD", mehrPdf:"Ajouter un livre", weg:"retirer" }); Object.assign(T.ar, { mehrBuch:"أضف كتابًا أو قرصًا", mehrPdf:"أضف كتابًا", weg:"إزالة" }); Object.assign(T.en, { mehrBuch:"Add a book or CD", mehrPdf:"Add a book", weg:"remove" });
+Object.assign(T.de, { zurBestellung:"Weiter zur Bestellung" }); Object.assign(T.fr, { zurBestellung:"Passer la commande" }); Object.assign(T.ar, { zurBestellung:"إتمام الطلب" }); Object.assign(T.en, { zurBestellung:"Go to order" });
 Object.assign(T.de, { jetztDa:"Jetzt bestellen", resKurz:"Reservieren", kCdName:"CD", kCdText:"Alle Hörtexte der Serie auf einer CD", kCdDazu:"Kommt mit den Büchern" });
 Object.assign(T.fr, { jetztDa:"Disponible", resKurz:"Réserver", kCdName:"CD", kCdText:"Tous les dialogues de la série sur un CD", kCdDazu:"Sort avec les livres" });
 Object.assign(T.ar, { jetztDa:"متوفر الآن", resKurz:"احجز", kCdName:"قرص CD", kCdText:"جميع حوارات السلسلة على قرص واحد", kCdDazu:"يصدر مع الكتب" });
@@ -586,6 +617,9 @@ function regionVorschlag(){
   if (tz === "Atlantic/Canary" || tz === "Atlantic/Madeira" || tz === "Atlantic/Azores") return "EU";
   return K.regionen.WELT ? "WELT" : "TN";
 }
+/* Flaggen als Bild: Windows zeigt Flaggen-Emojis in Edge und Chrome nicht an */
+const FLAGGEN = {"TN": "<path fill=\"#e70013\" d=\"M0 0h60v40H0z\"/><circle cx=\"30\" cy=\"20\" r=\"10\" fill=\"#fff\"/><circle cx=\"30\" cy=\"20\" r=\"7.5\" fill=\"#e70013\"/><circle cx=\"32\" cy=\"20\" r=\"6\" fill=\"#fff\"/><path fill=\"#e70013\" d=\"M27.90 20.00L31.01 18.99L31.01 15.72L32.93 18.37L36.04 17.35L34.12 20.00L36.04 22.65L32.93 21.63L31.01 24.28L31.01 21.01Z\"/>", "EG": "<path fill=\"#ce1126\" d=\"M0 0h60v13.34H0z\"/><path fill=\"#fff\" d=\"M0 13.33h60v13.34H0z\"/><path d=\"M0 26.66h60V40H0z\"/><path fill=\"#c09300\" d=\"M30 13.2c1 0 1.7.6 1.8 1.4l-.7.6c.2.7.9 1 1.9 1.1l3.6-1.6c.3 3.6-.4 6.6-2.4 8.7l-.9-.5-.4 1.5 1.5 2.1h-3l-.6-.9h-1.6l-.6.9h-3l1.5-2.1-.4-1.5-.9.5c-2-2.1-2.7-5.1-2.4-8.7l3.6 1.6c1-.1 1.7-.4 1.9-1.1l-1-.5c.1-.9.7-1.5 1.7-1.5z\"/><path fill=\"#fff\" stroke=\"#c09300\" stroke-width=\".5\" d=\"M28.4 17.8h3.2v2.6c0 1.2-.8 1.9-1.6 2.3-.8-.4-1.6-1.1-1.6-2.3z\"/>", "MA": "<path fill=\"#c1272d\" d=\"M0 0h60v40H0z\"/><path fill=\"none\" stroke=\"#006233\" stroke-width=\"2\" stroke-linejoin=\"miter\" d=\"M30.00 11.20L35.64 28.57L20.87 17.83L39.13 17.83L24.36 28.57Z\"/>", "EU": "<path fill=\"#039\" d=\"M0 0h60v40H0z\"/><path fill=\"#fc0\" d=\"M30.00 4.45L30.50 5.98L32.11 5.98L30.81 6.93L31.30 8.47L30.00 7.52L28.70 8.47L29.19 6.93L27.89 5.98L29.50 5.98ZM36.66 6.24L37.16 7.77L38.78 7.77L37.47 8.72L37.97 10.25L36.66 9.30L35.36 10.25L35.86 8.72L34.55 7.77L36.17 7.77ZM41.54 11.11L42.04 12.65L43.66 12.65L42.35 13.60L42.85 15.13L41.54 14.18L40.24 15.13L40.74 13.60L39.43 12.65L41.05 12.65ZM43.33 17.78L43.83 19.31L45.44 19.31L44.14 20.26L44.63 21.80L43.33 20.85L42.03 21.80L42.52 20.26L41.22 19.31L42.83 19.31ZM41.54 24.45L42.04 25.98L43.66 25.98L42.35 26.93L42.85 28.46L41.54 27.51L40.24 28.46L40.74 26.93L39.43 25.98L41.05 25.98ZM36.66 29.32L37.16 30.86L38.78 30.86L37.47 31.81L37.97 33.34L36.66 32.39L35.36 33.34L35.86 31.81L34.55 30.86L36.17 30.86ZM30.00 31.11L30.50 32.64L32.11 32.64L30.81 33.59L31.30 35.13L30.00 34.18L28.70 35.13L29.19 33.59L27.89 32.64L29.50 32.64ZM23.33 29.32L23.83 30.86L25.45 30.86L24.14 31.81L24.64 33.34L23.33 32.39L22.03 33.34L22.53 31.81L21.22 30.86L22.84 30.86ZM18.46 24.45L18.95 25.98L20.57 25.98L19.26 26.93L19.76 28.46L18.46 27.51L17.15 28.46L17.65 26.93L16.34 25.98L17.96 25.98ZM16.67 17.78L17.17 19.31L18.78 19.31L17.48 20.26L17.97 21.80L16.67 20.85L15.37 21.80L15.86 20.26L14.56 19.31L16.17 19.31ZM18.46 11.11L18.95 12.65L20.57 12.65L19.26 13.60L19.76 15.13L18.46 14.18L17.15 15.13L17.65 13.60L16.34 12.65L17.96 12.65ZM23.33 6.24L23.83 7.77L25.45 7.77L24.14 8.72L24.64 10.25L23.33 9.30L22.03 10.25L22.53 8.72L21.22 7.77L22.84 7.77Z\"/>"};
+const flagge = id => FLAGGEN[id] ? `<svg class="flagge" viewBox="0 0 60 40" aria-hidden="true">${FLAGGEN[id]}</svg>` : `<span aria-hidden="true">${(K.regionen[id] || {}).flagge || "🌍"}</span>`;
 const SPRACHNAME = { fr:"FR", ar:"عربي", de:"DE", en:"EN" };
 function erlaubt(){ return (ist().sprachen || ["fr","ar","de"]).filter(x => T[x]); }
 function spracheErkennen(){
@@ -595,7 +629,7 @@ function spracheErkennen(){
 function landFenster(){
   const tipp = gespeicherteRegion() || regionVorschlag();
   $("laender").innerHTML = Object.entries(K.regionen).map(([id, r]) =>
-    `<button class="${id === tipp ? "tipp" : ""}" onclick="landSetzen('${id}')"><span class="fl">${r.flagge || "🌍"}</span>
+    `<button class="${id === tipp ? "tipp" : ""}" onclick="landSetzen('${id}')"><span class="fl">${flagge(id)}</span>
      <span>${esc(r.anzeige || tx(r.name))}<small>${r.art === "druck" ? "📦 " + r.waehrung : "📄 PDF · " + r.waehrung} · ${(r.sprachen || []).map(x => SPRACHNAME[x]).join(" · ")}</small></span></button>`).join("");
   $("landWahl").style.display = "flex";
 }
@@ -630,10 +664,10 @@ function sprache(l){
 function alles(){
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   ["waHero","waFloat","waFooter"].forEach(id => $(id).href = waLink(t("waText")));
-  $("landBtn").textContent = (ist().flagge || "🌍") + " " + tx(ist().name) + " ▾";
+  $("landBtn").innerHTML = flagge(R) + " " + esc(tx(ist().name)) + " ▾";
   const druck = ist().art === "druck";
   $("v3").textContent = druck ? t("v3TN") : t("v3PDF");
-  $("regionbox").textContent = druck ? t("regionTN") : t("regionPDF").replace("{land}", tx(ist().name));
+  $("regionbox").innerHTML = (druck ? flagge(R) + " " : "") + esc(druck ? t("regionTN") : t("regionPDF").replace("{land}", tx(ist().name)));
   $("bestellungDruck").style.display = druck ? "" : "none";
   $("bestellungPdf").style.display = druck ? "none" : "";
   const g = $("gouv"), alt = g.value;
@@ -680,12 +714,16 @@ function chips(){
   const s = seiten(), jahr = (K.werbung || {}).jahr ? " " + K.werbung.jahr : ""; SEITE = Math.min(Math.max(0, SEITE), s.length - 1); $("chips").style.display = s.length < 2 ? "none" : "";
   $("chips").innerHTML = s.map((x, n) => `<button type="button" class="${n === SEITE ? "on" : ""}" ${n === SEITE ? 'aria-current="page"' : ""} onclick="zurSeite(${n})"><b>${esc(tx(x.kurz || x.name))}</b><small>${x.serien.map(id => esc(serieName(id).replace("Puls ", ""))).join(", ")}</small><em>${x.serien.some(zuKaufen) ? t("jetztDa") : esc(t("baldBand") + jahr)}</em><span class="faecher">${(x.bilder || []).map(bildVon).filter(Boolean).map(b => `<img src="${esc(b)}" alt="" onerror="this.remove()">`).join("")}</span></button>`).join("");
   $("seitenmenue").innerHTML = s.map(x => `<h4>${esc(tx(x.kurz || x.name))}</h4>` + x.serien.map(id => `<button type="button" data-s="${id}" onclick="zurSerie('${id}')">${esc(serieName(id))}<small>${zuKaufen(id) ? "" : t("baldBand")}</small></button>`).join("")).join("") +
-    `<select aria-label="${esc(t("buchTitel"))}" onchange="zurSerie(this.value)">${s.map(x => `<optgroup label="${esc(tx(x.kurz || x.name))}">${x.serien.map(id => `<option value="${id}">${esc(serieName(id))}${zuKaufen(id) ? "" : " (" + t("baldBand") + ")"}</option>`).join("")}</optgroup>`).join("")}</select>`;
+    `<select aria-label="${esc(t("buchTitel"))}" onchange="if (this.value) zurSerie(this.value)"><option value="" hidden>${esc(t("buchTitel"))} …</option>${s.map(x => `<optgroup label="${esc(tx(x.kurz || x.name))}">${x.serien.map(id => `<option value="${id}">${esc(serieName(id))}${zuKaufen(id) ? "" : " (" + t("baldBand") + ")"}</option>`).join("")}</optgroup>`).join("")}</select>`;
   menueZeigt(SERIE !== "alle" ? SERIE : s[SEITE].serien[0]);
 }
 function menueZeigt(id){ JETZT = id; $("seitenmenue").querySelectorAll("button").forEach(b => { const an = b.dataset.s === id; b.classList.toggle("on", an); an ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); }); const w = $("seitenmenue").querySelector("select"); if (w) w.value = id; }
+function menueHoehe(){ const m = $("seitenmenue"), oben = document.querySelector("header").offsetHeight + 12, platz = document.querySelector(".regal").getBoundingClientRect().bottom - oben; m.style.maxHeight = innerWidth > 1079 ? Math.max(220, Math.min(platz, innerHeight - oben - (WZAHL ? 84 : 12))) + "px" : ""; }
+addEventListener("scroll", () => K && menueHoehe(), { passive:true }); addEventListener("resize", () => K && menueHoehe());
 /* Beim Scrollen zeigt das Menü die Reihe, die man gerade sieht */
 { let warte = false; addEventListener("scroll", () => { if (warte || !K) return; warte = true; requestAnimationFrame(() => { warte = false;
+    /* neben Video und Bestellung ist keine Serie markiert */
+    if ($("produkte").getBoundingClientRect().bottom < innerHeight * .3) { if (JETZT) menueZeigt(""); return; }
     let r = null; document.querySelectorAll("#produkte .reihe").forEach(x => { if (x.getBoundingClientRect().top < innerHeight * .45) r = x; }); r = r || document.querySelector("#produkte .reihe"); if (!r) return;
     const ids = [...r.querySelectorAll("h3 span[id]")].map(x => x.id.slice(6)); if (!ids.includes(JETZT) && ids.length) menueZeigt(ids.includes(SERIE) ? SERIE : ids[0]); }); }, { passive:true }); }
 function zurSeite(n, still){
@@ -713,7 +751,7 @@ function produkte(){ setTimeout(animieren, 0);
     let kauf = "";
     if (hat && druck) kauf = `<div class="menge"><span>${t("qte")}</span>
         <button type="button" onclick="aendere('${p.id}',-1)">−</button>
-        <input type="number" min="0" value="${menge[p.id]}" onchange="setze('${p.id}',this.value)">
+        <input type="number" min="0" data-m="${p.id}" value="${menge[p.id]}" onchange="setze('${p.id}',this.value)">
         <button type="button" onclick="aendere('${p.id}',1)">+</button></div>`;
     if (hat && !druck) kauf = `<button class="kaufen ${pdfKorb.has(p.id) ? "drin" : ""}" onclick="pdfUmschalten('${p.id}')">${pdfKorb.has(p.id) ? t("imKorb") : t("inKorb")}</button>`;
     return `<div class="karte">
@@ -780,7 +818,12 @@ function bestelleEins(id){
   if (ist().art === "druck") { menge[id] = Math.max(1, menge[id]); produkte(); rechneDruck(); $("bestellungDruck").scrollIntoView({ behavior:"smooth" }); }
   else { pdfKorb.add(id); produkte(); rechnePdf(); $("bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
 }
-function aendere(id, d){ menge[id] = Math.max(0, (menge[id] || 0) + d); produkte(); rechneDruck(); }
+function mengeZeigen(id){ const i = document.querySelector(`#produkte input[data-m="${id}"]`); if (i) i.value = menge[id]; }
+function aendere(id, d){ menge[id] = Math.min(999, Math.max(0, (menge[id] || 0) + d)); mengeZeigen(id); rechneDruck(); }
+/* Plus und Minus in „Ihre Bestellung“ */
+function korbAendern(id, d){ if (ist().art === "druck") aendere(id, d); else { d > 0 ? pdfKorb.add(id) : pdfKorb.delete(id); produkte(); rechnePdf(); } }
+function korbMehr(){ const druck = ist().art === "druck", l = K.produkte.filter(p => preis(p) != null && (druck ? !menge[p.id] : B[p.id].art === "buch" && !pdfKorb.has(p.id)));
+  return l.length ? `<select class="kmehr" aria-label="${esc(t(druck ? "mehrBuch" : "mehrPdf"))}" onchange="if (this.value) korbAendern(this.value, 1)"><option value="">+ ${esc(t(druck ? "mehrBuch" : "mehrPdf"))}</option>${l.map(p => `<option value="${p.id}">${esc(tx(B[p.id].name))} · ${geld(preis(p), ist().waehrung)}</option>`).join("")}</select>` : ""; }
 function setze(id, v){ menge[id] = Math.min(999, Math.max(0, parseInt(v) || 0)); rechneDruck(); }
 function pdfUmschalten(id){ pdfKorb.has(id) ? pdfKorb.delete(id) : pdfKorb.add(id); produkte(); rechnePdf(); }
 
@@ -846,23 +889,31 @@ function korbZeichnen(zeilen, summe, rb, lief, w, korbId, summeId){
   if (rb.prozent) h += `<tr><td>${t("rabatt")} (${rb.prozent} %)</td><td>− ${geld(abzug, w)}</td></tr>`;
   if (lief) h += `<tr><td>${t("liefer")}</td><td>${geld(lief, w)}</td></tr>`;
   const total = Math.round((summe - abzug + lief) * 100) / 100;
-  $(korbId).innerHTML = h || `<tr><td>${t("korbLeer")}</td><td></td></tr>`;
-  $(summeId).textContent = `${t("total")} : ${geld(total, w)}`;
+  $(korbId + "Mehr").innerHTML = $("wagenMehr").innerHTML = korbMehr();
+  $(korbId).innerHTML = $("wagenTab").innerHTML = h || `<tr><td>${t("korbLeer")}</td><td></td></tr>`;
+  $(summeId).textContent = $("wagenSumme").textContent = `${t("total")} : ${geld(total, w)}`;
   return total;
 }
 /* Warenkorb-Knopf: auf jeder Seite sichtbar, sobald etwas im Korb liegt */
+const WAGEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.5 11.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.2l1.8-7.3H6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.7" cy="20" r="1.7" fill="currentColor"/><circle cx="17" cy="20" r="1.7" fill="currentColor"/></svg>';
+let WZAHL = 0;
 function korbKnopf(){
-  const n = ist().art === "druck" ? Object.values(menge).reduce((a, x) => a + x, 0) : pdfKorb.size;
-  $("korbKnopf").style.display = n ? "" : "none"; $("korbKnopf").innerHTML = "🛒 " + t("korbKnopf") + "<b>" + n + "</b>";
+  const n = ist().art === "druck" ? Object.values(menge).reduce((a, x) => a + x, 0) : pdfKorb.size, k = $("korbKnopf");
+  k.innerHTML = WAGEN + `<span class="wt">${t("korbKnopf")}</span>` + (n ? `<b>${n}</b>` : ""); k.classList.toggle("voll", n > 0); k.setAttribute("aria-label", t("korbKnopf") + ": " + n);
+  const u = $("korbUnten"); u.innerHTML = k.innerHTML; u.style.display = n ? "" : "none"; u.setAttribute("aria-label", t("korbKnopf") + ": " + n); if (!n && $("wagen").classList.contains("unten")) $("wagen").classList.remove("unten"); if (typeof menueHoehe === "function") menueHoehe();
+  if (n > WZAHL) { k.classList.remove("huepf"); void k.offsetWidth; k.classList.add("huepf"); } WZAHL = n; $("wagenWeiter").disabled = !n;
 }
-function zumKorb(){ $(ist().art === "druck" ? "bestellungDruck" : "bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
+function wagenAuf(an, unten){ const w = $("wagen"), wo = !!unten; if (an === undefined) an = w.hidden || w.classList.contains("unten") !== wo; w.classList.toggle("unten", an && wo); w.hidden = !an; $("korbKnopf").setAttribute("aria-expanded", an && !wo); $("korbUnten").setAttribute("aria-expanded", an && wo); }
+document.addEventListener("click", e => { if ($("wagen").hidden) return; const weg = e.composedPath(); if (!weg.includes($("wagen")) && !weg.includes($("korbKnopf")) && !weg.includes($("korbUnten"))) wagenAuf(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("wagen").hidden) { wagenAuf(false); $("korbKnopf").focus(); } });
+function zumKorb(){ wagenAuf(false); $(ist().art === "druck" ? "bestellungDruck" : "bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
 new ResizeObserver(() => document.documentElement.style.setProperty("--kopf", document.querySelector("header").offsetHeight + "px")).observe(document.querySelector("header"));
 function rechneDruck(){
   korbKnopf();
   if (!K || ist().art !== "druck") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
   K.produkte.forEach(p => { const m = menge[p.id], pr = preis(p); if (m > 0 && pr != null) {
-    summe += m * pr; zeilen.push([`${m} × ${esc(tx(B[p.id].name))}`, m * pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:m, preis:pr }); } });
+    summe += m * pr; zeilen.push([`<span class="kz"><span class="kn">${esc(tx(B[p.id].name))}</span><span class="pm"><button type="button" onclick="korbAendern('${p.id}',-1)" aria-label="${esc(tx(B[p.id].name))}: −1">−</button><b>${m}</b><button type="button" onclick="korbAendern('${p.id}',1)" aria-label="${esc(tx(B[p.id].name))}: +1">+</button></span></span>`, m * pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:m, preis:pr }); } });
   const rb = rabatt("formDruck"), lief = summe > 0 ? (K.einstellungen.lieferung_tunesien || 0) : 0;
   const total = korbZeichnen(zeilen, summe, rb, lief, w, "korbDruck", "summeDruck");
   return { summe, rb, lief, total, pos, w };
@@ -872,7 +923,7 @@ function rechnePdf(){
   if (!K || ist().art !== "pdf") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
   K.produkte.forEach(p => { const pr = preis(p); if (pdfKorb.has(p.id) && pr != null) {
-    summe += pr; zeilen.push([esc(tx(B[p.id].name)) + " (PDF)", pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:1, preis:pr }); } });
+    summe += pr; zeilen.push([`<span class="kz"><span class="kn">${esc(tx(B[p.id].name))} (PDF)</span><span class="pm"><button type="button" onclick="korbAendern('${p.id}',-1)" title="${t("weg")}" aria-label="${esc(tx(B[p.id].name))}: ${t("weg")}">−</button></span></span>`, pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:1, preis:pr }); } });
   const rb = rabatt("formPdf");
   const total = korbZeichnen(zeilen, summe, rb, 0, w, "korbPdf", "summePdf");
   return { summe, rb, lief:0, total, pos, w };
