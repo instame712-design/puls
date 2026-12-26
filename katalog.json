@@ -1,5 +1,5 @@
 {
-  "_hilfe": "PULS – KATALOG. Hier änderst du Preise, Bücher, Rabattcodes und Kontakt. index.html und drucker.html musst du nie ändern. Preis null = in dieser Region noch nicht verkaufen ('bientôt'). Bei jeder Region: 'sprachen' = Sprachen der Seite in diesem Land (die erste ist Standard).",
+  "_hilfe": "PULS – KATALOG. Hier änderst du Preise, Bücher, Rabattcodes und Kontakt. index.html und drucker.html musst du nie ändern. Preis null = in dieser Region noch nicht verkaufen ('bientôt'). Bei jeder Region: 'sprachen' = Sprachen der Seite in diesem Land (die erste ist Standard). 'ab' bei einem Produkt = Erscheinungstag: vorher nur reservieren mit Countdown, danach automatisch bestellbar.",
   "einstellungen": {
     "whatsapp": "21699490072",
     "whatsapp_anzeige": "+216 99 490 072",
@@ -307,7 +307,8 @@
         "EG": 9.99,
         "MA": 9.99,
         "WELT": 18.99
-      }
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
     },
     {
       "id": "biotech2",
@@ -317,7 +318,19 @@
         "EG": 9.99,
         "MA": 9.99,
         "WELT": 18.99
-      }
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
+    },
+    {
+      "id": "goethe_b1",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 18.99
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
     },
     {
       "id": "audio_pflege",
@@ -336,6 +349,42 @@
     "zeigen": true,
     "jahr": "2027",
     "buecher": [
+      {
+        "id": "biotech1",
+        "name": "Puls Biotech 1",
+        "serie": "biotech",
+        "cover": "buecher/biotech1/cover.jpg",
+        "text": {
+          "de": "Themen 1–20: Laboralltag von der Sicherheit bis zur Entsorgung. In Farbe, mit Lösungen und Hörskripten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "Thèmes 1–20 : le quotidien au laboratoire, de la sécurité à l’élimination des déchets. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "المواضيع 1–20: العمل اليومي في المختبر من السلامة إلى التخلص من النفايات. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "Topics 1–20: everyday lab work from safety to waste disposal. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
+        }
+      },
+      {
+        "id": "biotech2",
+        "name": "Puls Biotech 2",
+        "serie": "biotech",
+        "cover": "buecher/biotech2/cover.jpg",
+        "text": {
+          "de": "Themen 21–40: Methoden, Qualität und Ihr Weg in den Beruf. In Farbe, mit Lösungen und Hörskripten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "Thèmes 21–40 : méthodes, qualité et votre entrée dans le métier. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "المواضيع 21–40: الطرق المخبرية والجودة وطريقك إلى المهنة. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "Topics 21–40: methods, quality and your way into the job. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
+        }
+      },
+      {
+        "id": "goethe_b1",
+        "name": "Puls Goethe B1",
+        "serie": "goethe",
+        "cover": "buecher/goethe_b1/cover.jpg",
+        "text": {
+          "de": "15 komplette Modelltests zur Vorbereitung auf das Goethe-Zertifikat B1, mit Lösungen, Hörtexten und Musterantworten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "15 examens blancs complets pour préparer le Goethe-Zertifikat B1, avec corrigés, transcriptions et réponses modèles. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "15 نموذج امتحان كامل للتحضير لشهادة Goethe-Zertifikat B1، مع الحلول ونصوص الاستماع وإجابات نموذجية. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "15 complete practice tests to prepare for the Goethe-Zertifikat B1, with answer keys, transcripts and model answers. Audio will follow online via the QR code in the book."
+        }
+      },
       {
         "id": "medizin1",
         "name": "Puls Medizin 1",
@@ -600,18 +649,6 @@
           "fr": "20 examens blancs Goethe A2",
           "ar": "20 نموذج امتحان Goethe A2",
           "en": "20 practice tests Goethe A2"
-        }
-      },
-      {
-        "id": "goethe_b1",
-        "name": "Puls Goethe B1",
-        "serie": "goethe",
-        "cover": "werbung/goethe_b1.jpg",
-        "text": {
-          "de": "15 Modelltests Goethe B1",
-          "fr": "15 examens blancs Goethe B1",
-          "ar": "15 نموذج امتحان Goethe B1",
-          "en": "15 practice tests Goethe B1"
         }
       },
       {

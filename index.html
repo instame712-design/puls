@@ -89,6 +89,9 @@ h2 { font-size: 30px; margin: 0 0 8px; }
 .karte .inhalt { padding: 13px; flex:1; display:flex; flex-direction:column; gap: 8px; }
 .karte h3 { margin:0; font-size: 17px; line-height:1.25; }
 .karte .preis { font-size: 22px; font-weight: 800; color: var(--blau); }
+.karte .ab { border:1px solid #cfd9fb; background:#f3f6ff; border-radius:12px; padding:8px 6px 9px; text-align:center; } .ab b { display:block; font-size:13px; font-weight:750; color:var(--navy); line-height:1.3; }
+.uhr { display:flex; justify-content:center; gap:5px; margin-top:7px; } .uhr span { flex:1 1 0; max-width:50px; min-width:0; background:var(--navy); color:#fff; border-radius:8px; padding:5px 1px 4px; font-size:17px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; } .uhr small { display:block; font-size:9.5px; font-weight:600; color:#c9d5f5; margin-top:2px; }
+.praes .ab { max-width:330px; border:1px solid #cfd9fb; background:#f3f6ff; border-radius:14px; padding:11px 12px 12px; text-align:center; margin:14px 0 4px; } .praes .ab b { font-size:15px; }
 .karte .preis.folgt { font-size: 15px; color: var(--grau); font-weight:700; }
 .karte .text { color: var(--grau); font-size: 13.5px; line-height:1.45; flex:1; }
 .karte .audio { background:#e9fbf0; color:#0f7a3d; border-radius:10px; padding:5px 10px; font-weight:700; font-size:13px; align-self:flex-start; }
@@ -590,6 +593,10 @@ Object.assign(T.fr, { resKnopf:"🔔 Réserver", resTitel:"Réserver un livre ou
 Object.assign(T.fr, { korbKnopf:"Panier", zurueck:"Précédent", weiter:"Suivant" }); Object.assign(T.de, { korbKnopf:"Warenkorb", zurueck:"Zurück", weiter:"Weiter" }); Object.assign(T.ar, { korbKnopf:"السلة", zurueck:"السابق", weiter:"التالي" }); Object.assign(T.en, { korbKnopf:"Cart", zurueck:"Back", weiter:"Next" });
 Object.assign(T.de, { mehrBuch:"Buch oder CD hinzufügen", mehrPdf:"Buch hinzufügen", weg:"entfernen" }); Object.assign(T.fr, { mehrBuch:"Ajouter un livre ou un CD", mehrPdf:"Ajouter un livre", weg:"retirer" }); Object.assign(T.ar, { mehrBuch:"أضف كتابًا أو قرصًا", mehrPdf:"أضف كتابًا", weg:"إزالة" }); Object.assign(T.en, { mehrBuch:"Add a book or CD", mehrPdf:"Add a book", weg:"remove" });
 Object.assign(T.de, { zurBestellung:"Weiter zur Bestellung" }); Object.assign(T.fr, { zurBestellung:"Passer la commande" }); Object.assign(T.ar, { zurBestellung:"إتمام الطلب" }); Object.assign(T.en, { zurBestellung:"Go to order" });
+Object.assign(T.de, { abAm:"Erscheint am {d}", abT:"Tage", abH:"Std", abM:"Min", abS:"Sek", resBtn:"🔔 Reservieren" });
+Object.assign(T.fr, { abAm:"Sortie le {d}", abT:"jours", abH:"h", abM:"min", abS:"s", resBtn:"🔔 Réserver" });
+Object.assign(T.ar, { abAm:"يصدر في {d}", abT:"يوم", abH:"ساعة", abM:"دقيقة", abS:"ثانية", resBtn:"🔔 احجز" });
+Object.assign(T.en, { abAm:"Available on {d}", abT:"days", abH:"hrs", abM:"min", abS:"sec", resBtn:"🔔 Reserve" });
 Object.assign(T.de, { jetztDa:"Jetzt bestellen", resKurz:"Reservieren", kCdName:"CD", kCdText:"Alle Hörtexte der Serie auf einer CD", kCdDazu:"Kommt mit den Büchern", kCdBald:"Kommt bald. Die Audios gibt es dann auch online über den QR-Code im Buch." });
 Object.assign(T.fr, { jetztDa:"Disponible", resKurz:"Réserver", kCdName:"CD", kCdText:"Tous les dialogues de la série sur un CD", kCdDazu:"Sort avec les livres", kCdBald:"Bientôt. L’audio sera aussi en ligne avec le code QR du livre." });
 Object.assign(T.ar, { jetztDa:"متوفر الآن", resKurz:"احجز", kCdName:"قرص CD", kCdText:"جميع حوارات السلسلة على قرص واحد", kCdDazu:"يصدر مع الكتب", kCdBald:"قريبًا. ستتوفر التسجيلات أيضًا عبر رمز QR في الكتاب." });
@@ -607,6 +614,16 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
 const tx = o => o ? (o[L] || o.en || o.fr || o.de || "") : "";
 const ist = () => K.regionen[R];
 const preis = p => { const x = (p.preise || {})[R]; return (x != null && ist().art === "pdf" && !(B[p.id] && B[p.id].druck)) ? null : x; };
+/* Erscheinungstag: katalog.json -> produkte -> "ab": "2027-01-20T00:00:00+01:00". Vorher nur reservieren (Preis und Infos sichtbar), danach schaltet die Seite von selbst auf Bestellen um. */
+const nochNicht = p => !!(p && p.ab && Date.now() < Date.parse(p.ab));
+const kaufbar = p => preis(p) != null && !nochNicht(p);
+const abTag = p => t("abAm").replace("{d}", new Intl.DateTimeFormat(L === "ar" ? "ar-" + (R === "MA" || R === "EG" ? R : "TN") + "-u-nu-latn" : L === "en" ? "en-GB" : L, { day:"numeric", month:"long", year:"numeric", timeZone:"Europe/Berlin" }).format(new Date(p.ab)));
+const uhrText = p => { const s = Math.max(0, Math.ceil((Date.parse(p.ab) - Date.now()) / 1000)), z = n => String(n).padStart(2, "0"); return [[Math.floor(s / 86400), "abT"], [z(Math.floor(s / 3600) % 24), "abH"], [z(Math.floor(s / 60) % 60), "abM"], [z(s % 60), "abS"]].map(x => `<span>${x[0]}<small>${t(x[1])}</small></span>`).join(""); };
+const abBox = p => `<div class="ab"><b>${esc(abTag(p))}</b><div class="uhr" data-ab="${p.id}" aria-hidden="true">${uhrText(p)}</div></div>`;
+let WARTEN = 0;
+setInterval(() => { if (!K) return; const n = K.produkte.filter(nochNicht).length;
+  if (n !== WARTEN) { const um = n < WARTEN; WARTEN = n; if (um) { alles(); if ($("details").style.display === "block") detailsZu(); return; } }   /* Stichtag erreicht: Seite schaltet um, auch wenn sie offen ist */
+  document.querySelectorAll("[data-ab]").forEach(e => { const p = K.produkte.find(x => x.id === e.dataset.ab); if (p) e.innerHTML = uhrText(p); }); }, 1000);
 const geld = (x, w) => (w === "TND" ? x.toFixed(2) + " TND" : x.toFixed(2).replace(".", L === "de" ? "," : ".") + " €");
 const ordner = id => "buecher/" + id + "/";   /* große Dateien dürfen in einem anderen Repository liegen: info.json -> druck.ort und audio_ort, z. B. "/puls-2/pflege1/druck/" */
 
@@ -709,15 +726,16 @@ const seiten = () => { const s = K.seiten && K.seiten.length ? K.seiten : [{ id:
 const bald = id => baldListe().filter(b => b.serie === id && !K.produkte.some(p => p.id === b.id));   /* sobald ein Buch verkauft wird, verschwindet die graue Karte von selbst */
 const serieDa = id => bald(id).length || K.produkte.some(p => serieVon(p.id) === id && (ist().art === "druck" || B[p.id].art === "buch"));
 const serieName = id => { const s = K.serien.find(x => x.id === id); return s ? tx(s.name).split(" – ")[0] : id; };
-const zuKaufen = id => K.produkte.some(p => serieVon(p.id) === id && B[p.id].art === "buch");
+const zuKaufen = id => K.produkte.some(p => serieVon(p.id) === id && B[p.id].art === "buch" && !nochNicht(p));
+const reservierbar = id => K.produkte.find(p => serieVon(p.id) === id && B[p.id].art === "buch" && nochNicht(p));
 const bildVon = id => { const b = (baldListe().find(x => x.id === id) || {}).cover; return K.produkte.some(x => x.id === id) ? ordner(id) + "cover.jpg" : b || ""; };
 /* Oben vier Bildkarten, links das feste Menü mit allen Serien; beide zeigen immer dasselbe. Name ("kurz") und drei Cover ("bilder"): katalog.json -> seiten */
 let JETZT = "";
 function chips(){
   const s = seiten(), jahr = (K.werbung || {}).jahr ? " " + K.werbung.jahr : ""; SEITE = Math.min(Math.max(0, SEITE), s.length - 1); $("chips").style.display = s.length < 2 ? "none" : "";
   $("chips").innerHTML = s.map((x, n) => `<button type="button" class="${n === SEITE ? "on" : ""}" ${n === SEITE ? 'aria-current="page"' : ""} onclick="zurSeite(${n})"><b>${esc(tx(x.kurz || x.name))}</b><small>${x.serien.map(id => esc(serieName(id).replace("Puls ", ""))).join(", ")}</small><em>${x.serien.some(zuKaufen) ? t("jetztDa") : esc(t("baldBand") + jahr)}</em><span class="faecher">${(x.bilder || []).map(bildVon).filter(Boolean).map(b => `<img src="${esc(b)}" alt="" onerror="this.remove()">`).join("")}</span></button>`).join("");
-  $("seitenmenue").innerHTML = s.map(x => `<h4>${esc(tx(x.kurz || x.name))}</h4>` + x.serien.map(id => `<button type="button" data-s="${id}" onclick="zurSerie('${id}')">${esc(serieName(id))}<small>${zuKaufen(id) ? "" : t("baldBand")}</small></button>`).join("")).join("") +
-    `<select aria-label="${esc(t("buchTitel"))}" onchange="if (this.value) zurSerie(this.value)"><option value="" hidden>${esc(t("buchTitel"))} …</option>${s.map(x => `<optgroup label="${esc(tx(x.kurz || x.name))}">${x.serien.map(id => `<option value="${id}">${esc(serieName(id))}${zuKaufen(id) ? "" : " (" + t("baldBand") + ")"}</option>`).join("")}</optgroup>`).join("")}</select>`;
+  $("seitenmenue").innerHTML = s.map(x => `<h4>${esc(tx(x.kurz || x.name))}</h4>` + x.serien.map(id => `<button type="button" data-s="${id}" onclick="zurSerie('${id}')">${esc(serieName(id))}<small>${zuKaufen(id) ? "" : reservierbar(id) ? t("resKurz") : t("baldBand")}</small></button>`).join("")).join("") +
+    `<select aria-label="${esc(t("buchTitel"))}" onchange="if (this.value) zurSerie(this.value)"><option value="" hidden>${esc(t("buchTitel"))} …</option>${s.map(x => `<optgroup label="${esc(tx(x.kurz || x.name))}">${x.serien.map(id => `<option value="${id}">${esc(serieName(id))}${zuKaufen(id) ? "" : " (" + (reservierbar(id) ? t("resKurz") : t("baldBand")) + ")"}</option>`).join("")}</optgroup>`).join("")}</select>`;
   menueZeigt(SERIE !== "alle" ? SERIE : s[SEITE].serien[0]);
 }
 function menueZeigt(id){ JETZT = id; $("seitenmenue").querySelectorAll("button").forEach(b => { const an = b.dataset.s === id; b.classList.toggle("on", an); an ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); }); const w = $("seitenmenue").querySelector("select"); if (w) w.value = id; }
@@ -749,14 +767,15 @@ addEventListener("popstate", () => { if (!K) return; if (!ausAdresse()) { SEITE 
 function produkte(){ setTimeout(animieren, 0);
   const druck = ist().art === "druck", w = ist().waehrung;
   const karte = p => {
-    const b = B[p.id], pr = preis(p), hat = pr != null;
+    const b = B[p.id], pr = preis(p), hat = pr != null, warte = nochNicht(p);
     const bild = b.art === "buch" ? `<img src="${ordner(p.id)}cover.jpg" alt="" draggable="false" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ico',textContent:'📘'}))">` : b.art === "cd" ? cdBild(serieName(serieVon(p.id)), serieVon(p.id)) : `<span class="ico">${b.icon || "📘"}</span>`;
     let kauf = "";
-    if (hat && druck) kauf = `<div class="menge"><span>${t("qte")}</span>
+    if (warte) kauf = `${abBox(p)}<button type="button" class="kaufen" onclick="resAuf('${p.id}')">${t("resBtn")}</button>`;
+    else if (hat && druck) kauf = `<div class="menge"><span>${t("qte")}</span>
         <button type="button" onclick="aendere('${p.id}',-1)">−</button>
         <input type="number" min="0" data-m="${p.id}" value="${menge[p.id]}" onchange="setze('${p.id}',this.value)">
         <button type="button" onclick="aendere('${p.id}',1)">+</button></div>`;
-    if (hat && !druck) kauf = `<button class="kaufen ${pdfKorb.has(p.id) ? "drin" : ""}" onclick="pdfUmschalten('${p.id}')">${pdfKorb.has(p.id) ? t("imKorb") : t("inKorb")}</button>`;
+    else if (hat && !druck) kauf = `<button class="kaufen ${pdfKorb.has(p.id) ? "drin" : ""}" onclick="pdfUmschalten('${p.id}')">${pdfKorb.has(p.id) ? t("imKorb") : t("inKorb")}</button>`;
     return `<div class="karte">
       <div class="bild" onclick="${b.praes ? `details('${p.id}')` : ""}">${bild}</div>
       <div class="inhalt">
@@ -779,12 +798,12 @@ function produkte(){ setTimeout(animieren, 0);
   /* Eine Reihe pro Serie, alles in der Mitte. CD am Ende: die echte, sonst (Serie kommt erst) die angekündigte. Ohne CD: katalog.json -> serien -> "cd": false
      Zwei Serien in einer Reihe: katalog.json -> seiten -> "zusammen"; ihre CDs stehen dann darunter in einer eigenen Reihe. */
   const teile = id => { const da = K.produkte.filter(p => serieVon(p.id) === id), kommt = bald(id), cds = druck ? da.filter(p => B[p.id].art === "cd") : [], buch = da.filter(p => B[p.id].art === "buch");
-    return { id, kaufbar: buch.length > 0, buecher: buch.map(karte).concat(kommt.map(karteKommt)), cds: cds.length ? cds.map(karte) : druck && (kommt.length || buch.length) && (K.serien.find(x => x.id === id) || {}).cd !== false ? [cdKommt(id, buch.length > 0)] : [] }; };
+    return { id, kaufbar: buch.some(p => !nochNicht(p)), ab: buch.find(nochNicht), offen: kommt.length > 0, buecher: buch.map(karte).concat(kommt.map(karteKommt)), cds: cds.length ? cds.map(karte) : druck && (kommt.length || buch.length) && (K.serien.find(x => x.id === id) || {}).cd !== false ? [cdKommt(id, buch.length > 0)] : [] }; };
   const se = seiten()[SEITE], reihen = []; se.serien.forEach(id => { const g = (se.zusammen || []).find(x => x.includes(id)), r = g && reihen.find(x => x.some(y => g.includes(y.id))); r ? r.push(teile(id)) : reihen.push([teile(id)]); });
   const zeilen = r => r.length > 1 ? [r.flatMap(x => x.buecher), r.flatMap(x => x.cds)] : [[...r[0].buecher, ...r[0].cds]];
   /* alle Karten einer Seite gleich breit: 5 in einer Reihe, bei 5 Büchern + CD 6 */
   const breite = Math.min(6, Math.max(5, ...reihen.flatMap(zeilen).map(z => z.length)));
-  $("produkte").innerHTML = reihen.map(r => `<section class="reihe"><div class="rkopf"><h3>${r.map(x => `<span id="serie-${x.id}">${esc(serieName(x.id))}</span>`).join(" · ")}</h3><span class="stand ${r.some(x => x.kaufbar) ? "" : "bald2"}">${r.some(x => x.kaufbar) ? t("jetztDa") : t("baldBand") + jahr}</span></div>
+  $("produkte").innerHTML = reihen.map(r => `<section class="reihe"><div class="rkopf"><h3>${r.map(x => `<span id="serie-${x.id}">${esc(serieName(x.id))}</span>`).join(" · ")}</h3><span class="stand ${r.some(x => x.kaufbar) ? "" : "bald2"}">${r.some(x => x.kaufbar) ? t("jetztDa") : r.some(x => x.ab) ? (r.some(x => x.offen) ? t("resKurz") : esc(abTag(r.find(x => x.ab).ab))) :   /* Datum nur, wenn es für alle Bücher der Reihe gilt */ t("baldBand") + jahr}</span></div>
     <div class="platz" style="--n:${breite}">${zeilen(r).filter(z => z.length).map(z => z.join("")).join('<i class="umbruch"></i>')}</div></section>`).join("");
 }
 /* Gezeichnete CD mit dem Namen der Serie */
@@ -808,27 +827,30 @@ function details(id){
       <h4>${t("fuerWen")}</h4>
       <p class="ptext" style="margin:0">${esc(i.fuer)}</p>
       <div class="fakten">${b.seiten ? `<span>${b.seiten} ${t("seiten")}</span>` : ""}${(i.fakten || []).map(x => `<span>${esc(x)}</span>`).join("")}${ist().art === "pdf" && hatAudio(b) ? `<span>${t("audioInkl")}</span>` : ""}<span>${hat ? geld(pr, ist().waehrung) : t("bientot")}</span></div>
+      ${nochNicht(p) ? abBox(p) : ""}
       <div class="aktionen">
-        ${hat ? `<button class="btn blau" onclick="bestelleEins('${id}')">🛒 ${t("bestellen")}</button>` : ""}
+        ${nochNicht(p) ? `<button class="btn blau" onclick="detailsZu(); resAuf('${id}')">${t("resBtn")}</button>` : hat ? `<button class="btn blau" onclick="bestelleEins('${id}')">🛒 ${t("bestellen")}</button>` : ""}
         ${b.vorschau ? `<button class="btn weiss" style="border:2px solid var(--blau)" onclick="leserAuf('${id}')">📖 ${t("apercu")}</button>` : ""}
       </div>
     </div></div>`;
   $("details").style.display = "block";
 }
 function detailsZu(){ $("details").style.display = "none"; }
+const darf = id => kaufbar(K.produkte.find(p => p.id === id));   /* vor dem Erscheinungstag kommt nichts in den Warenkorb */
 function bestelleEins(id){
+  if (!darf(id)) return;
   detailsZu();
   if (ist().art === "druck") { menge[id] = Math.max(1, menge[id]); produkte(); rechneDruck(); $("bestellungDruck").scrollIntoView({ behavior:"smooth" }); }
   else { pdfKorb.add(id); produkte(); rechnePdf(); $("bestellungPdf").scrollIntoView({ behavior:"smooth" }); }
 }
 function mengeZeigen(id){ const i = document.querySelector(`#produkte input[data-m="${id}"]`); if (i) i.value = menge[id]; }
-function aendere(id, d){ menge[id] = Math.min(999, Math.max(0, (menge[id] || 0) + d)); mengeZeigen(id); rechneDruck(); }
+function aendere(id, d){ if (!darf(id)) return; menge[id] = Math.min(999, Math.max(0, (menge[id] || 0) + d)); mengeZeigen(id); rechneDruck(); }
 /* Plus und Minus in „Ihre Bestellung“ */
-function korbAendern(id, d){ if (ist().art === "druck") aendere(id, d); else { d > 0 ? pdfKorb.add(id) : pdfKorb.delete(id); produkte(); rechnePdf(); } }
-function korbMehr(){ const druck = ist().art === "druck", l = K.produkte.filter(p => preis(p) != null && (druck ? !menge[p.id] : B[p.id].art === "buch" && !pdfKorb.has(p.id)));
+function korbAendern(id, d){ if (ist().art === "druck") aendere(id, d); else { d > 0 ? darf(id) && pdfKorb.add(id) : pdfKorb.delete(id); produkte(); rechnePdf(); } }
+function korbMehr(){ const druck = ist().art === "druck", l = K.produkte.filter(p => kaufbar(p) && (druck ? !menge[p.id] : B[p.id].art === "buch" && !pdfKorb.has(p.id)));
   return l.length ? `<select class="kmehr" aria-label="${esc(t(druck ? "mehrBuch" : "mehrPdf"))}" onchange="if (this.value) korbAendern(this.value, 1)"><option value="">+ ${esc(t(druck ? "mehrBuch" : "mehrPdf"))}</option>${l.map(p => `<option value="${p.id}">${esc(tx(B[p.id].name))} · ${geld(preis(p), ist().waehrung)}</option>`).join("")}</select>` : ""; }
-function setze(id, v){ menge[id] = Math.min(999, Math.max(0, parseInt(v) || 0)); rechneDruck(); }
-function pdfUmschalten(id){ pdfKorb.has(id) ? pdfKorb.delete(id) : pdfKorb.add(id); produkte(); rechnePdf(); }
+function setze(id, v){ if (!darf(id)) return; menge[id] = Math.min(999, Math.max(0, parseInt(v) || 0)); rechneDruck(); }
+function pdfUmschalten(id){ if (!darf(id)) return; pdfKorb.has(id) ? pdfKorb.delete(id) : pdfKorb.add(id); produkte(); rechnePdf(); }
 
 /* ===================== Werbung ===================== */
 function baldAlles(){
@@ -861,7 +883,7 @@ function werbung(){
 /* ===================== Reservierung ===================== */
 function resAuf(id){
   const f = $("resForm"); f.style.display = ""; $("resDanke").style.display = "none"; $("resFehler").textContent = "";
-  $("resListe").innerHTML = [...baldListe().filter(b => !K.produkte.some(p => p.id === b.id)), ...cdListe()].map(b => `<label><input type="checkbox" value="${esc(b.id)}" ${b.id === id ? "checked" : ""}> ${esc(b.name)}</label>`).join("");
+  $("resListe").innerHTML = [...K.produkte.filter(nochNicht).map(p => ({ id:p.id, name:tx(B[p.id].name) })), ...baldListe().filter(b => !K.produkte.some(p => p.id === b.id)), ...cdListe()].map(b => `<label><input type="checkbox" value="${esc(b.id)}" ${b.id === id ? "checked" : ""}> ${esc(b.name)}</label>`).join("");
   if (!f.tel.value) f.tel.value = ({ TN:"+216 ", EG:"+20 ", MA:"+212 " })[R] || "";
   $("reservieren").style.display = "block";
 }
@@ -919,7 +941,7 @@ function rechneDruck(){
   korbKnopf();
   if (!K || ist().art !== "druck") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
-  K.produkte.forEach(p => { const m = menge[p.id], pr = preis(p); if (m > 0 && pr != null) {
+  K.produkte.forEach(p => { const m = menge[p.id], pr = preis(p); if (m > 0 && kaufbar(p)) {
     summe += m * pr; zeilen.push([`<span class="kz"><span class="kn">${esc(tx(B[p.id].name))}</span><span class="pm"><button type="button" onclick="korbAendern('${p.id}',-1)" aria-label="${esc(tx(B[p.id].name))}: −1">−</button><b>${m}</b><button type="button" onclick="korbAendern('${p.id}',1)" aria-label="${esc(tx(B[p.id].name))}: +1">+</button></span></span>`, m * pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:m, preis:pr }); } });
   const rb = rabatt("formDruck"), lief = summe > 0 ? (K.einstellungen.lieferung_tunesien || 0) : 0;
   const total = korbZeichnen(zeilen, summe, rb, lief, w, "korbDruck", "summeDruck");
@@ -929,7 +951,7 @@ function rechnePdf(){
   korbKnopf();
   if (!K || ist().art !== "pdf") return {};
   const w = ist().waehrung; let summe = 0; const zeilen = [], pos = [];
-  K.produkte.forEach(p => { const pr = preis(p); if (pdfKorb.has(p.id) && pr != null) {
+  K.produkte.forEach(p => { const pr = preis(p); if (pdfKorb.has(p.id) && kaufbar(p)) {
     summe += pr; zeilen.push([`<span class="kz"><span class="kn">${esc(tx(B[p.id].name))} (PDF)</span><span class="pm"><button type="button" onclick="korbAendern('${p.id}',-1)" title="${t("weg")}" aria-label="${esc(tx(B[p.id].name))}: ${t("weg")}">−</button></span></span>`, pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:1, preis:pr }); } });
   const rb = rabatt("formPdf");
   const total = korbZeichnen(zeilen, summe, rb, 0, w, "korbPdf", "summePdf");

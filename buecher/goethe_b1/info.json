@@ -1,0 +1,100 @@
+{
+ "serie": "goethe",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Goethe B1",
+  "de": "Puls Goethe B1",
+  "ar": "Puls Goethe B1",
+  "en": "Puls Goethe B1"
+ },
+ "kurz": {
+  "de": "15 komplette Modelltests zur Vorbereitung auf das Goethe-Zertifikat B1, mit Lösungen, Hörtexten und Musterantworten. Audio folgt online über den QR-Code im Buch.",
+  "fr": "15 examens blancs complets pour préparer le Goethe-Zertifikat B1, avec corrigés, transcriptions et réponses modèles. L’audio suivra en ligne avec le code QR du livre.",
+  "ar": "15 نموذج امتحان كامل للتحضير لشهادة Goethe-Zertifikat B1، مع الحلول ونصوص الاستماع وإجابات نموذجية. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+  "en": "15 complete practice tests to prepare for the Goethe-Zertifikat B1, with answer keys, transcripts and model answers. Audio will follow online via the QR code in the book."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Fünfzehnmal üben. Einmal ruhig in die Prüfung gehen.",
+   "text": "Jeder Test hat die vier Module Lesen, Hören, Schreiben und Sprechen, mit Zeitplan und Punktetabelle. Sie üben mit der Uhr, kontrollieren Ihre Lösungen und sehen, was noch fehlt. Unabhängiges Übungsbuch, kein offizielles Produkt des Goethe-Instituts.",
+   "punkte": [
+    "15 vollständige Modelltests mit je 18 Seiten",
+    "Alle Lösungen für Lesen und Hören",
+    "Alle Hörtexte zum Nachlesen",
+    "Musterantworten für Schreiben und Sprechen in jedem Test",
+    "12 Beispiele mit Erklärungen, häufige Fehler und Redemittel"
+   ],
+   "fuer": "Alle, die sich auf eine Deutschprüfung B1 vorbereiten.",
+   "fakten": [
+    "15 Modelltests",
+    "368 Seiten",
+    "Niveau B1"
+   ]
+  },
+  "fr": {
+   "slogan": "S’entraîner quinze fois. Aller à l’examen l’esprit tranquille.",
+   "text": "Chaque test comprend les quatre modules : lire, écouter, écrire et parler, avec un planning et un barème. Vous vous entraînez en temps réel, vous vérifiez vos réponses et vous voyez ce qu’il reste à travailler. Livre d’entraînement indépendant, sans lien officiel avec le Goethe-Institut.",
+   "punkte": [
+    "15 examens blancs complets de 18 pages chacun",
+    "Tous les corrigés pour la lecture et l’écoute",
+    "Toutes les transcriptions des textes audio",
+    "Des réponses modèles à l’écrit et à l’oral dans chaque test",
+    "12 exemples expliqués, erreurs fréquentes et expressions utiles"
+   ],
+   "fuer": "Toutes les personnes qui préparent un examen d’allemand B1.",
+   "fakten": [
+    "15 examens blancs",
+    "368 pages",
+    "Niveau B1"
+   ]
+  },
+  "ar": {
+   "slogan": "تدرّب خمس عشرة مرة، وادخل الامتحان بهدوء.",
+   "text": "يحتوي كل نموذج على الأقسام الأربعة: القراءة والاستماع والكتابة والمحادثة، مع خطة زمنية وجدول للنقاط. تتدرب بالوقت الحقيقي، وتراجع حلولك، وتعرف ما الذي يحتاج إلى مزيد من التدريب. كتاب تدريب مستقل وليس منتجًا رسميًا لمعهد غوته.",
+   "punkte": [
+    "15 نموذج امتحان كامل، في كل نموذج 18 صفحة",
+    "جميع حلول القراءة والاستماع",
+    "جميع نصوص الاستماع",
+    "إجابات نموذجية للكتابة والمحادثة في كل نموذج",
+    "12 مثالًا مع الشرح، وأخطاء شائعة، وعبارات مفيدة"
+   ],
+   "fuer": "لكل من يستعد لامتحان اللغة الألمانية B1.",
+   "fakten": [
+    "15 نموذج امتحان",
+    "368 صفحة",
+    "المستوى B1"
+   ]
+  },
+  "en": {
+   "slogan": "Practise fifteen times. Walk into the exam calmly.",
+   "text": "Every test has the four modules: reading, listening, writing and speaking, with a timetable and a score table. You practise against the clock, check your answers and see what still needs work. Independent practice book, not an official product of the Goethe-Institut.",
+   "punkte": [
+    "15 complete practice tests of 18 pages each",
+    "All answers for reading and listening",
+    "All audio transcripts",
+    "Model answers for writing and speaking in every test",
+    "12 examples with explanations, common mistakes and useful phrases"
+   ],
+   "fuer": "Anyone preparing for a German B1 exam.",
+   "fakten": [
+    "15 practice tests",
+    "368 pages",
+    "Level B1"
+   ]
+  }
+ },
+ "seiten": 368,
+ "vorschau": 30,
+ "druck": {
+  "teile": 19,
+  "paket": 20,
+  "ort": "/puls-goethe_b1/druck/",
+  "schluessel": "o+7braEJpALDe1u/ay5jiTyOcKJCoZ0F320OdQbhuFGIrt1hBFlhpAXcYyfWNTzskuRn3KJukdyE1uSz",
+  "pdf": {
+   "teile": 1,
+   "bytes": 14370342,
+   "seiten": 368,
+   "v": "9a1155206a"
+  }
+ }
+}
