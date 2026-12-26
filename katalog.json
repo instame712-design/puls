@@ -125,7 +125,8 @@
         "de": "Puls Integration",
         "ar": "Puls Integration – الاندماج",
         "en": "Puls Integration"
-      }
+      },
+      "cd": false
     },
     {
       "id": "medizin",
@@ -778,65 +779,104 @@
         "integration"
       ],
       "name": {
-        "de": "Pflege & Integration",
-        "fr": "Soins & intégration",
-        "ar": "التمريض والاندماج",
-        "en": "Nursing & integration"
-      }
+        "de": "Pflege, Azubi & Integration",
+        "fr": "Soins, apprentis & intégration",
+        "ar": "التمريض والتكوين والاندماج",
+        "en": "Nursing, trainees & integration"
+      },
+      "kurz": {
+        "de": "Pflege",
+        "fr": "Soins infirmiers",
+        "ar": "التمريض",
+        "en": "Nursing"
+      },
+      "bilder": [
+        "pflege1",
+        "azubi1",
+        "integration_ar"
+      ]
     },
     {
-      "id": "fach1",
+      "id": "fach",
       "serien": [
         "physio",
-        "biotech"
+        "biotech",
+        "natur"
+      ],
+      "zusammen": [
+        [
+          "biotech",
+          "natur"
+        ]
       ],
       "name": {
-        "de": "Physio & Biotech",
-        "fr": "Kiné & biotech",
-        "ar": "العلاج الطبيعي والتكنولوجيا الحيوية",
-        "en": "Physio & biotech"
-      }
+        "de": "Physio, Biotech & Natur",
+        "fr": "Kiné, biotech & biologie",
+        "ar": "العلاج الطبيعي والبيوتكنولوجيا والأحياء",
+        "en": "Physio, biotech & biology"
+      },
+      "kurz": {
+        "de": "Therapie & Labor",
+        "fr": "Thérapie & labo",
+        "ar": "العلاج والمختبر",
+        "en": "Therapy & lab"
+      },
+      "bilder": [
+        "physio1",
+        "biotech1",
+        "natur1"
+      ]
     },
     {
-      "id": "fach2",
+      "id": "medizin",
       "serien": [
         "medizin",
         "ata",
-        "ota",
-        "natur"
+        "ota"
       ],
       "name": {
-        "de": "Medizin, OP & Biologie",
-        "fr": "Médecine, bloc & biologie",
-        "ar": "الطب وغرفة العمليات وعلم الأحياء",
-        "en": "Medicine, theatre & biology"
-      }
+        "de": "Medizin, ATA & OTA",
+        "fr": "Médecine, ATA & OTA",
+        "ar": "الطب والتخدير والعمليات",
+        "en": "Medicine, ATA & OTA"
+      },
+      "kurz": {
+        "de": "Medizin & OP",
+        "fr": "Médecine & bloc",
+        "ar": "الطب والعمليات",
+        "en": "Medicine & theatre"
+      },
+      "bilder": [
+        "medizin1",
+        "ata1",
+        "ota1"
+      ]
     },
     {
-      "id": "pruef1",
+      "id": "pruefung",
       "serien": [
         "goethe",
-        "oesd"
-      ],
-      "name": {
-        "de": "Goethe & ÖSD",
-        "fr": "Goethe & ÖSD",
-        "ar": "Goethe و ÖSD",
-        "en": "Goethe & ÖSD"
-      }
-    },
-    {
-      "id": "pruef2",
-      "serien": [
+        "oesd",
         "telc",
         "ecl"
       ],
       "name": {
-        "de": "telc & ECL",
-        "fr": "telc & ECL",
-        "ar": "telc و ECL",
-        "en": "telc & ECL"
-      }
+        "de": "Prüfungen: Goethe, ÖSD, telc & ECL",
+        "fr": "Examens : Goethe, ÖSD, telc & ECL",
+        "ar": "الامتحانات: Goethe وÖSD وtelc وECL",
+        "en": "Exams: Goethe, ÖSD, telc & ECL"
+      },
+      "kurz": {
+        "de": "Prüfungen",
+        "fr": "Examens",
+        "ar": "الامتحانات",
+        "en": "Exams"
+      },
+      "bilder": [
+        "goethe_b1",
+        "oesd_b2",
+        "telc_b1"
+      ]
     }
   ]
 }
