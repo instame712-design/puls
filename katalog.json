@@ -333,6 +333,39 @@
       "ab": "2027-01-20T00:00:00+01:00"
     },
     {
+      "id": "goethe_b2",
+      "preise": {
+        "TN": 55,
+        "EU": 24.99,
+        "EG": 13.99,
+        "MA": 13.99,
+        "WELT": 26.99
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
+    },
+    {
+      "id": "oesd_b2",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 13.99,
+        "MA": 13.99,
+        "WELT": 21.99
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
+    },
+    {
+      "id": "natur1",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 21.99
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
+    },
+    {
       "id": "audio_pflege",
       "preise": {
         "TN": 2
@@ -383,6 +416,43 @@
           "fr": "15 examens blancs complets pour préparer le Goethe-Zertifikat B1, avec corrigés, transcriptions et réponses modèles. L’audio suivra en ligne avec le code QR du livre.",
           "ar": "15 نموذج امتحان كامل للتحضير لشهادة Goethe-Zertifikat B1، مع الحلول ونصوص الاستماع وإجابات نموذجية. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
           "en": "15 complete practice tests to prepare for the Goethe-Zertifikat B1, with answer keys, transcripts and model answers. Audio will follow online via the QR code in the book."
+        }
+      },
+      {
+        "id": "goethe_b2",
+        "name": "Puls Goethe B2",
+        "serie": "goethe",
+        "cover": "buecher/goethe_b2/cover.jpg",
+        "text": {
+          "de": "15 komplette Modelltests zur Vorbereitung auf das Goethe-Zertifikat B2, mit Lösungen, Hörtexten und Musterantworten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "15 examens blancs complets pour préparer le Goethe-Zertifikat B2, avec corrigés, transcriptions et réponses modèles. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "15 نموذج امتحان كامل للتحضير لشهادة Goethe-Zertifikat B2، مع الحلول ونصوص الاستماع وإجابات نموذجية. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "15 complete practice tests to prepare for the Goethe-Zertifikat B2, with answer keys, transcripts and model answers. Audio will follow online via the QR code in the book."
+        }
+      },
+      {
+        "id": "oesd_b2",
+        "name": "Puls ÖSD B2",
+        "serie": "oesd",
+        "cover": "buecher/oesd_b2/cover.jpg",
+        "text": {
+          "de": "15 komplette Modelltests zur Vorbereitung auf das ÖSD Zertifikat B2, mit Lösungen, Hörtexten und Musterantworten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "15 examens blancs complets pour préparer l’ÖSD Zertifikat B2, avec corrigés, transcriptions et réponses modèles. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "15 نموذج امتحان كامل للتحضير لشهادة ÖSD Zertifikat B2، مع الحلول ونصوص الاستماع وإجابات نموذجية. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "15 complete practice tests to prepare for the ÖSD Zertifikat B2, with answer keys, transcripts and model answers. Audio will follow online via the QR code in the book."
+        }
+      },
+      {
+        "id": "natur1",
+        "name": "Puls Natur 1",
+        "serie": "natur",
+        "zeile": "ota",
+        "cover": "buecher/natur1/cover.jpg",
+        "text": {
+          "de": "Deutsch für die Biologie, Niveau B2: Zelle, Gene und Forschung in 22 Themen. In Farbe, mit Lösungen und Hörtexten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "L’allemand pour la biologie, niveau B2 : cellule, gènes et recherche en 22 thèmes. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "الألمانية لعلم الأحياء، مستوى B2: الخلية والجينات والبحث في 22 موضوعًا. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "German for biology, level B2: cells, genes and research in 22 topics. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
         }
       },
       {
@@ -503,19 +573,6 @@
           "fr": "Kenntnisprüfung avec cas cliniques",
           "ar": "امتحان المعادلة مع حالات",
           "en": "Kenntnisprüfung with case studies"
-        }
-      },
-      {
-        "id": "natur1",
-        "name": "Puls Natur 1",
-        "serie": "natur",
-        "zeile": "ota",
-        "cover": "werbung/natur1.jpg",
-        "text": {
-          "de": "Biologie: Zelle, Gene und Forschung, B2",
-          "fr": "Biologie : cellule, gènes et recherche, B2",
-          "ar": "علم الأحياء: الخلية والجينات والبحث، B2",
-          "en": "Biology: cells, genes and research, B2"
         }
       },
       {
@@ -652,18 +709,6 @@
         }
       },
       {
-        "id": "goethe_b2",
-        "name": "Puls Goethe B2",
-        "serie": "goethe",
-        "cover": "werbung/goethe_b2.jpg",
-        "text": {
-          "de": "15 Modelltests Goethe B2",
-          "fr": "15 examens blancs Goethe B2",
-          "ar": "15 نموذج امتحان Goethe B2",
-          "en": "15 practice tests Goethe B2"
-        }
-      },
-      {
         "id": "goethe_c1",
         "name": "Puls Goethe C1",
         "serie": "goethe",
@@ -709,18 +754,6 @@
           "fr": "15 examens blancs ÖSD B1",
           "ar": "15 نموذج امتحان ÖSD B1",
           "en": "15 practice tests ÖSD B1"
-        }
-      },
-      {
-        "id": "oesd_b2",
-        "name": "Puls ÖSD B2",
-        "serie": "oesd",
-        "cover": "werbung/oesd_b2.jpg",
-        "text": {
-          "de": "15 Modelltests ÖSD B2",
-          "fr": "15 examens blancs ÖSD B2",
-          "ar": "15 نموذج امتحان ÖSD B2",
-          "en": "15 practice tests ÖSD B2"
         }
       },
       {
@@ -793,6 +826,78 @@
           "fr": "15 examens blancs ECL C1",
           "ar": "15 نموذج امتحان ECL C1",
           "en": "15 practice tests ECL C1"
+        }
+      },
+      {
+        "id": "interview_allgemein",
+        "name": "Puls Interview Allgemein",
+        "serie": "integration",
+        "cover": "werbung/interview_allgemein.jpg",
+        "text": {
+          "de": "Das Vorstellungsgespräch auf Deutsch, Deutsch + Arabisch",
+          "fr": "L’entretien d’embauche en allemand, allemand + arabe",
+          "ar": "مقابلة العمل بالألمانية، ألماني + عربي",
+          "en": "The job interview in German, German + Arabic"
+        }
+      },
+      {
+        "id": "interview_pflege",
+        "name": "Puls Interview Pflege",
+        "serie": "pflege",
+        "cover": "werbung/interview_pflege.jpg",
+        "text": {
+          "de": "Fachfragen für Pflegekräfte, Deutsch + Arabisch",
+          "fr": "Questions professionnelles pour infirmiers, allemand + arabe",
+          "ar": "أسئلة مهنية للممرضين، ألماني + عربي",
+          "en": "Professional questions for nurses, German + Arabic"
+        }
+      },
+      {
+        "id": "interview_azubi",
+        "name": "Puls Interview Azubi",
+        "serie": "azubi",
+        "cover": "werbung/interview_azubi.jpg",
+        "text": {
+          "de": "Das Gespräch für die Ausbildung, Deutsch + Arabisch",
+          "fr": "L’entretien pour la formation (Ausbildung), allemand + arabe",
+          "ar": "مقابلة التكوين المهني، ألماني + عربي",
+          "en": "The interview for vocational training, German + Arabic"
+        }
+      },
+      {
+        "id": "interview_ata",
+        "name": "Puls Interview ATA",
+        "serie": "ata",
+        "cover": "werbung/interview_ata.jpg",
+        "text": {
+          "de": "Fachfragen für ATA, Deutsch + Arabisch",
+          "fr": "Questions professionnelles pour ATA, allemand + arabe",
+          "ar": "أسئلة مهنية لمساعدي التخدير ATA، ألماني + عربي",
+          "en": "Professional questions for ATA, German + Arabic"
+        }
+      },
+      {
+        "id": "interview_ota",
+        "name": "Puls Interview OTA",
+        "serie": "ota",
+        "cover": "werbung/interview_ota.jpg",
+        "text": {
+          "de": "Fachfragen für OTA, Deutsch + Arabisch",
+          "fr": "Questions professionnelles pour OTA, allemand + arabe",
+          "ar": "أسئلة مهنية لمساعدي غرفة العمليات OTA، ألماني + عربي",
+          "en": "Professional questions for OTA, German + Arabic"
+        }
+      },
+      {
+        "id": "interview_physio",
+        "name": "Puls Interview Physiotherapie",
+        "serie": "physio",
+        "cover": "werbung/interview_physio.jpg",
+        "text": {
+          "de": "Fachfragen für Physiotherapie, Deutsch + Arabisch",
+          "fr": "Questions professionnelles pour kinésithérapeutes, allemand + arabe",
+          "ar": "أسئلة مهنية للعلاج الطبيعي، ألماني + عربي",
+          "en": "Professional questions for physiotherapy, German + Arabic"
         }
       },
       {

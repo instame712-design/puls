@@ -1,0 +1,100 @@
+{
+ "serie": "natur",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Natur 1",
+  "de": "Puls Natur 1",
+  "ar": "Puls Natur 1",
+  "en": "Puls Natur 1"
+ },
+ "kurz": {
+  "de": "Deutsch für die Biologie, Niveau B2: Zelle, Gene und Forschung in 22 Themen. In Farbe, mit Lösungen und Hörtexten. Audio folgt online über den QR-Code im Buch.",
+  "fr": "L’allemand pour la biologie, niveau B2 : cellule, gènes et recherche en 22 thèmes. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+  "ar": "الألمانية لعلم الأحياء، مستوى B2: الخلية والجينات والبحث في 22 موضوعًا. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+  "en": "German for biology, level B2: cells, genes and research in 22 topics. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Sie kennen die Biologie. Hier bekommen Sie das Deutsch dazu.",
+   "text": "Das Buch begleitet Sie von der Zelle bis zum wissenschaftlichen Poster. Jedes Thema bringt Fachwörter, Texte, Hörgespräche, Grammatik und einen Praxisfall aus Labor oder Gelände.",
+   "punkte": [
+    "22 Themen mit je elf Seiten",
+    "Fachwörter mit Artikel und einfacher Erklärung",
+    "Zwei Hörgespräche in jedem Thema",
+    "Protokolle, E-Mails und Vorträge üben",
+    "Alle Lösungen und Hörtexte im Buch"
+   ],
+   "fuer": "Studierende und Fachkräfte der Biologie, die auf Deutsch lernen oder arbeiten.",
+   "fakten": [
+    "22 Themen",
+    "300 Seiten",
+    "Niveau B2"
+   ]
+  },
+  "fr": {
+   "slogan": "Vous connaissez la biologie. Voici l’allemand qui va avec.",
+   "text": "Le livre vous accompagne de la cellule au poster scientifique. Chaque thème apporte du vocabulaire, des textes, des dialogues audio, de la grammaire et un cas pratique au laboratoire ou sur le terrain.",
+   "punkte": [
+    "22 thèmes de onze pages chacun",
+    "Vocabulaire spécialisé avec article et explication simple",
+    "Deux dialogues audio par thème",
+    "S’exercer aux protocoles, aux e-mails et aux exposés",
+    "Tous les corrigés et transcriptions dans le livre"
+   ],
+   "fuer": "Les étudiants et professionnels de la biologie qui étudient ou travaillent en allemand.",
+   "fakten": [
+    "22 thèmes",
+    "300 pages",
+    "Niveau B2"
+   ]
+  },
+  "ar": {
+   "slogan": "أنت تعرف علم الأحياء، وهنا تجد اللغة الألمانية التي تحتاجها.",
+   "text": "يرافقك الكتاب من الخلية إلى الملصق العلمي. يقدم كل موضوع مصطلحات ونصوصًا وحوارات استماع وقواعد وحالة عملية من المختبر أو من الميدان.",
+   "punkte": [
+    "22 موضوعًا، في كل موضوع 11 صفحة",
+    "مصطلحات مع أداة التعريف وشرح بسيط",
+    "حواران للاستماع في كل موضوع",
+    "تدريب على التقارير والرسائل والعروض",
+    "جميع الحلول ونصوص الاستماع في الكتاب"
+   ],
+   "fuer": "لطلاب علم الأحياء والعاملين فيه الذين يدرسون أو يعملون بالألمانية.",
+   "fakten": [
+    "22 موضوعًا",
+    "300 صفحة",
+    "المستوى B2"
+   ]
+  },
+  "en": {
+   "slogan": "You know biology. Here is the German that goes with it.",
+   "text": "The book takes you from the cell to the scientific poster. Every topic brings specialist vocabulary, texts, listening dialogues, grammar and a real case from the lab or the field.",
+   "punkte": [
+    "22 topics of eleven pages each",
+    "Specialist words with article and simple explanation",
+    "Two listening dialogues in every topic",
+    "Practise lab reports, emails and talks",
+    "All answer keys and transcripts in the book"
+   ],
+   "fuer": "Biology students and professionals who study or work in German.",
+   "fakten": [
+    "22 topics",
+    "300 pages",
+    "Level B2"
+   ]
+  }
+ },
+ "seiten": 300,
+ "vorschau": 30,
+ "druck": {
+  "teile": 15,
+  "paket": 20,
+  "ort": "/puls-natur1/druck/",
+  "schluessel": "Q+Lsv5b/mWgRdTlnra3fiWVfrXKCkS8ZAI8R5cBlwndOOjQxZvcftx9xWVeQliWTXoM9EkeFN1vb10Dh",
+  "pdf": {
+   "teile": 3,
+   "bytes": 52257429,
+   "seiten": 300,
+   "v": "299fbde27c"
+  }
+ }
+}
