@@ -89,12 +89,12 @@
   "teile": 16,
   "paket": 20,
   "ort": "",
-  "schluessel": "BQrV8KulWE3r5BZJEEEkyjqRjBGEwyTq80TnfuWic5G7ar9q43Ag1f3dyE2nBCGNqz31zCZaTUUNO6Vp",
+  "schluessel": "oMig3WH96RKeH7p7tKPvyOqVlT391fNfMcJ3oeKwpfrLiWnCTUBoZIoyxlxSC47fKB2iOdqneVCyRu07",
   "pdf": {
    "teile": 1,
-   "bytes": 8542124,
+   "bytes": 9290244,
    "seiten": 312,
-   "v": "134c2fa6f7"
+   "v": "c5eb3b4c94"
   }
  },
  "audio": "audio_pflege",
@@ -102,62 +102,80 @@
   {
    "datei": "01.bin",
    "name": "PulsPflege3_Track41.1.mp3",
-   "mb": 1.6
+   "mb": 1.6,
+   "titel": "Track 41.1"
   },
   {
    "datei": "02.bin",
    "name": "PulsPflege3_Track41.2.mp3",
-   "mb": 1.4
+   "mb": 1.4,
+   "titel": "Track 41.2"
   },
   {
    "datei": "03.bin",
    "name": "PulsPflege3_Track42.1.mp3",
-   "mb": 1.8
+   "mb": 1.8,
+   "titel": "Track 42.1"
   },
   {
    "datei": "04.bin",
    "name": "PulsPflege3_Track42.2.mp3",
-   "mb": 1
+   "mb": 1.0,
+   "titel": "Track 42.2"
   },
   {
    "datei": "05.bin",
    "name": "PulsPflege3_Track43.1.mp3",
-   "mb": 1.1
+   "mb": 1.1,
+   "titel": "Track 43.1"
   },
   {
    "datei": "06.bin",
    "name": "PulsPflege3_Track43.2.mp3",
-   "mb": 1
+   "mb": 1.0,
+   "titel": "Track 43.2"
   },
   {
    "datei": "07.bin",
    "name": "PulsPflege3_Track44.1.mp3",
-   "mb": 1.5
+   "mb": 1.5,
+   "titel": "Track 44.1"
   },
   {
    "datei": "08.bin",
    "name": "PulsPflege3_Track44.2.mp3",
-   "mb": 0.9
+   "mb": 0.9,
+   "titel": "Track 44.2"
   },
   {
    "datei": "09.bin",
    "name": "PulsPflege3_Track45.1.mp3",
-   "mb": 1.6
+   "mb": 1.6,
+   "titel": "Track 45.1"
   },
   {
    "datei": "10.bin",
    "name": "PulsPflege3_Track45.2.mp3",
-   "mb": 1.5
+   "mb": 1.5,
+   "titel": "Track 45.2"
   },
   {
    "datei": "11.bin",
    "name": "PulsPflege3_Track46.1.mp3",
-   "mb": 1.7
+   "mb": 1.7,
+   "titel": "Track 46.1"
   },
   {
    "datei": "12.bin",
    "name": "PulsPflege3_Track46.2.mp3",
-   "mb": 0.9
+   "mb": 0.9,
+   "titel": "Track 46.2"
   }
- ]
+ ],
+ "audio_key": "OJHTo3nf2qFGnIb55qL39PYGsRdZIzOGmnjgqGt9s7pYB0McwyUVKCWo0U9BLB0/HR9tShGhnKmLhQfX",
+ "audio_qr": {
+  "salt": "d1ccea0a67b549c6379ac82620e30de3",
+  "iter": 200000,
+  "key": "LUKDrsJX0VENTPjYjbVWEKQumc+5jfR7S25o79XNvbPZhiYTLMjkk9M47Zg/Zk5jqN7k/E8GvKQ0Ykq8"
+ }
 }
