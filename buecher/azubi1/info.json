@@ -90,69 +90,86 @@
   "teile": 13,
   "paket": 20,
   "ort": "",
-  "schluessel": "4XT9gOKAM4QZu4GbCW0OoalJte6oUYeVSSx0JM1gXJbkftN1lZ4cFBBxI+Q3j934ceoPX3MriB5iPtib",
+  "schluessel": "ZcXTt9mQWKHCJlfqPTGXxyKKYFiiHEIWx3qyXtc1ps+0t8VvX5Cv1gkVLcBCbz66O0HoNZ0lu0Ig/2QM",
   "pdf": {
    "teile": 4,
-   "bytes": 65383947,
+   "bytes": 66450643,
    "seiten": 247,
-   "v": "4600cc7703"
+   "v": "6f774dca05"
   }
  },
  "audio_dateien": [
   {
    "datei": "01.bin",
    "name": "Azubi1_Track01.mp3",
-   "mb": 0.8
+   "mb": 0.8,
+   "titel": "Track 1 · Ein neuer Patient kommt"
   },
   {
    "datei": "02.bin",
    "name": "Azubi1_Track02.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 2 · Guten Morgen, Frau Hoffmann!"
   },
   {
    "datei": "03.bin",
    "name": "Azubi1_Track03.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 3 · Guten Morgen, Herr Klein!"
   },
   {
    "datei": "04.bin",
    "name": "Azubi1_Track04.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 4 · Mia hat Fieber"
   },
   {
    "datei": "05.bin",
    "name": "Azubi1_Track05.mp3",
-   "mb": 0.5
+   "mb": 0.5,
+   "titel": "Track 5 · Ein Gespräch am Abend"
   },
   {
    "datei": "06.bin",
    "name": "Azubi1_Track06.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 6 · Frau Engel möchte helfen"
   },
   {
    "datei": "07.bin",
    "name": "Azubi1_Track07.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 7 · Wir schaffen das!"
   },
   {
    "datei": "08.bin",
    "name": "Azubi1_Track08.mp3",
-   "mb": 0.5
+   "mb": 0.5,
+   "titel": "Track 8 · Notruf 112"
   },
   {
    "datei": "09.bin",
    "name": "Azubi1_Track09.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 9 · Ein Anruf in der Praxis"
   },
   {
    "datei": "10.bin",
    "name": "Azubi1_Track10.mp3",
-   "mb": 0.6
+   "mb": 0.6,
+   "titel": "Track 10 · Die Tochter hat Angst"
   },
   {
    "datei": "11.bin",
    "name": "Azubi1_Track11.mp3",
-   "mb": 0.8
+   "mb": 0.8,
+   "titel": "Track 11 · Die neue Kollegin"
   }
- ]
+ ],
+ "audio_key": "TikMYNEtBMQHt8wYog1TnwxkqquiajSnsrhKHSKFSVQ8dJ/vC+etCA0zyw26TGMCPCfAUIOMvIYcuYcc",
+ "audio_qr": {
+  "salt": "d8fecc78bc2d295cfd1f540e139eb9d5",
+  "iter": 200000,
+  "key": "oeKyEwLtNr4dBikIYLxLBOZ9joyAKx/CIEZvd0x/poZxMVYQN7tUOozWyiaCSYrHNM9J6TPxEQGS8ptv"
+ }
 }
