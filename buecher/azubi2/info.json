@@ -85,69 +85,86 @@
   "teile": 13,
   "paket": 20,
   "ort": "",
-  "schluessel": "kPMo4fN5pWA70VjNCpM6cz5BVdjYAczT9zQ2ZatetL+6ycaCLmWwC0/60I7m7z2x6BPTX+oNmBwEvIE5",
+  "schluessel": "Vz1JZlhw8asggvHuW4nVI0B7JY/9MNcLD/E9xMReSRkSwXezS/U6SHapysRtkCx5CZS+Le3e/RdGc7Lc",
   "pdf": {
    "teile": 4,
-   "bytes": 66036137,
+   "bytes": 67047912,
    "seiten": 245,
-   "v": "00b61f339a"
+   "v": "e950185529"
   }
  },
  "audio_dateien": [
   {
    "datei": "01.bin",
    "name": "Azubi2_Track01.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 1 · Zusammen nach oben"
   },
   {
    "datei": "02.bin",
    "name": "Azubi2_Track02.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 2 · Was essen Sie gern?"
   },
   {
    "datei": "03.bin",
    "name": "Azubi2_Track03.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 3 · Das ist kein Problem"
   },
   {
    "datei": "04.bin",
    "name": "Azubi2_Track04.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 4 · Hören Sie mich jetzt?"
   },
   {
    "datei": "05.bin",
    "name": "Azubi2_Track05.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 5 · Ich muss zur Arbeit!"
   },
   {
    "datei": "06.bin",
    "name": "Azubi2_Track06.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 6 · Von 0 bis 10?"
   },
   {
    "datei": "07.bin",
    "name": "Azubi2_Track07.mp3",
-   "mb": 0.6
+   "mb": 0.6,
+   "titel": "Track 7 · Darf ich Ihnen helfen?"
   },
   {
    "datei": "08.bin",
    "name": "Azubi2_Track08.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 8 · Möchten Sie fasten?"
   },
   {
    "datei": "09.bin",
    "name": "Azubi2_Track09.mp3",
-   "mb": 0.7
+   "mb": 0.7,
+   "titel": "Track 9 · Meine erste Übergabe"
   },
   {
    "datei": "10.bin",
    "name": "Azubi2_Track10.mp3",
-   "mb": 0.5
+   "mb": 0.5,
+   "titel": "Track 10 · Notfall in der Kantine"
   },
   {
    "datei": "11.bin",
    "name": "Azubi2_Track11.mp3",
-   "mb": 0.9
+   "mb": 0.9,
+   "titel": "Track 11 · Warum Pflege?"
   }
- ]
+ ],
+ "audio_key": "wp7DHWg2qeKNXRA6iyCxszLCqA2INsa/ZCucFjxGM3H1Uyt/UF5t9BJ3F6wuLtEA5rbRpZOWB/hXNR4G",
+ "audio_qr": {
+  "salt": "8cfcc7762f72e383cac426460d845dd8",
+  "iter": 200000,
+  "key": "uf44tF2EK/LjTOpzFutraqWUrSyiB2l5aeQiVyMg8QzuSkQ5IPFNSVQ5c7P31daUbGKLH94Tc6XajFNO"
+ }
 }
