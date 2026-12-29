@@ -1,0 +1,100 @@
+{
+ "serie": "integration",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Interview Allgemein",
+  "de": "Puls Interview Allgemein",
+  "ar": "Puls Interview Allgemein",
+  "en": "Puls Interview Allgemein"
+ },
+ "kurz": {
+  "de": "Das Online-Vorstellungsgespräch für alle Berufe: 216 Fragen mit Antworten, Deutsch und Arabisch.",
+  "fr": "L’entretien d’embauche en ligne pour tous les métiers : 216 questions avec réponses, en allemand et en arabe.",
+  "ar": "مقابلة العمل عبر الإنترنت لجميع المهن: 216 سؤالًا مع الإجابات، بالألمانية والعربية.",
+  "en": "The online job interview for all professions: 216 questions with answers, in German and Arabic."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Die Fragen kennen, bevor der Arbeitgeber sie stellt.",
+   "text": "Das Buch bereitet Sie auf das Online-Gespräch mit einem Arbeitgeber in Deutschland vor. Zu den Fragen lesen Sie auf Arabisch, was der Arbeitgeber wissen will, und bekommen Antworten auf Deutsch, die Sie anpassen können.",
+   "punkte": [
+    "216 Fragen in 14 Kapiteln, vom Small Talk bis zum Gehalt",
+    "Antworten zum Auswählen und Anpassen",
+    "Die Falle hinter der Frage, erklärt auf Arabisch",
+    "Kamera, Technik, Kleidung und Körpersprache",
+    "Zwei komplette Gespräche und Platz für eigene Antworten"
+   ],
+   "fuer": "Alle, die sich aus dem Ausland online bei einem Arbeitgeber in Deutschland vorstellen.",
+   "fakten": [
+    "216 Fragen",
+    "261 Seiten",
+    "DE + AR"
+   ]
+  },
+  "fr": {
+   "slogan": "Connaître les questions avant que l’employeur ne les pose.",
+   "text": "Ce livre vous prépare à l’entretien en ligne avec un employeur en Allemagne. Pour les questions, vous lisez en arabe ce que l’employeur veut savoir et vous trouvez des réponses en allemand à adapter.",
+   "punkte": [
+    "216 questions en 14 chapitres, du premier contact au salaire",
+    "Des réponses à choisir et à adapter",
+    "Le piège derrière la question, expliqué en arabe",
+    "Caméra, technique, tenue et langage corporel",
+    "Deux entretiens complets et de la place pour vos réponses"
+   ],
+   "fuer": "Tous ceux qui passent, depuis l’étranger, un entretien en ligne avec un employeur en Allemagne.",
+   "fakten": [
+    "216 questions",
+    "261 pages",
+    "DE + AR"
+   ]
+  },
+  "ar": {
+   "slogan": "اعرف الأسئلة قبل أن يطرحها صاحب العمل.",
+   "text": "يحضّرك هذا الكتاب للمقابلة عبر الإنترنت مع صاحب عمل في ألمانيا. تقرأ بالعربية ما الذي يريد صاحب العمل معرفته، وتجد إجابات بالألمانية يمكنك تعديلها لتناسبك.",
+   "punkte": [
+    "216 سؤالًا في 14 فصلًا، من الترحيب إلى الراتب",
+    "إجابات تختار منها وتعدّلها",
+    "الخدعة وراء السؤال، مشروحة بالعربية",
+    "الكاميرا والتقنية والملابس ولغة الجسد",
+    "مقابلتان كاملتان ومساحة لإجاباتك"
+   ],
+   "fuer": "لكل من يجري من خارج ألمانيا مقابلة عمل عبر الإنترنت مع صاحب عمل في ألمانيا.",
+   "fakten": [
+    "216 سؤالًا",
+    "261 صفحة",
+    "DE + AR"
+   ]
+  },
+  "en": {
+   "slogan": "Know the questions before the employer asks them.",
+   "text": "This book prepares you for the online interview with an employer in Germany. For the questions, you read in Arabic what the employer wants to know and find answers in German that you can adapt.",
+   "punkte": [
+    "216 questions in 14 chapters, from small talk to salary",
+    "Answers to choose from and adapt",
+    "The trap behind the question, explained in Arabic",
+    "Camera, technology, clothing and body language",
+    "Two complete interviews and space for your own answers"
+   ],
+   "fuer": "Anyone applying from abroad who has an online interview with an employer in Germany.",
+   "fakten": [
+    "216 questions",
+    "261 pages",
+    "DE + AR"
+   ]
+  }
+ },
+ "seiten": 261,
+ "vorschau": 30,
+ "druck": {
+  "teile": 27,
+  "paket": 10,
+  "ort": "/puls-interview_allgemein/druck/",
+  "schluessel": "F3W4J5f/p+q6dJOuccSFLpbq3Oj7L10e79cV5JrHwCwwuy89sH1vTBwW2IMuvl+uGSRxE/09WcB9yE4Q",
+  "pdf": {
+   "teile": 9,
+   "bytes": 30246081,
+   "seiten": 261,
+   "v": "44a84641a6"
+  }
+ }
+}

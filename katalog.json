@@ -300,6 +300,16 @@
       }
     },
     {
+      "id": "interview_allgemein",
+      "preise": {
+        "TN": null,
+        "EU": null,
+        "EG": null,
+        "MA": null,
+        "WELT": null
+      }
+    },
+    {
       "id": "biotech1",
       "preise": {
         "TN": 42,
@@ -356,6 +366,17 @@
     },
     {
       "id": "natur1",
+      "preise": {
+        "TN": 45,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 21.99
+      },
+      "ab": "2027-01-20T00:00:00+01:00"
+    },
+    {
+      "id": "natur2",
       "preise": {
         "TN": 45,
         "EU": 19.99,
@@ -580,12 +601,12 @@
         "name": "Puls Natur 2",
         "serie": "natur",
         "zeile": "ota",
-        "cover": "werbung/natur2.jpg",
+        "cover": "buecher/natur2/cover.jpg",
         "text": {
-          "de": "Biologie: Mensch, Umwelt und Beruf, B2",
-          "fr": "Biologie : l'être humain, l'environnement et le métier, B2",
-          "ar": "علم الأحياء: الإنسان والبيئة والمهنة، B2",
-          "en": "Biology: humans, environment and career, B2"
+          "de": "Deutsch für die Biologie, Niveau B2: Mensch, Umwelt und Beruf in 23 Themen. In Farbe, mit Lösungen und Hörtexten. Audio folgt online über den QR-Code im Buch.",
+          "fr": "L’allemand pour la biologie, niveau B2 : l’être humain, l’environnement et le métier en 23 thèmes. En couleur, avec corrigés et transcriptions. L’audio suivra en ligne avec le code QR du livre.",
+          "ar": "الألمانية لعلم الأحياء، مستوى B2: الإنسان والبيئة والمهنة في 23 موضوعًا. بالألوان، مع الحلول ونصوص الاستماع. ستتوفر التسجيلات عبر رمز QR في الكتاب.",
+          "en": "German for biology, level B2: humans, the environment and your career in 23 topics. In colour, with answer keys and transcripts. Audio will follow online via the QR code in the book."
         }
       },
       {
