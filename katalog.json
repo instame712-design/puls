@@ -310,6 +310,16 @@
       }
     },
     {
+      "id": "interview_azubi",
+      "preise": {
+        "TN": null,
+        "EU": null,
+        "EG": null,
+        "MA": null,
+        "WELT": null
+      }
+    },
+    {
       "id": "biotech1",
       "preise": {
         "TN": 42,

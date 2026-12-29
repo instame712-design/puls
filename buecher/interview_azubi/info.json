@@ -1,0 +1,100 @@
+{
+ "serie": "azubi",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Interview Azubi",
+  "de": "Puls Interview Azubi",
+  "ar": "Puls Interview Azubi",
+  "en": "Puls Interview Azubi"
+ },
+ "kurz": {
+  "de": "Das Online-Vorstellungsgespräch für die Ausbildung: 137 Fragen mit Antworten für alle Berufe, Deutsch und Arabisch.",
+  "fr": "L’entretien en ligne pour une formation (Ausbildung) : 137 questions avec réponses pour tous les métiers, en allemand et en arabe.",
+  "ar": "مقابلة التكوين المهني (Ausbildung) عبر الإنترنت: 137 سؤالًا مع الإجابات لجميع المهن، بالألمانية والعربية.",
+  "en": "The online interview for vocational training (Ausbildung): 137 questions with answers for all professions, in German and Arabic."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Mit klaren Antworten zum Ausbildungsplatz.",
+   "text": "Das Buch bereitet Sie auf das Online-Gespräch für eine Ausbildung in Deutschland vor. Sie lesen auf Arabisch, was der Betrieb wissen will, und bekommen Antworten auf Deutsch, die Sie anpassen können.",
+   "punkte": [
+    "137 Fragen in 15 Kapiteln",
+    "Die duale Ausbildung einfach erklärt",
+    "Schule, Praktikum, Betrieb und Berufsschule",
+    "Kamera, Technik, Kleidung und Körpersprache",
+    "Ein komplettes Gespräch und Platz für eigene Antworten"
+   ],
+   "fuer": "Junge Menschen, die sich aus dem Ausland für eine Ausbildung in Deutschland bewerben.",
+   "fakten": [
+    "137 Fragen",
+    "175 Seiten",
+    "DE + AR"
+   ]
+  },
+  "fr": {
+   "slogan": "Des réponses claires pour obtenir votre place de formation.",
+   "text": "Ce livre vous prépare à l’entretien en ligne pour une Ausbildung en Allemagne. Vous lisez en arabe ce que l’entreprise veut savoir et vous trouvez des réponses en allemand à adapter.",
+   "punkte": [
+    "137 questions en 15 chapitres",
+    "La formation en alternance expliquée simplement",
+    "École, stage, entreprise et école professionnelle",
+    "Caméra, technique, tenue et langage corporel",
+    "Un entretien complet et de la place pour vos réponses"
+   ],
+   "fuer": "Les jeunes qui postulent depuis l’étranger à une formation en Allemagne.",
+   "fakten": [
+    "137 questions",
+    "175 pages",
+    "DE + AR"
+   ]
+  },
+  "ar": {
+   "slogan": "إجابات واضحة للحصول على مكان في التكوين المهني.",
+   "text": "يحضّرك هذا الكتاب للمقابلة عبر الإنترنت من أجل التكوين المهني في ألمانيا. تقرأ بالعربية ما الذي تريد المؤسسة معرفته، وتجد إجابات بالألمانية يمكنك تعديلها لتناسبك.",
+   "punkte": [
+    "137 سؤالًا في 15 فصلًا",
+    "شرح بسيط للتكوين المهني المزدوج",
+    "المدرسة والتدريب والمؤسسة والمدرسة المهنية",
+    "الكاميرا والتقنية والملابس ولغة الجسد",
+    "مقابلة كاملة ومساحة لإجاباتك"
+   ],
+   "fuer": "للشباب الذين يتقدمون من خارج ألمانيا للحصول على تكوين مهني فيها.",
+   "fakten": [
+    "137 سؤالًا",
+    "175 صفحة",
+    "DE + AR"
+   ]
+  },
+  "en": {
+   "slogan": "Clear answers for your training place.",
+   "text": "This book prepares you for the online interview for vocational training in Germany. You read in Arabic what the company wants to know and find answers in German that you can adapt.",
+   "punkte": [
+    "137 questions in 15 chapters",
+    "The dual training system explained simply",
+    "School, internship, company and vocational school",
+    "Camera, technology, clothing and body language",
+    "One complete interview and space for your own answers"
+   ],
+   "fuer": "Young people applying from abroad for vocational training in Germany.",
+   "fakten": [
+    "137 questions",
+    "175 pages",
+    "DE + AR"
+   ]
+  }
+ },
+ "seiten": 175,
+ "vorschau": 30,
+ "druck": {
+  "teile": 18,
+  "paket": 10,
+  "ort": "/puls-interview_azubi/druck/",
+  "schluessel": "jDUKiTW6fZh+kULwx3Yc6BvD7YL39OdwQH7avDVIeuTYpWuBvJJrIYaSg58Q4yHIkQG6W52UhNjuy695",
+  "pdf": {
+   "teile": 5,
+   "bytes": 16484787,
+   "seiten": 175,
+   "v": "c14287ed2a"
+  }
+ }
+}
