@@ -4,7 +4,7 @@
     "whatsapp": "21699490072",
     "whatsapp_anzeige": "+216 99 490 072",
     "google_tabelle": "https://script.google.com/macros/s/AKfycbyOd8fEHol_Y5DyDFEj9m04zXkeLYzDd-r30n4WDyiVbB3RTMpoC5BIhYuXfxPb8NC9uQ/exec",
-    "paypal_client_id": "AX4t9VA-SXkiCWyCEi6gwVazYBnagjzocd94rDtdMTXCZTYpLXfQ7Doi8qPlPdW3GU_8rMv6pii2Rhrd",
+    "paypal_client_id": "BAARPMyb_wqdNROF82CTLJVQbc1n5Q6T5Eo-8pngqI-Uz1Zv1mAvtcIhIeWsTCNqZwt3SVZCoLeWQJk7MA",
     "karte_erlauben": false,
     "lieferung_tunesien": 8,
     "vorschau_seiten": 30,
@@ -13,7 +13,7 @@
       "salt": "1a36f81ffd6f64766e74cc2f60f8a431",
       "iter": 250000
     },
-    "paypal_modus_hinweis": "Diese Client-ID ist die SANDBOX (Test). Für echtes Geld: Live-Client-ID eintragen und im Google-Skript PAYPAL_MODUS = 'live'."
+    "paypal_modus_hinweis": "LIVE: echtes Geld (Client-ID gehört zum Google-Skript mit PAYPAL_MODUS = live)."
   },
   "regionen": {
     "TN": {
