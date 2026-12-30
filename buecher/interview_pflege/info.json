@@ -1,0 +1,104 @@
+{
+ "serie": "pflege",
+ "art": "buch",
+ "name": {
+  "fr": "Puls Interview Pflege",
+  "de": "Puls Interview Pflege",
+  "ar": "Puls Interview Pflege",
+  "en": "Puls Interview Pflege"
+ },
+ "kurz": {
+  "de": "Das Fachgespräch für Pflegekräfte: 160 Fragen mit Antworten zu Allgemeinpflege, Intensivpflege und Pädiatrie, Deutsch und Arabisch.",
+  "fr": "L’entretien professionnel pour infirmiers : 160 questions avec réponses (soins généraux, réanimation, pédiatrie), en allemand et en arabe.",
+  "ar": "المقابلة المهنية للممرضين: 160 سؤالًا مع الإجابات في التمريض العام والعناية المركزة والأطفال، بالألمانية والعربية.",
+  "en": "The professional interview for nurses: 160 questions with answers on general nursing, intensive care and paediatrics, in German and Arabic."
+ },
+ "praes": {
+  "de": {
+   "slogan": "Fachfragen sicher beantworten.",
+   "text": "Das Buch bereitet Pflegekräfte auf das Online-Gespräch mit Kliniken und Pflegeheimen in Deutschland vor. Sie lesen auf Arabisch, was hinter der Frage steht, und bekommen Antworten auf Deutsch, die Sie anpassen können.",
+   "punkte": [
+    "160 Fachfragen in 18 Kapiteln",
+    "Drei Teile: Allgemeinpflege, Intensivpflege, Pädiatrie",
+    "Notfälle, Hygiene, Medikamente und Übergabe",
+    "Eigene Kapitel für das Altenheim und Demenz",
+    "Normalwerte, Abkürzungen und Übergabe mit SBAR",
+    "Ein komplettes Fachgespräch und Platz für eigene Antworten"
+   ],
+   "fuer": "Pflegefachkräfte, die sich aus dem Ausland in Deutschland bewerben.",
+   "fakten": [
+    "160 Fragen",
+    "196 Seiten",
+    "DE + AR"
+   ]
+  },
+  "fr": {
+   "slogan": "Répondre avec assurance aux questions professionnelles.",
+   "text": "Ce livre prépare les infirmiers à l’entretien en ligne avec les hôpitaux et maisons de retraite en Allemagne. Vous lisez en arabe ce que cache la question et vous trouvez des réponses en allemand à adapter.",
+   "punkte": [
+    "160 questions professionnelles en 18 chapitres",
+    "Trois parties : soins généraux, réanimation, pédiatrie",
+    "Urgences, hygiène, médicaments et transmissions",
+    "Des chapitres pour la maison de retraite et la démence",
+    "Valeurs normales, abréviations et transmission SBAR",
+    "Un entretien complet et de la place pour vos réponses"
+   ],
+   "fuer": "Les infirmiers qui postulent depuis l’étranger en Allemagne.",
+   "fakten": [
+    "160 questions",
+    "196 pages",
+    "DE + AR"
+   ]
+  },
+  "ar": {
+   "slogan": "أجب عن الأسئلة المهنية بثقة.",
+   "text": "يحضّر هذا الكتاب الممرضين للمقابلة عبر الإنترنت مع المستشفيات ودور المسنين في ألمانيا. تقرأ بالعربية ما المقصود من السؤال، وتجد إجابات بالألمانية يمكنك تعديلها لتناسبك.",
+   "punkte": [
+    "160 سؤالًا مهنيًا في 18 فصلًا",
+    "ثلاثة أجزاء: التمريض العام والعناية المركزة وتمريض الأطفال",
+    "الطوارئ والنظافة والأدوية وتسليم المناوبة",
+    "فصول خاصة بدار المسنين والخرف",
+    "القيم الطبيعية والاختصارات والتسليم بنظام SBAR",
+    "مقابلة مهنية كاملة ومساحة لإجاباتك"
+   ],
+   "fuer": "للممرضين الذين يتقدمون للعمل في ألمانيا من الخارج.",
+   "fakten": [
+    "160 سؤالًا",
+    "196 صفحة",
+    "DE + AR"
+   ]
+  },
+  "en": {
+   "slogan": "Answer professional questions with confidence.",
+   "text": "This book prepares nurses for the online interview with hospitals and care homes in Germany. You read in Arabic what is behind each question and find answers in German that you can adapt.",
+   "punkte": [
+    "160 professional questions in 18 chapters",
+    "Three parts: general nursing, intensive care, paediatrics",
+    "Emergencies, hygiene, medication and handover",
+    "Dedicated chapters on care homes and dementia",
+    "Normal values, abbreviations and SBAR handover",
+    "One complete interview and space for your own answers"
+   ],
+   "fuer": "Nurses applying from abroad for a job in Germany.",
+   "fakten": [
+    "160 questions",
+    "196 pages",
+    "DE + AR"
+   ]
+  }
+ },
+ "seiten": 196,
+ "vorschau": 30,
+ "druck": {
+  "teile": 20,
+  "paket": 10,
+  "ort": "/puls-interview_pflege/druck/",
+  "schluessel": "yzkVI19twF6QPVrJfadA7/wJUVsfTQ/SQ5XivxPg+hWu4xbuHS5G0i8Lz8RlRMyZGGd6ukrhQLShaqcp",
+  "pdf": {
+   "teile": 4,
+   "bytes": 14349271,
+   "seiten": 196,
+   "v": "f81d8cea13"
+  }
+ }
+}
