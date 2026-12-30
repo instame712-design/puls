@@ -302,31 +302,31 @@
     {
       "id": "interview_allgemein",
       "preise": {
-        "TN": null,
-        "EU": null,
-        "EG": null,
-        "MA": null,
-        "WELT": null
+        "TN": 42,
+        "EU": 19.99,
+        "EG": 9.99,
+        "MA": 9.99,
+        "WELT": 18.99
       }
     },
     {
       "id": "interview_azubi",
       "preise": {
-        "TN": null,
-        "EU": null,
-        "EG": null,
-        "MA": null,
-        "WELT": null
+        "TN": 37,
+        "EU": 12.99,
+        "EG": 7.99,
+        "MA": 7.99,
+        "WELT": 11.99
       }
     },
     {
       "id": "interview_pflege",
       "preise": {
-        "TN": null,
-        "EU": null,
-        "EG": null,
-        "MA": null,
-        "WELT": null
+        "TN": 40,
+        "EU": 14.99,
+        "EG": 8.99,
+        "MA": 8.99,
+        "WELT": 13.99
       }
     },
     {
