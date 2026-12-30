@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widerrufsrecht · Puls · Valoris</title><link rel="icon" href="icons/puls.ico" sizes="any"><style>body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#0b1a3a;background:#fff;line-height:1.6}
+.k{max-width:800px;margin:0 auto;padding:0 18px}header{border-bottom:1px solid #e6ebf7}header .k{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:34px}a{color:#0a3cf0}h1{font-size:30px;margin:30px 0 14px}h2{font-size:19px;margin:28px 0 6px}main{padding-bottom:40px}
+footer{border-top:1px solid #e6ebf7;padding:18px 0 40px;font-size:14px;color:#5b6b8f}.kasten{background:#f4f7ff;border-radius:14px;padding:16px 18px;margin:16px 0}
+.btn{display:inline-block;border:0;cursor:pointer;padding:13px 22px;border-radius:30px;font:700 16px inherit;font-family:inherit;background:#0a3cf0;color:#fff;text-decoration:none}
+label{display:block;font-weight:600;margin:12px 0 4px}label small{font-weight:400;color:#5b6b8f}input,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9d3ee;border-radius:10px;font:inherit}
+.fehler{color:#c2253c;font-weight:700;margin:10px 0}.gut{background:#e9f9ef;border-radius:12px;padding:14px;margin:14px 0;font-weight:600}</style></head>
+<body><header><div class="k"><a href="index.html"><img src="logo.png" alt="Valoris"></a><a href="index.html">← Shop</a></div></header>
+<main class="k"><h1>Widerrufsrecht</h1>
+
+<p><a class="btn" href="#widerrufen">Vertrag widerrufen</a></p>
+<h2>Widerrufsbelehrung</h2><p>Verbraucher haben das folgende Widerrufsrecht.</p>
+<h2>Widerrufsrecht</h2><p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+<p>Die Widerrufsfrist beträgt vierzehn Tage. Sie beginnt an dem Tag des Vertragsabschlusses.</p>
+<p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Mohamed Charfi, Valoris, Zeppelinstraße 34, 61352 Bad Homburg, Deutschland, Telefon +49 163 3711071, E-Mail m.c@valoris-recruiting.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+<p>Sie können Ihr Widerrufsrecht auch online über die Schaltfläche <a href="#widerrufen">„Vertrag widerrufen“</a> auf dieser Seite ausüben. Sie finden sie auch unten auf jeder Seite des Shops. Wenn Sie diese Online-Funktion nutzen, schicken wir Ihnen unverzüglich per E-Mail eine Eingangsbestätigung mit dem Inhalt der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs.</p>
+<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+<h2>Folgen des Widerrufs</h2><p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+<div class="kasten"><b>Vorzeitiges Erlöschen bei PDF- und Audiodateien</b><br>Das Widerrufsrecht erlischt, wenn wir mit der Lieferung begonnen haben, nachdem Sie ausdrücklich zugestimmt haben, dass wir vor Ablauf der Widerrufsfrist damit beginnen, Sie Ihre Kenntnis davon bestätigt haben, dass Sie durch Ihre Zustimmung Ihr Widerrufsrecht verlieren, und wir Ihnen dies per E-Mail bestätigt haben.</div>
+<h2 id="widerrufen">Vertrag widerrufen</h2><p>Révoquer le contrat · Withdraw from contract · <span dir="rtl">التراجع عن العقد</span></p>
+<form id="wf" onsubmit="event.preventDefault();senden()">
+<label for="n">Ihr Name <small>Nom · Name · <span dir="rtl">الاسم</span></small></label><input id="n" maxlength="120" required autocomplete="name">
+<label for="v">Welcher Vertrag? Bestellnummer oder Name des Buches <small>Numéro de commande ou livre · Order number or book · <span dir="rtl">رقم الطلب أو اسم الكتاب</span></small></label><textarea id="v" rows="2" maxlength="400" required></textarea>
+<label for="m">E-Mail für die Bestätigung <small>E-mail · <span dir="rtl">البريد الإلكتروني</span></small></label><input id="m" type="email" maxlength="100" required autocomplete="email">
+<div class="fehler" id="f" role="alert"></div><button class="btn" id="b" type="submit">Widerruf bestätigen</button><p><small>Confirmer la rétractation · Confirm withdrawal · <span dir="rtl">تأكيد التراجع</span></small></p></form>
+<div class="gut" id="g" role="status" hidden></div>
+<h2>Muster-Widerrufsformular</h2><p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+<div class="kasten">An Mohamed Charfi, Valoris, Zeppelinstraße 34, 61352 Bad Homburg, Deutschland, E-Mail: m.c@valoris-recruiting.de<br><br>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)<br>Bestellt am (*)/erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum<br><br>(*) Unzutreffendes streichen.</div>
+<script>
+async function senden(){
+  const g=i=>document.getElementById(i),b=g("b");b.disabled=true;g("f").textContent="";
+  try{
+    const k=await (await fetch("katalog.json",{cache:"no-store"})).json();
+    const r=await fetch(k.einstellungen.google_tabelle,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({aktion:"widerruf",name:g("n").value.trim(),vertrag:g("v").value.trim(),email:g("m").value.trim()})});
+    const j=await r.json();if(!j.ok)throw 0;
+    g("wf").hidden=true;g("g").hidden=false;g("g").textContent="Ihr Widerruf ist am "+j.zeit+" Uhr eingegangen. Die Bestätigung kommt per E-Mail. · Votre rétractation est bien reçue. · Your withdrawal has been received.";
+  }catch(e){b.disabled=false;g("f").textContent="Das hat nicht geklappt. Bitte schreiben Sie eine E-Mail an m.c@valoris-recruiting.de";}
+}
+</script>
+</main><footer><div class="k"><a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="widerruf.html">Widerrufsrecht</a> · <a href="widerruf.html#widerrufen"><b>Vertrag widerrufen</b></a></div></footer></body></html>

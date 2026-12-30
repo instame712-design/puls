@@ -344,7 +344,7 @@ header .wrap { max-width:1560px; }
       <div class="feld"><label data-t="fGouv"></label><select name="gouv" id="gouv" required></select></div>
       <div class="feld"><label data-t="fCode"></label><input name="code" class="rabattcode" style="text-transform:uppercase"></div>
       <div class="feld"><label data-t="fNotiz"></label><textarea name="notiz" rows="2" maxlength="500"></textarea></div>
-      <div class="feld"><label style="font-weight:400"><input type="checkbox" name="ok" required style="width:auto"> <span data-t="fDaten"></span></label></div>
+      <div class="feld"><label style="font-weight:400"><input type="checkbox" name="ok" required style="width:auto"> <span data-t="fDaten"></span> <a href="datenschutz.html" target="_blank" data-t="rDaten"></a></label></div>
       <div class="fehler" id="fehlerDruck"></div>
       <button class="btn blau" type="submit" data-t="btnSenden"></button>
       <p class="hinweis" data-t="fHinweis"></p>
@@ -374,6 +374,7 @@ header .wrap { max-width:1560px; }
       <div class="feld"><label data-t="fCode"></label><input name="code" class="rabattcode" style="text-transform:uppercase"></div>
       <div class="feld"><label style="font-weight:400"><input type="checkbox" name="ok" required style="width:auto"> <span data-t="fDatenPdf"></span></label></div>
       <div class="feld"><label style="font-weight:400"><input type="checkbox" name="widerruf" required style="width:auto"> <span data-t="fWiderruf"></span></label></div>
+      <p class="hinweis"><span data-t="rGilt"></span> <a href="agb.html" target="_blank" data-t="rAgb"></a> · <a href="widerruf.html" target="_blank" data-t="rRecht"></a> · <a href="datenschutz.html" target="_blank" data-t="rDaten"></a></p>
       <div class="fehler" id="fehlerPdf"></div>
       <div id="paypalBox"></div>
       <div class="bald" id="paypalBald" data-t="paypalBald"></div>
@@ -397,7 +398,8 @@ header .wrap { max-width:1560px; }
 <footer><div class="wrap">
   <b>Valoris</b> · Zeppelinstraße 34 · 61352 Bad Homburg · Germany · <a href="https://valoris-recruiting.de" target="_blank">valoris-recruiting.de</a><br>
   WhatsApp: <a id="waFooter" target="_blank"></a><br>
-  <a href="impressum.html"><b>Impressum</b></a> · Mentions légales · Legal notice<br>
+  <a href="impressum.html" data-t="rImpressum"></a> · <a href="agb.html" data-t="rAgb"></a> · <a href="datenschutz.html" data-t="rDaten"></a> · <a href="widerruf.html" data-t="rRecht"></a><br>
+  <a class="btn weiss" style="color:var(--blau);margin:12px 0;font-size:14px;padding:10px 18px" href="widerruf.html#widerrufen" data-t="rKnopf"></a><br>
   <span data-t="copyright"></span>
 </div></footer>
 
@@ -605,6 +607,11 @@ Object.assign(T.en, { jetztDa:"Available now", resKurz:"Reserve", kCdName:"CD", 
 Object.assign(T.de, { resKnopf:"🔔 Reservieren", resTitel:"Buch oder CD reservieren", resSub:"Kostenlos und unverbindlich. Wir benachrichtigen Sie, sobald das Produkt fertig ist.", resBuecher:"Ich reserviere:", resMail:"E-Mail (für die Benachrichtigung)", resTel:"WhatsApp / Telefon", resOk:"Ich bin einverstanden, dass Valoris mich per E-Mail oder WhatsApp benachrichtigt, wenn das Buch oder die CD fertig ist. Meine Daten werden nur dafür genutzt.", resSenden:"Kostenlos reservieren", resDanke:"Danke! Ihre Reservierung ist gespeichert. Wir benachrichtigen Sie, sobald alles fertig ist.", resFehlerKontakt:"Bitte E-Mail oder WhatsApp-Nummer angeben.", resFehlerBuch:"Bitte mindestens ein Buch oder eine CD wählen.", resFehler:"Fehler. Bitte noch einmal versuchen oder per WhatsApp schreiben.", cdDazu:"💿 Audio-CD", audioKurz:"🎧 Mit Hören" });
 Object.assign(T.ar, { resKnopf:"🔔 احجز", resTitel:"احجز كتابًا أو قرصًا", resSub:"مجانًا وبدون أي التزام. سنُعلمك فور جاهزية المنتج.", resBuecher:"أحجز:", resMail:"البريد الإلكتروني (للإشعار)", resTel:"واتساب / الهاتف", resOk:"أوافق على أن تتواصل معي Valoris عبر البريد الإلكتروني أو واتساب عندما يصبح الكتاب أو القرص جاهزًا. تُستخدم بياناتي لهذا الغرض فقط.", resSenden:"احجز مجانًا", resDanke:"شكرًا! تم تسجيل حجزك. سنُعلمك فور جاهزية المنتج.", resFehlerKontakt:"يرجى إدخال البريد الإلكتروني أو رقم واتساب.", resFehlerBuch:"يرجى اختيار كتاب أو قرص واحد على الأقل.", resFehler:"حدث خطأ. حاول مرة أخرى أو راسلنا على واتساب.", cdDazu:"💿 قرص صوتي", audioKurz:"🎧 مع الاستماع" });
 Object.assign(T.en, { resKnopf:"🔔 Reserve", resTitel:"Reserve a book or CD", resSub:"Free and without obligation. We will notify you as soon as the book is ready.", resBuecher:"I reserve:", resMail:"E-mail (for the notification)", resTel:"WhatsApp / phone", resOk:"I agree that Valoris may contact me by e-mail or WhatsApp when the book is ready. My data is used only for this.", resSenden:"Reserve for free", resDanke:"Thank you! Your reservation is saved. We will notify you as soon as the book is ready.", resFehlerKontakt:"Please enter an e-mail or a WhatsApp number.", resFehlerBuch:"Please choose at least one book or CD.", resFehler:"Error. Please try again or write to us on WhatsApp.", cdDazu:"💿 Audio CD", audioKurz:"🎧 With listening" });
+/* Rechtliche Links (Fußzeile und Kasse) */
+Object.assign(T.de, { rImpressum:"Impressum", rAgb:"AGB", rDaten:"Datenschutz", rRecht:"Widerrufsrecht", rKnopf:"Vertrag widerrufen", rGilt:"Für den Kauf gelten:" });
+Object.assign(T.fr, { rImpressum:"Mentions légales (Impressum)", rAgb:"CGV (AGB)", rDaten:"Protection des données", rRecht:"Droit de rétractation", rKnopf:"Se rétracter du contrat", rGilt:"Pour l’achat s’appliquent :" });
+Object.assign(T.en, { rImpressum:"Legal notice (Impressum)", rAgb:"Terms (AGB)", rDaten:"Privacy", rRecht:"Right of withdrawal", rKnopf:"Withdraw from contract", rGilt:"These apply to your purchase:" });
+Object.assign(T.ar, { rImpressum:"بيانات الناشر (Impressum)", rAgb:"الشروط العامة (AGB)", rDaten:"حماية البيانات", rRecht:"حق التراجع", rKnopf:"التراجع عن العقد", rGilt:"تسري على الشراء:" });
 
 /* ===================== Zustand ===================== */
 let K = null, B = {}, L = "fr", R = "TN", SERIE = "alle";
@@ -960,8 +967,10 @@ function rechnePdf(){
     summe += pr; zeilen.push([`<span class="kz"><span class="kn">${esc(tx(B[p.id].name))} (PDF)</span><span class="pm"><button type="button" onclick="korbAendern('${p.id}',-1)" title="${t("weg")}" aria-label="${esc(tx(B[p.id].name))}: ${t("weg")}">−</button></span></span>`, pr]); pos.push({ id:p.id, name:B[p.id].name.fr, menge:1, preis:pr }); } });
   const rb = rabatt("formPdf");
   const total = korbZeichnen(zeilen, summe, rb, 0, w, "korbPdf", "summePdf");
+  if (!!pos.length !== ppKorb) { ppKorb = !!pos.length; paypal(); }   // PayPal erst laden, wenn ein Buch im Korb liegt
   return { summe, rb, lief:0, total, pos, w };
 }
+let ppKorb = false;
 const quelle = () => new URLSearchParams(location.search).get("src") || "site";
 const bestellNr = () => "R" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.floor(1000 + Math.random()*9000);
 /* Bestellung in die Google-Tabelle: wartet auf die Antwort, bis zu 4 Versuche. Gleiche Nummer = wird dort nur einmal eingetragen.
@@ -1033,6 +1042,7 @@ function paypal(){
   $("paypalBald").style.display = an ? "none" : "block";
   $("paypalBox").style.display = an ? "block" : "none";
   if (!an) return;
+  if (!ppKorb) { $("paypalBox").style.display = "none"; return; }
   const w = ist().waehrung;
   const zeichnen = () => {
     $("paypalBox").innerHTML = "";
